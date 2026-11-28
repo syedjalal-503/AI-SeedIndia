@@ -1,118 +1,197 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { BookMarked, BrainCircuit, Send, Sparkles } from "lucide-react";
+
+import PageHeader from "../components/ui/PageHeader";
+import Panel from "../components/ui/Panel";
+import Badge from "../components/ui/Badge";
+import Note from "../components/ui/Note";
+import { ErrorState } from "../components/ui/PageState";
+import { api } from "../api/client";
 import "./AIAssistant.css";
 
-const starterQuestions = [
-  "Suggest traditional seeds to explore for drought-prone regions.",
-  "What traditional rice varieties are documented in Kerala?",
-  "How can climate change affect seed selection?",
-  "Why is evidence important in seed recommendations?",
+const STARTERS = [
+  "Which rice varieties tolerate salinity?",
+  "Show drought-tolerant millets for Rajasthan.",
+  "What soils suit Pokkali?",
+  "Which stress traits are least documented?",
 ];
 
-function getResponse(question) {
-  const q = question.toLowerCase();
-
-  if (q.includes("drought")) {
-    return "For drought-prone regions, explore documented traditional varieties and compare their verified water-stress traits with local soil and rainfall conditions. I don't yet have enough verified regional seed data to recommend a specific variety. Check the seed explorer and official ICAR or NBPGR records before making a decision.";
-  }
-
-  if (q.includes("kerala") || q.includes("rice")) {
-    return "The prototype seed explorer currently includes Kalanamak, Navara, Pokkali and Mapillai Samba as starter records. Navara and Pokkali are listed under Kerala. These records still need source verification, so this is not a confirmed suitability recommendation.";
-  }
-
-  if (q.includes("climate") || q.includes("heat") || q.includes("flood")) {
-    return "Climate-related seed selection should consider the type and duration of stress, local rainfall patterns, temperature, soil characteristics and crop season. The current climate map uses illustrative demo locations, not live climate observations.";
-  }
-
-  if (q.includes("evidence") || q.includes("recommend")) {
-    return "A reliable seed recommendation should show two separate measures: suitability, which estimates how well a seed matches the selected conditions, and evidence confidence, which indicates how well the supporting traits and sources are documented. Missing evidence should be clearly reported rather than treated as a positive score.";
-  }
-
-  return "I can help explore traditional seeds, climate risks, soil conditions and seed evidence. Please mention your state, district, crop and climate stress so I can give a more relevant answer. The current assistant uses prototype responses and does not replace agricultural expert advice.";
-}
+const GREETING = {
+  role: "assistant",
+  text: "Namaste. Ask about a crop, a state or a climate stress. I answer only from the curated variety and region records, and I will say when the dataset has no record instead of guessing.",
+  sources: [],
+  seeds: [],
+  followUps: [],
+};
 
 export default function AIAssistant() {
-  const [messages, setMessages] = useState([
-    {
-      role: "assistant",
-      text: "Namaste! I'm the AI-SeedIndia Assistant. Ask me about traditional seeds, climate risks, soil conditions or seed recommendations.",
-    },
-  ]);
-
+  const [messages, setMessages] = useState([GREETING]);
   const [question, setQuestion] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const messagesRef = useRef(null);
 
-  function sendMessage(text = question) {
-    const cleaned = text.trim();
-    if (!cleaned) return;
+  const ask = async (text) => {
+    const cleaned = (text ?? question).trim();
+    if (!cleaned || loading) return;
 
-    const reply = getResponse(cleaned);
-
-    setMessages((previous) => [
-      ...previous,
-      { role: "user", text: cleaned },
-      { role: "assistant", text: reply },
-    ]);
-
+    setMessages((previous) => [...previous, { role: "user", text: cleaned }]);
     setQuestion("");
-  }
+    setLoading(true);
+    setError(null);
+
+    try {
+      const response = await api.ask({ question: cleaned });
+      setMessages((previous) => [
+        ...previous,
+        {
+          role: "assistant",
+          text: response.answer,
+          sources: response.sources,
+          seeds: response.seeds,
+          followUps: response.follow_ups,
+        },
+      ]);
+    } catch (cause) {
+      setError(cause.message);
+    } finally {
+      setLoading(false);
+      requestAnimationFrame(() => {
+        const node = messagesRef.current;
+        if (node) node.scrollTop = node.scrollHeight;
+      });
+    }
+  };
 
   return (
-    <div className="assistant-page">
-      <div className="assistant-heading">
-        <div>
-          <h1>AI Agriculture Assistant</h1>
-          <p>Explore traditional seeds and climate-smart agriculture.</p>
-        </div>
-        <span className="assistant-status">● Prototype</span>
-      </div>
+    <div className="page assistant-page">
+      <PageHeader
+        eyebrow="Grounded retrieval"
+        title="Seed evidence assistant"
+        description="A question-answering layer over the same variety and district records used elsewhere in the workspace. Every answer cites the records it drew on."
+        actions={
+          <Badge tone="brand" dot>
+            Dataset-grounded
+          </Badge>
+        }
+      />
 
-      <div className="assistant-chat">
-        <div className="assistant-messages">
-          {messages.map((message, index) => (
-            <div key={index} className={`message-row ${message.role}`}>
-              <div className="message-avatar">
-                {message.role === "assistant" ? "🌱" : "👤"}
-              </div>
-              <div className="message-bubble">
-                <span className="message-role">
-                  {message.role === "assistant" ? "AI-SeedIndia" : "You"}
+      <div className="assistant-layout">
+        <Panel className="assistant-panel">
+          <div className="assistant-messages" ref={messagesRef}>
+            {messages.map((message, index) => (
+              <div key={index} className={`message-row ${message.role}`}>
+                <span className="message-avatar">
+                  {message.role === "assistant" ? <BrainCircuit size={16} /> : "you"}
                 </span>
-                <p>{message.text}</p>
+                <div className="message-bubble">
+                  <span className="message-role">
+                    {message.role === "assistant" ? "Seed intelligence" : "You"}
+                  </span>
+                  <p>{message.text}</p>
+
+                  {message.seeds?.length > 0 && (
+                    <div className="message-seeds">
+                      {message.seeds.map((seed) => (
+                        <div className="message-seed" key={seed.id}>
+                          <strong>{seed.name}</strong>
+                          <span>
+                            {seed.crop} · {seed.state} · evidence{" "}
+                            {seed.evidence_confidence}/100
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {message.sources?.length > 0 && (
+                    <div className="message-sources">
+                      <BookMarked size={13} />
+                      <span>{message.sources.join(" · ")}</span>
+                    </div>
+                  )}
+
+                  {message.followUps?.length > 0 && (
+                    <div className="message-followups">
+                      {message.followUps.map((item) => (
+                        <button type="button" key={item} onClick={() => ask(item)}>
+                          {item}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="assistant-suggestions">
-          <p>Try asking:</p>
-          <div className="suggestion-list">
-            {starterQuestions.map((item) => (
-              <button key={item} onClick={() => sendMessage(item)}>
-                {item}
-              </button>
             ))}
-          </div>
-        </div>
 
-        <form
-          className="assistant-input-area"
-          onSubmit={(event) => {
-            event.preventDefault();
-            sendMessage();
-          }}
-        >
-          <input
-            value={question}
-            onChange={(event) => setQuestion(event.target.value)}
-            placeholder="Ask about seeds, soil or climate..."
-          />
-          <button type="submit" disabled={!question.trim()}>
-            Send ↑
-          </button>
-        </form>
-        <p className="assistant-disclaimer">
-          Prototype assistant · Responses are illustrative, not verified
-          agricultural advice.
-        </p>
+            {loading && (
+              <div className="message-row assistant">
+                <span className="message-avatar">
+                  <BrainCircuit size={16} />
+                </span>
+                <div className="message-bubble">
+                  <span className="message-role">Seed intelligence</span>
+                  <p className="typing">Searching variety records…</p>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {error && (
+            <div className="assistant-error">
+              <ErrorState message={error} />
+            </div>
+          )}
+
+          <form
+            className="assistant-input"
+            onSubmit={(event) => {
+              event.preventDefault();
+              ask();
+            }}
+          >
+            <input
+              value={question}
+              onChange={(event) => setQuestion(event.target.value)}
+              placeholder="Ask about a variety, district or stress trait…"
+              aria-label="Ask the assistant"
+            />
+            <button
+              type="submit"
+              className="btn btn-primary"
+              disabled={loading || !question.trim()}
+            >
+              <Send size={15} /> Ask
+            </button>
+          </form>
+        </Panel>
+
+        <aside className="assistant-aside">
+          <Panel
+            title="Try a question"
+            description="Starter prompts that map to the available records."
+            icon={Sparkles}
+          >
+            <div className="starter-list">
+              {STARTERS.map((item) => (
+                <button
+                  type="button"
+                  key={item}
+                  onClick={() => ask(item)}
+                  disabled={loading}
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+          </Panel>
+
+          <Note title="What this assistant will not do">
+            It does not predict yields, diagnose a crop disease, or recommend a
+            variety that has no record in the dataset. Treat every answer as a pointer
+            to a source, not as agronomic advice.
+          </Note>
+        </aside>
       </div>
     </div>
   );

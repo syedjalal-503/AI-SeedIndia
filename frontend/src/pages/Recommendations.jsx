@@ -1,347 +1,379 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import {
+  ArrowRight,
+  CheckCircle2,
+  CloudSun,
   Lightbulb,
   MapPin,
-  Sprout,
-  CloudSun,
-  ShieldAlert,
-  Info,
-  ArrowRight,
   RotateCcw,
+  Sprout,
+  TriangleAlert,
 } from "lucide-react";
+
+import PageHeader from "../components/ui/PageHeader";
+import Panel from "../components/ui/Panel";
+import Badge from "../components/ui/Badge";
+import Meter from "../components/ui/Meter";
+import Note from "../components/ui/Note";
+import ScoreDial from "../components/ui/ScoreDial";
+import TiltCard from "../components/ui/TiltCard";
+import TraitGrid from "../components/ui/TraitGrid";
+import EvidenceBlock from "../components/ui/EvidenceBlock";
+import { ErrorState, LoadingRows } from "../components/ui/PageState";
+import { SelectField } from "../components/ui/Field";
+import useApi from "../hooks/useApi";
+import { api } from "../api/client";
 import "./Recommendations.css";
 
-// Entirely synthetic records for demonstrating the scoring workflow.
-// Replace these with source-verified seed records before making real recommendations.
-const demoCandidates = [
-  {
-    id: "demo-rice-a",
-    name: "Synthetic rice candidate A",
-    crop: "Rice",
-    regions: ["Telangana", "Odisha"],
-    stresses: ["Drought"],
-    soils: ["Red Soil", "Loamy Soil"],
-    confidence: 35,
-  },
-  {
-    id: "demo-rice-b",
-    name: "Synthetic rice candidate B",
-    crop: "Rice",
-    regions: ["Kerala", "Tamil Nadu"],
-    stresses: ["Flood"],
-    soils: ["Alluvial Soil", "Clay Soil"],
-    confidence: 30,
-  },
-  {
-    id: "demo-rice-c",
-    name: "Synthetic rice candidate C",
-    crop: "Rice",
-    regions: ["Rajasthan", "Telangana"],
-    stresses: ["Heat"],
-    soils: ["Sandy Soil", "Red Soil"],
-    confidence: 25,
-  },
-  {
-    id: "demo-millet-a",
-    name: "Synthetic millet candidate A",
-    crop: "Millet",
-    regions: ["Rajasthan", "Telangana"],
-    stresses: ["Drought", "Heat"],
-    soils: ["Sandy Soil", "Red Soil"],
-    confidence: 35,
-  },
-  {
-    id: "demo-millet-b",
-    name: "Synthetic millet candidate B",
-    crop: "Millet",
-    regions: ["Odisha", "Kerala"],
-    stresses: ["Flood"],
-    soils: ["Alluvial Soil", "Clay Soil"],
-    confidence: 25,
-  },
-  {
-    id: "demo-pulse-a",
-    name: "Synthetic pulse candidate A",
-    crop: "Pulses",
-    regions: ["Telangana", "Rajasthan"],
-    stresses: ["Drought", "Heat"],
-    soils: ["Red Soil", "Sandy Soil"],
-    confidence: 30,
-  },
-];
+const STRESS_OPTIONS = ["Drought", "Flood", "Salinity", "Heat"];
 
-const initialForm = {
-  state: "Telangana",
-  district: "Mahabubnagar",
-  crop: "Rice",
-  stress: "Drought",
-  soil: "Red Soil",
+const BAND_TONE = {
+  "Strong match": "brand",
+  "Good match": "lime",
+  "Partial match": "warn",
+  "Weak match": "warn",
 };
 
-function calculateDemoScore(candidate, form) {
-  const climateMatch = candidate.stresses.includes(form.stress) ? 40 : 15;
-  const soilMatch = candidate.soils.includes(form.soil) ? 25 : 10;
-  const regionMatch = candidate.regions.includes(form.state) ? 20 : 8;
-
-  // The remaining 15 points represent a placeholder trait component.
-  // No verified trait evidence is available in this prototype.
-  const traitComponent = 0;
-
-  return {
-    score: climateMatch + soilMatch + regionMatch + traitComponent,
-    climateMatch,
-    soilMatch,
-    regionMatch,
-    traitComponent,
-  };
-}
-
 export default function Recommendations() {
-  const [form, setForm] = useState(initialForm);
-  const [hasSubmitted, setHasSubmitted] = useState(false);
+  const [searchParams] = useSearchParams();
 
-  const updateField = (field, value) => {
-    setForm((previous) => ({ ...previous, [field]: value }));
-  };
+  const regions = useApi((signal) => api.regions({}, signal), []);
+  const filters = useApi((signal) => api.filters(signal), []);
 
-  const results = useMemo(() => {
-    return demoCandidates
-      .filter((candidate) => candidate.crop === form.crop)
-      .map((candidate) => ({
-        ...candidate,
-        breakdown: calculateDemoScore(candidate, form),
-      }))
-      .sort((a, b) => b.breakdown.score - a.breakdown.score);
-  }, [form]);
+  const [state, setState] = useState(searchParams.get("state") || "");
+  const [district, setDistrict] = useState(searchParams.get("district") || "");
+  const [crop, setCrop] = useState("All");
+  const [stress, setStress] = useState("");
+  const [soil, setSoil] = useState("");
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    setHasSubmitted(true);
+  const [result, setResult] = useState(null);
+  const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(false);
+
+  const states = useMemo(
+    () => [...new Set((regions.data || []).map((region) => region.state))],
+    [regions.data]
+  );
+
+  const districts = useMemo(
+    () =>
+      (regions.data || [])
+        .filter((region) => !state || region.state === state)
+        .map((region) => region.district),
+    [regions.data, state]
+  );
+
+  const selectedRegion = useMemo(
+    () =>
+      (regions.data || []).find(
+        (region) => region.state === state && region.district === district
+      ) || (regions.data || []).find((region) => region.state === state),
+    [regions.data, state, district]
+  );
+
+  useEffect(() => {
+    if (!state && states.length) setState(states[0]);
+  }, [state, states]);
+
+  useEffect(() => {
+    if (district && districts.includes(district)) return;
+    if (districts.length) setDistrict(districts[0]);
+    else setDistrict("");
+  }, [districts, district]);
+
+  const runScoring = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const payload = await api.recommend({
+        state,
+        district,
+        crop,
+        stress: stress || null,
+        soil_type: soil || null,
+        limit: 5,
+      });
+      setResult(payload);
+    } catch (cause) {
+      setError(cause.message);
+      setResult(null);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const resetForm = () => {
-    setForm(initialForm);
-    setHasSubmitted(false);
+    setState(states[0] || "");
+    setDistrict("");
+    setCrop("All");
+    setStress("");
+    setSoil("");
+    setResult(null);
+    setError(null);
   };
 
   return (
-    <div className="recommendations-page">
-      <div className="recommendations-heading">
-        <div>
-          <p className="eyebrow">CLIMATE-RESPONSIVE SEED INTELLIGENCE</p>
-          <h1>
-            AI Seed Recommendations <Lightbulb size={27} />
-          </h1>
-          <p>
-            Explore how regional conditions can be compared with candidate
-            traditional seed records.
-          </p>
-        </div>
-        <span className="demo-chip">Demo scoring · Synthetic data</span>
-      </div>
+    <div className="page recommendations-page">
+      <PageHeader
+        eyebrow="Climate-responsive seed intelligence"
+        title="Variety recommendations"
+        description="Describe a district and the conditions you are planning for. The engine compares documented traits with the district's climate and soil profile, then reports its reasoning, the evidence and the uncertainties."
+        actions={
+          <Badge tone="lime" dot>
+            Transparent scoring · 100 points
+          </Badge>
+        }
+      />
 
-      <div className="recommendation-warning">
-        <ShieldAlert size={21} />
-        <div>
-          <strong>Prototype results — not agricultural advice</strong>
-          <p>
-            All candidate profiles and scores on this page are synthetic. They
-            demonstrate the recommendation workflow and must not be used to
-            select seeds for cultivation.
-          </p>
-        </div>
-      </div>
-
-      <section className="recommendation-form-panel">
-        <div className="recommendation-section-title">
-          <div className="form-title-icon">
-            <MapPin size={20} />
-          </div>
+      <Panel className="rec-form-panel">
+        <div className="rec-form-head">
+          <span className="panel-icon">
+            <MapPin size={19} />
+          </span>
           <div>
-            <h2>Describe your region</h2>
-            <p>Enter the conditions you want to evaluate.</p>
+            <h2>Describe the growing situation</h2>
+            <p>
+              District selection sets rainfall, temperature, stress and soil defaults.
+              You can override the stress and soil below.
+            </p>
           </div>
         </div>
 
-        <form onSubmit={handleSubmit}>
-          <div className="recommendation-fields">
-            <label>
-              State
-              <select
-                value={form.state}
-                onChange={(e) => updateField("state", e.target.value)}
-              >
-                <option>Telangana</option>
-                <option>Andhra Pradesh</option>
-                <option>Kerala</option>
-                <option>Tamil Nadu</option>
-                <option>Odisha</option>
-                <option>Rajasthan</option>
-              </select>
-            </label>
-
-            <label>
-              District
-              <input
-                value={form.district}
-                onChange={(e) => updateField("district", e.target.value)}
-                placeholder="Enter district"
-                required
-              />
-            </label>
-
-            <label>
-              Crop
-              <select
-                value={form.crop}
-                onChange={(e) => updateField("crop", e.target.value)}
-              >
-                <option>Rice</option>
-                <option>Millet</option>
-                <option>Pulses</option>
-              </select>
-            </label>
-
-            <label>
-              Climate stress
-              <select
-                value={form.stress}
-                onChange={(e) => updateField("stress", e.target.value)}
-              >
-                <option>Drought</option>
-                <option>Heat</option>
-                <option>Flood</option>
-              </select>
-            </label>
-
-            <label>
-              Soil type
-              <select
-                value={form.soil}
-                onChange={(e) => updateField("soil", e.target.value)}
-              >
-                <option>Red Soil</option>
-                <option>Black Soil</option>
-                <option>Alluvial Soil</option>
-                <option>Clay Soil</option>
-                <option>Sandy Soil</option>
-                <option>Loamy Soil</option>
-              </select>
-            </label>
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            runScoring();
+          }}
+          className="rec-form"
+        >
+          <div className="rec-fields">
+            <SelectField
+              label="State"
+              value={state}
+              onChange={setState}
+              options={states}
+              placeholder="Select a state"
+            />
+            <SelectField
+              label="District"
+              value={district}
+              onChange={setDistrict}
+              options={districts}
+              placeholder="Select a district"
+            />
+            <SelectField
+              label="Crop group"
+              value={crop}
+              onChange={setCrop}
+              options={["All", ...(filters.data?.crops || [])]}
+            />
+            <SelectField
+              label="Climate stress"
+              value={stress}
+              onChange={setStress}
+              options={[
+                { value: "", label: "Use district's primary stress" },
+                ...STRESS_OPTIONS,
+              ]}
+            />
+            <SelectField
+              label="Soil type"
+              value={soil}
+              onChange={setSoil}
+              options={[
+                { value: "", label: "Use district's soil" },
+                ...(filters.data?.soils || []),
+              ]}
+            />
           </div>
 
-          <div className="recommendation-form-actions">
-            <button type="button" className="reset-button" onClick={resetForm}>
-              <RotateCcw size={16} /> Reset
-            </button>
-            <button type="submit" className="generate-button">
-              Generate demo results <ArrowRight size={17} />
-            </button>
-          </div>
-        </form>
-      </section>
-
-      {hasSubmitted && (
-        <section className="recommendation-results">
-          <div className="results-heading">
-            <div>
-              <p className="eyebrow">DEMO ANALYSIS</p>
-              <h2>Candidate comparison</h2>
-              <p>
-                {form.crop} · {form.district}, {form.state} · {form.stress}
-              </p>
-            </div>
-            <span className="results-count">
-              {results.length} synthetic candidates
-            </span>
-          </div>
-
-          {results.length > 0 ? (
-            <div className="candidate-list">
-              {results.map((candidate, index) => (
-                <article className="candidate-card" key={candidate.id}>
-                  <div className="candidate-top">
-                    <div className="candidate-number">{index + 1}</div>
-                    <div className="candidate-name">
-                      <h3>{candidate.name}</h3>
-                      <span>{candidate.crop} · Synthetic record</span>
-                    </div>
-                    <div className="candidate-score">
-                      <strong>{candidate.breakdown.score}/85</strong>
-                      <span>Demo score</span>
-                    </div>
-                  </div>
-
-                  <div className="score-track">
-                    <div
-                      className="score-fill"
-                      style={{
-                        width: `${(candidate.breakdown.score / 100) * 100}%`,
-                      }}
-                    />
-                  </div>
-
-                  <div className="candidate-metrics">
-                    <div>
-                      <span>Climate component</span>
-                      <strong>{candidate.breakdown.climateMatch}/40</strong>
-                    </div>
-                    <div>
-                      <span>Soil component</span>
-                      <strong>{candidate.breakdown.soilMatch}/25</strong>
-                    </div>
-                    <div>
-                      <span>Region component</span>
-                      <strong>{candidate.breakdown.regionMatch}/20</strong>
-                    </div>
-                    <div>
-                      <span>Verified traits</span>
-                      <strong>0/15</strong>
-                    </div>
-                  </div>
-
-                  <div className="confidence-row">
-                    <ShieldAlert size={16} />
-                    <span>Demo evidence confidence</span>
-                    <strong>{candidate.confidence}%</strong>
-                  </div>
-                </article>
-              ))}
-            </div>
-          ) : (
-            <div className="no-candidates">
-              <Sprout size={28} />
-              <h3>No demo candidates for this crop</h3>
-              <p>Choose another crop to explore the sample records.</p>
+          {selectedRegion && (
+            <div className="rec-context">
+              <span>
+                <CloudSun size={14} />
+                {selectedRegion.district}: {selectedRegion.annual_rainfall_mm} mm
+                rainfall, {selectedRegion.avg_temp_c} °C average,{" "}
+                {selectedRegion.soil_type}
+              </span>
+              <Badge stress={selectedRegion.primary_stress}>
+                Primary stress: {selectedRegion.primary_stress}
+              </Badge>
             </div>
           )}
 
-          <div className="methodology-note">
-            <Info size={19} />
-            <div>
-              <strong>How this demo score is calculated</strong>
-              <p>
-                Climate component: up to 40 points. Soil component: up to 25.
-                Region component: up to 20. Verified trait component: up to 15.
-                The current prototype has no verified trait data, so that
-                component remains zero. The displayed score is out of 85
-                available demo points, not a validated suitability percentage.
-              </p>
-            </div>
+          <div className="rec-actions">
+            <button type="button" className="btn btn-quiet" onClick={resetForm}>
+              <RotateCcw size={15} /> Reset
+            </button>
+            <button type="submit" className="btn btn-primary" disabled={loading || !state}>
+              {loading ? "Scoring…" : "Score varieties"}
+              {!loading && <ArrowRight size={16} />}
+            </button>
           </div>
-        </section>
+        </form>
+      </Panel>
+
+      {error && <ErrorState message={error} onRetry={runScoring} />}
+
+      {loading && (
+        <Panel>
+          <LoadingRows rows={3} height={110} />
+        </Panel>
       )}
 
-      {!hasSubmitted && (
-        <div className="recommendation-empty">
-          <div className="empty-icon">
-            <CloudSun size={28} />
-          </div>
-          <h2>Ready to explore seed candidates?</h2>
+      {!result && !loading && !error && (
+        <Panel variant="sunken" className="rec-empty">
+          <span className="empty-icon">
+            <Lightbulb size={24} />
+          </span>
+          <h2>Ready when you are</h2>
           <p>
-            Select your region and conditions, then generate a demo comparison.
+            Choose a district and submit. Each result shows the score components, the
+            traits that earned credit, and the data gaps that remain.
           </p>
-        </div>
+        </Panel>
+      )}
+
+      {result && !loading && (
+        <section className="rec-results">
+          <div className="rec-results-head">
+            <div>
+              <p className="eyebrow">Scored against the district profile</p>
+              <h2>
+                {result.results.length} variet
+                {result.results.length === 1 ? "y" : "ies"} for{" "}
+                {result.region?.district}, {result.region?.state}
+              </h2>
+              <p className="muted">
+                {result.request.crop === "All" ? "All crop groups" : result.request.crop}{" "}
+                · stress:{" "}
+                {(result.request.stress || result.region?.primary_stress)?.toLowerCase()}{" "}
+                · soil:{" "}
+                {(result.request.soil_type || result.region?.soil_type)?.toLowerCase()}
+              </p>
+            </div>
+            <Badge tone="neutral">{result.results.length} results</Badge>
+          </div>
+
+          {result.results.length === 0 && (
+            <Panel variant="sunken">
+              <p className="tiny">
+                No variety record matched this district and crop. That is a coverage
+                gap in the dataset, not evidence that no suitable variety exists.
+              </p>
+            </Panel>
+          )}
+
+          <div className="result-list scene">
+            {result.results.map((item, index) => (
+              <TiltCard
+                key={item.seed.id}
+                className="result-card"
+                intensity={3}
+              >
+                <div className="result-card__head">
+                  <span className="result-card__rank">{index + 1}</span>
+                  <div className="result-card__title">
+                    <h3>{item.seed.name}</h3>
+                    <p>
+                      {item.seed.crop} · {item.seed.district}, {item.seed.state}
+                    </p>
+                  </div>
+                  <Badge tone={BAND_TONE[item.band] || "neutral"}>{item.band}</Badge>
+                  <ScoreDial score={item.score} max={item.breakdown.max_total} />
+                </div>
+
+                <div className="result-card__body">
+                  <div className="result-card__left">
+                    <div className="score-breakdown">
+                      <Meter
+                        label="Climate tolerance"
+                        value={item.breakdown.stress}
+                        max={40}
+                        display={`${item.breakdown.stress}/40`}
+                      />
+                      <Meter
+                        label="Soil compatibility"
+                        value={item.breakdown.soil}
+                        max={20}
+                        display={`${item.breakdown.soil}/20`}
+                      />
+                      <Meter
+                        label="Agro-climatic zone"
+                        value={item.breakdown.zone}
+                        max={15}
+                        display={`${item.breakdown.zone}/15`}
+                      />
+                      <Meter
+                        label="Rainfall regime"
+                        value={item.breakdown.rainfall}
+                        max={10}
+                        display={`${item.breakdown.rainfall}/10`}
+                      />
+                      <Meter
+                        label="Evidence strength"
+                        value={item.breakdown.evidence}
+                        max={15}
+                        display={`${item.breakdown.evidence}/15`}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="result-card__right">
+                    <h4>
+                      <CheckCircle2 size={14} /> Why this score
+                    </h4>
+                    <ul className="reason-list">
+                      {item.reasons.map((reason) => (
+                        <li key={reason}>{reason}</li>
+                      ))}
+                    </ul>
+
+                    <h4>
+                      <TriangleAlert size={14} /> Data gaps
+                    </h4>
+                    {item.gaps.length ? (
+                      <ul className="reason-list reason-list--warn">
+                        {item.gaps.map((gap) => (
+                          <li key={gap}>{gap}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="tiny">No gaps recorded for this stress trait.</p>
+                    )}
+                  </div>
+                </div>
+
+                <div className="result-card__footer">
+                  <TraitGrid traits={item.seed.traits} />
+                  <EvidenceBlock evidence={item.evidence} compact />
+                </div>
+              </TiltCard>
+            ))}
+          </div>
+
+          <Note title="How the score is built">
+            Climate tolerance 40 · soil compatibility 20 · agro-climatic zone 15 ·
+            rainfall regime 10 · evidence strength 15. Missing traits score zero and
+            appear under data gaps. District climate values are 1991–2020 normals, so
+            the score screens candidates — it does not replace a field trial or local
+            expert review.
+          </Note>
+
+          {result.notes.length > 0 && (
+            <Panel variant="sunken" className="rec-notes">
+              <h3>
+                <Sprout size={15} /> Method notes for this query
+              </h3>
+              <ul>
+                {result.notes.map((note) => (
+                  <li key={note}>{note}</li>
+                ))}
+              </ul>
+            </Panel>
+          )}
+        </section>
       )}
     </div>
   );

@@ -1,330 +1,320 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import {
-  MapContainer,
-  TileLayer,
   CircleMarker,
+  MapContainer,
   Popup,
+  TileLayer,
   useMap,
 } from "react-leaflet";
-
 import {
-  MapPin,
-  Layers,
-  CloudSun,
+  ArrowUpRight,
+  CloudRain,
   Droplets,
+  Info,
+  Layers,
+  MapPin,
+  Sprout,
   ThermometerSun,
   Wind,
-  Info,
 } from "lucide-react";
-
 import "leaflet/dist/leaflet.css";
+
+import PageHeader from "../components/ui/PageHeader";
+import Panel from "../components/ui/Panel";
+import Badge from "../components/ui/Badge";
+import Note from "../components/ui/Note";
+import { ErrorState, LoadingRows } from "../components/ui/PageState";
+import useApi from "../hooks/useApi";
+import { api } from "../api/client";
 import "./ClimateMap.css";
 
-const regionData = [
-  {
-    id: 1,
-    state: "Telangana",
-    city: "Hyderabad",
-    position: [17.385, 78.4867],
-    stress: "Drought",
-    description: "Illustrative drought-monitoring location.",
-    crops: ["Rice", "Millet", "Pulses"],
-  },
-  {
-    id: 2,
-    state: "Rajasthan",
-    city: "Jaipur",
-    position: [26.9124, 75.7873],
-    stress: "Heat",
-    description: "Illustrative heat-monitoring location.",
-    crops: ["Millet", "Pulses"],
-  },
-  {
-    id: 3,
-    state: "Odisha",
-    city: "Bhubaneswar",
-    position: [20.2961, 85.8245],
-    stress: "Flood",
-    description: "Illustrative flood-monitoring location.",
-    crops: ["Rice", "Pulses"],
-  },
-  {
-    id: 4,
-    state: "Kerala",
-    city: "Kochi",
-    position: [9.9312, 76.2673],
-    stress: "Flood",
-    description: "Illustrative flood-monitoring location.",
-    crops: ["Rice"],
-  },
-  {
-    id: 5,
-    state: "Tamil Nadu",
-    city: "Chennai",
-    position: [13.0827, 80.2707],
-    stress: "Heat",
-    description: "Illustrative heat-monitoring location.",
-    crops: ["Rice", "Millet"],
-  },
-  {
-    id: 6,
-    state: "Maharashtra",
-    city: "Nagpur",
-    position: [21.1458, 79.0882],
-    stress: "Drought",
-    description: "Illustrative drought-monitoring location.",
-    crops: ["Millet", "Pulses"],
-  },
-];
-
-const stressStyles = {
-  Drought: {
-    color: "#d99a35",
-    icon: Wind,
-    description: "Drought monitoring",
-  },
-  Heat: {
-    color: "#dc6b51",
-    icon: ThermometerSun,
-    description: "Heat monitoring",
-  },
-  Flood: {
-    color: "#448dc2",
-    icon: Droplets,
-    description: "Flood monitoring",
-  },
+const STRESS_COLORS = {
+  Drought: "#cd8a2c",
+  Flood: "#3b83b9",
+  Salinity: "#8f6bb5",
+  Heat: "#cf5e46",
 };
 
-function getMarkerColor(stress) {
-  return stressStyles[stress]?.color || "#54875b";
+const STRESS_ICONS = {
+  Drought: Wind,
+  Flood: Droplets,
+  Salinity: CloudRain,
+  Heat: ThermometerSun,
+};
+
+const FILTERS = ["All", "Drought", "Flood", "Salinity", "Heat"];
+
+function MarkerColor(region) {
+  return STRESS_COLORS[region.primary_stress] || "#2f7d51";
 }
 
-function MapResizeHandler() {
-  useMap();
-
-  // Leaflet automatically manages its map container.
-  // This component is reserved for future responsive map controls.
+function MapFocus({ position }) {
+  const map = useMap();
+  useEffect(() => {
+    if (position) map.flyTo(position, 5.5, { duration: 0.8 });
+  }, [map, position]);
   return null;
 }
 
 export default function ClimateMap() {
   const [activeStress, setActiveStress] = useState("All");
-  const [selectedRegion, setSelectedRegion] = useState(regionData[0]);
+  const [selectedId, setSelectedId] = useState(null);
 
-  const filteredRegions = useMemo(() => {
-    if (activeStress === "All") return regionData;
+  const regions = useApi((signal) => api.regions({}, signal), []);
+  const allRegions = useMemo(() => regions.data || [], [regions.data]);
 
-    return regionData.filter((region) => region.stress === activeStress);
-  }, [activeStress]);
+  const filtered = useMemo(
+    () =>
+      activeStress === "All"
+        ? allRegions
+        : allRegions.filter(
+            (region) =>
+              region.primary_stress === activeStress ||
+              region.secondary_stress === activeStress
+          ),
+    [allRegions, activeStress]
+  );
 
-  const handleStressChange = (stress) => {
-    setActiveStress(stress);
+  const selected =
+    filtered.find((region) => region.id === selectedId) ||
+    allRegions.find((region) => region.id === selectedId) ||
+    filtered[0] ||
+    null;
 
-    const matchingRegion =
-      stress === "All"
-        ? regionData[0]
-        : regionData.find((region) => region.stress === stress);
+  const recommendations = useApi(
+    (signal) =>
+      selected ? api.regionSeeds(selected.id, { limit: 3 }, signal) : Promise.resolve([]),
+    [selected?.id]
+  );
 
-    if (matchingRegion) {
-      setSelectedRegion(matchingRegion);
-    }
-  };
+  const position = selected ? [selected.latitude, selected.longitude] : null;
+  const StressIcon = selected ? STRESS_ICONS[selected.primary_stress] : MapPin;
 
   return (
-    <div className="climate-map-page">
-      <div className="climate-map-heading">
-        <div>
-          <p className="eyebrow">GEOSPATIAL CLIMATE INTELLIGENCE</p>
-          <h1>
-            Climate Stress Map <MapPin size={27} />
-          </h1>
-          <p>
-            Explore illustrative regional climate-monitoring locations across
-            India.
-          </p>
-        </div>
+    <div className="page climate-page">
+      <PageHeader
+        eyebrow="Geospatial climate intelligence"
+        title="Climate stress map"
+        description="District profiles built from IMD climate normals and NBSS soil surveys. Pick a stress layer to see which regions carry that pressure, then read the varieties that fit."
+        actions={
+          <Badge tone="brand" dot>
+            {allRegions.length} district profiles
+          </Badge>
+        }
+      />
 
-        <span className="map-demo-badge">
-          <span /> Prototype map
+      <Panel className="map-filter-panel">
+        <span className="filter-label">
+          <Layers size={14} /> Stress layer
         </span>
-      </div>
-
-      <div className="map-warning">
-        <Info size={19} />
-        <div>
-          <strong>Illustrative data only</strong>
-          <p>
-            Marker positions identify representative cities. Stress categories
-            are synthetic examples, not current climate observations, forecasts
-            or official risk classifications.
-          </p>
-        </div>
-      </div>
-
-      <div className="map-filter-panel">
-        <div className="map-filter-heading">
-          <Layers size={19} />
-          <strong>Climate stress layers</strong>
-        </div>
-
-        <div className="stress-filter-buttons">
-          <button
-            className={activeStress === "All" ? "selected" : ""}
-            onClick={() => handleStressChange("All")}
-          >
-            All layers
-          </button>
-
-          <button
-            className={activeStress === "Drought" ? "selected" : ""}
-            onClick={() => handleStressChange("Drought")}
-          >
-            <Wind size={15} /> Drought
-          </button>
-
-          <button
-            className={activeStress === "Heat" ? "selected" : ""}
-            onClick={() => handleStressChange("Heat")}
-          >
-            <ThermometerSun size={15} /> Heat
-          </button>
-
-          <button
-            className={activeStress === "Flood" ? "selected" : ""}
-            onClick={() => handleStressChange("Flood")}
-          >
-            <Droplets size={15} /> Flood
-          </button>
-        </div>
-      </div>
-
-      <div className="climate-map-layout">
-        <section className="map-container-panel">
-          <div className="map-topbar">
-            <div>
-              <strong>India · Regional overview</strong>
-              <span>Representative city locations</span>
-            </div>
-            <span className="map-location-count">
-              {filteredRegions.length} locations
-            </span>
-          </div>
-
-          <div className="leaflet-map-wrapper">
-            <MapContainer
-              center={[22.5, 80]}
-              zoom={4.6}
-              minZoom={4}
-              maxZoom={10}
-              scrollWheelZoom={true}
-              className="india-leaflet-map"
+        <div className="chip-row">
+          {FILTERS.map((stress) => (
+            <button
+              type="button"
+              key={stress}
+              className={`chip ${activeStress === stress ? "is-active" : ""}`}
+              onClick={() => {
+                setActiveStress(stress);
+                setSelectedId(null);
+              }}
             >
-              <TileLayer
-                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-              />
-
-              <MapResizeHandler />
-
-              {filteredRegions.map((region) => (
-                <CircleMarker
-                  key={region.id}
-                  center={region.position}
-                  radius={selectedRegion?.id === region.id ? 12 : 9}
-                  pathOptions={{
-                    color: getMarkerColor(region.stress),
-                    fillColor: getMarkerColor(region.stress),
-                    fillOpacity: 0.75,
-                    weight: 3,
-                  }}
-                  eventHandlers={{
-                    click: () => setSelectedRegion(region),
-                  }}
-                >
-                  <Popup>
-                    <strong>{region.state}</strong>
-                    <br />
-                    {region.city}
-                    <br />
-                    {region.stress} · Demo category
-                  </Popup>
-                </CircleMarker>
-              ))}
-            </MapContainer>
-          </div>
-
-          <div className="map-legend">
-            {Object.entries(stressStyles).map(([name, style]) => (
-              <div key={name}>
-                <span style={{ background: style.color }} />
-                {name}
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <aside className="region-details-panel">
-          <div className="region-details-title">
-            <div className="region-details-icon">
-              <MapPin size={20} />
-            </div>
-            <div>
-              <p className="eyebrow">REGION DETAILS</p>
-              <h2>Selected location</h2>
-            </div>
-          </div>
-
-          {selectedRegion ? (
-            <>
-              <h3>{selectedRegion.state}</h3>
-              <p className="region-city">{selectedRegion.city}</p>
-
-              <div className="region-stress-card">
-                <span>Illustrative stress category</span>
-                <strong
-                  style={{
-                    color: getMarkerColor(selectedRegion.stress),
-                  }}
-                >
-                  {selectedRegion.stress}
-                </strong>
-                <p>{selectedRegion.description}</p>
-              </div>
-
-              <div className="region-crops">
-                <strong>Associated crop categories</strong>
-                <div>
-                  {selectedRegion.crops.map((crop) => (
-                    <span key={crop}>{crop}</span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="region-evidence">
-                <Info size={16} />
-                <p>
-                  Climate measurements, soil observations and verified seed
-                  records have not yet been connected for this location.
-                </p>
-              </div>
-            </>
-          ) : (
-            <p>Select a marker on the map to inspect a location.</p>
-          )}
-        </aside>
-      </div>
-
-      <section className="map-bottom-note">
-        <CloudSun size={19} />
-        <div>
-          <strong>Next integration: live climate data</strong>
-          <p>
-            The next development phase will connect climate observations,
-            rainfall records and verified geographic data to replace these
-            illustrative categories.
-          </p>
+              {stress === "All" ? "All regions" : stress}
+              {stress !== "All" && (
+                <span
+                  className="chip-dot"
+                  style={{ color: STRESS_COLORS[stress] }}
+                />
+              )}
+            </button>
+          ))}
         </div>
-      </section>
+        <span className="map-count">{filtered.length} shown</span>
+      </Panel>
+
+      {regions.loading && (
+        <div className="stack">
+          <div className="skeleton" style={{ height: 460 }} />
+        </div>
+      )}
+      {regions.error && <ErrorState message={regions.error} onRetry={regions.reload} />}
+
+      {regions.data && (
+        <div className="map-layout">
+          <Panel className="map-panel">
+            <div className="map-frame">
+              <MapContainer
+                center={[22.5, 80]}
+                zoom={4.4}
+                minZoom={4}
+                maxZoom={10}
+                scrollWheelZoom
+                className="india-map"
+              >
+                <TileLayer
+                  attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                  url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                />
+
+                <MapFocus position={position} />
+
+                {filtered.map((region) => {
+                  const isActive = selected?.id === region.id;
+                  return (
+                    <CircleMarker
+                      key={region.id}
+                      center={[region.latitude, region.longitude]}
+                      radius={isActive ? 13 : 8}
+                      pathOptions={{
+                        color: MarkerColor(region),
+                        fillColor: MarkerColor(region),
+                        fillOpacity: isActive ? 0.92 : 0.62,
+                        weight: isActive ? 4 : 2,
+                        opacity: 0.9,
+                      }}
+                      eventHandlers={{
+                        click: () => setSelectedId(region.id),
+                      }}
+                    >
+                      <Popup>
+                        <strong>{region.district}</strong>
+                        <br />
+                        {region.state} · {region.primary_stress}
+                        <br />
+                        {region.annual_rainfall_mm} mm · {region.soil_type}
+                      </Popup>
+                    </CircleMarker>
+                  );
+                })}
+              </MapContainer>
+
+              <div className="map-legend">
+                {Object.entries(STRESS_COLORS).map(([stress, color]) => (
+                  <span key={stress}>
+                    <i style={{ background: color }} />
+                    {stress}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </Panel>
+
+          <aside className="map-detail">
+            {selected ? (
+              <>
+                <Panel className="region-card">
+                  <div className="region-card__head">
+                    <span
+                      className="region-card__icon"
+                      style={{ color: MarkerColor(selected) }}
+                    >
+                      <StressIcon size={20} />
+                    </span>
+                    <div>
+                      <p className="eyebrow">Selected district</p>
+                      <h2>{selected.district}</h2>
+                      <p className="region-card__state">
+                        {selected.state} · {selected.agro_climatic_zone}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="region-badges">
+                    <Badge stress={selected.primary_stress}>
+                      Primary: {selected.primary_stress}
+                    </Badge>
+                    {selected.secondary_stress &&
+                      selected.secondary_stress !== selected.primary_stress && (
+                        <Badge stress={selected.secondary_stress}>
+                          Secondary: {selected.secondary_stress}
+                        </Badge>
+                      )}
+                  </div>
+
+                  <div className="region-stats">
+                    <div>
+                      <span>Annual rainfall</span>
+                      <strong>{selected.annual_rainfall_mm} mm</strong>
+                    </div>
+                    <div>
+                      <span>Rainfall variability</span>
+                      <strong>{selected.rainfall_variability_pct}%</strong>
+                    </div>
+                    <div>
+                      <span>Avg. temperature</span>
+                      <strong>{selected.avg_temp_c} °C</strong>
+                    </div>
+                    <div>
+                      <span>Drought months</span>
+                      <strong>{selected.drought_months}</strong>
+                    </div>
+                  </div>
+
+                  <div className="region-soil">
+                    <strong>{selected.soil_type}</strong>
+                    <p>
+                      {selected.texture} · pH {selected.ph_min}–{selected.ph_max} ·{" "}
+                      {selected.water_holding_capacity} water holding ·{" "}
+                      {selected.drainage} drainage
+                    </p>
+                  </div>
+
+                  <Link
+                    className="btn btn-ghost region-card__cta"
+                    to={`/recommendations?state=${encodeURIComponent(
+                      selected.state
+                    )}&district=${encodeURIComponent(selected.district)}`}
+                  >
+                    Score varieties for this district <ArrowUpRight size={15} />
+                  </Link>
+                </Panel>
+
+                <Panel
+                  title="Best documented fits"
+                  description={`Ranked for ${selected.primary_stress?.toLowerCase()} stress in ${selected.soil_type?.toLowerCase()}.`}
+                  icon={Sprout}
+                >
+                  {recommendations.loading && <LoadingRows rows={3} height={52} />}
+                  {recommendations.error && (
+                    <ErrorState
+                      message={recommendations.error}
+                      onRetry={recommendations.reload}
+                    />
+                  )}
+                  {recommendations.data?.length === 0 && (
+                    <p className="tiny">
+                      No variety is documented for this district yet.
+                    </p>
+                  )}
+                  {recommendations.data?.map((item) => (
+                    <div className="data-row" key={item.seed.id}>
+                      <div className="data-row__body">
+                        <strong>{item.seed.name}</strong>
+                        <span>
+                          {item.seed.crop} · {item.band} · evidence{" "}
+                          {item.evidence.confidence}/100
+                        </span>
+                      </div>
+                      <span className="data-row__value">{Math.round(item.score)}</span>
+                    </div>
+                  ))}
+                </Panel>
+              </>
+            ) : (
+              <Panel>
+                <p className="tiny">Select a district marker to inspect its profile.</p>
+              </Panel>
+            )}
+          </aside>
+        </div>
+      )}
+
+      <Note title="About these layers" icon={Info}>
+        Climate values are 1991–2020 district normals and soil attributes come from
+        regional survey summaries. A layer describing drought or salinity pressure is
+        not a live alert or an official risk classification; always check the current
+        season with the local agriculture department.
+      </Note>
     </div>
   );
 }

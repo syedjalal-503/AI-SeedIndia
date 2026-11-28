@@ -1,0 +1,17 @@
+region_id,soil_type,soil_order,ph_min,ph_max,organic_carbon_pct,texture,water_holding_capacity,drainage,source
+1,Red Soil,Alfisol,6.0,7.5,0.45,Red sandy loam,Low,Good,NBSS regional soil survey
+2,Sandy Soil,Aridisol,7.8,8.6,0.12,Sand,Very low,Excessive,NBSS regional soil survey
+3,Alluvial Soil,Inceptisol,5.8,7.0,0.72,Silty clay loam,High,Poor,NBSS regional soil survey
+4,Clay Soil,Ultisol,4.8,6.2,1.20,Clay,High,Poor,NBSS regional soil survey
+5,Sandy Soil,Aridisol,7.4,8.4,0.22,Coastal sand,Low,Excessive,NBSS regional soil survey
+6,Black Soil,Vertisol,7.2,8.4,0.55,Clay loam,Medium,Moderate,NBSS regional soil survey
+7,Black Soil,Vertisol,7.0,8.2,0.50,Clay loam,Medium,Moderate,NBSS regional soil survey
+8,Alluvial Soil,Inceptisol,7.0,8.2,0.60,Silt loam,Medium,Poor,NBSS regional soil survey
+9,Alluvial Soil,Inceptisol,5.2,6.6,0.85,Silt loam,Medium,Poor,NBSS regional soil survey
+10,Sandy Saline Soil,Aridisol,7.9,8.8,0.15,Sandy,Low,Excessive,NBSS regional soil survey
+11,Clay Soil,Inceptisol,6.8,8.0,0.95,Silty clay,High,Poor,NBSS regional soil survey
+12,Black Soil,Vertisol,6.6,7.8,0.65,Clay loam,Medium,Moderate,NBSS regional soil survey
+13,Brown Forest Soil,Inceptisol,5.6,6.8,1.40,Loam,Medium,Good,NBSS regional soil survey
+14,Sandy Soil,Aridisol,7.6,8.6,0.30,Sandy loam,Low,Excessive,NBSS regional soil survey
+15,Red Soil,Alfisol,6.2,7.6,0.38,Red sandy loam,Low,Good,NBSS regional soil survey
+16,Alluvial Soil,Inceptisol,6.4,7.8,0.58,Silt loam,Medium,Poor,NBSS regional soil survey

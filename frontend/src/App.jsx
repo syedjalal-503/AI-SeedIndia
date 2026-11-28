@@ -5,9 +5,7 @@ import SeedExplorer from "./pages/SeedExplorer";
 import Recommendations from "./pages/Recommendations";
 import ClimateMap from "./pages/ClimateMap";
 import AIAssistant from "./pages/AIAssistant";
-
-
-
+import AgriCycle from "./pages/AgriCycle";
 
 export default function App() {
   return (
@@ -19,6 +17,7 @@ export default function App() {
         <Route path="/climate-map" element={<ClimateMap />} />
         <Route path="/recommendations" element={<Recommendations />} />
         <Route path="/ai-assistant" element={<AIAssistant />} />
+        <Route path="/agricycle" element={<AgriCycle />} />
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Routes>
     </DashboardLayout>

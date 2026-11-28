@@ -3,16 +3,18 @@ import {
   LayoutDashboard,
   Sprout,
   Map,
-  BrainCircuit,
   Lightbulb,
+  BrainCircuit,
+  Recycle,
 } from "lucide-react";
 
 const menuItems = [
   { name: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
   { name: "Seed Explorer", path: "/seed-explorer", icon: Sprout },
   { name: "Climate Map", path: "/climate-map", icon: Map },
-  { name: "AI Recommendations", path: "/recommendations", icon: Lightbulb },
-  { name: "AI Assistant", path: "/ai-assistant", icon: BrainCircuit },
+  { name: "Recommendations", path: "/recommendations", icon: Lightbulb },
+  { name: "Assistant", path: "/ai-assistant", icon: BrainCircuit },
+  { name: "AgriCycle", path: "/agricycle", icon: Recycle },
 ];
 
 export default function Sidebar() {
@@ -20,7 +22,7 @@ export default function Sidebar() {
     <aside className="sidebar">
       <div className="brand">
         <div className="brand-icon">
-          <Sprout size={25} />
+          <Sprout size={23} />
         </div>
         <div>
           <h2>AI-SeedIndia</h2>
@@ -37,20 +39,24 @@ export default function Sidebar() {
             <NavLink
               key={item.path}
               to={item.path}
-              className={({ isActive }) =>
-                `nav-item ${isActive ? "active" : ""}`
-              }
+              className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
             >
-              <Icon size={19} />
+              <Icon size={18} />
               <span>{item.name}</span>
             </NavLink>
           );
         })}
       </nav>
 
-      <div className="sidebar-footer">
-        <div className="status-dot" />
-        <span>Prototype environment</span>
+      <div className="sidebar-panel">
+        <p>
+          <span className="status-dot" />
+          Curated dataset
+        </p>
+        <span>
+          Landrace and farmers' variety records, each with a trait set, source
+          and evidence level.
+        </span>
       </div>
     </aside>
   );

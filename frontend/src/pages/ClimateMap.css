@@ -1,379 +1,192 @@
-
-.climate-map-page {
+.map-filter-panel {
   display: flex;
-  flex-direction: column;
-  gap: 20px;
-  color: #193b29;
-}
-
-.climate-map-heading {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 15px;
-}
-
-.climate-map-heading h1 {
-  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  margin: 0;
-  font-size: 29px;
+  gap: 14px;
+  padding: 16px 18px;
 }
 
-.climate-map-heading h1 svg {
-  color: #547e58;
-}
-
-.climate-map-heading p:not(.eyebrow) {
-  color: #75847a;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.map-demo-badge {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-  padding: 9px 12px;
-  border-radius: 20px;
-  background: #edf3e8;
-  color: #547346;
+.map-count {
+  margin-left: auto;
+  color: var(--muted);
   font-size: 11px;
   font-weight: 700;
 }
 
-.map-demo-badge span {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #8aa66b;
-}
-
-.map-warning {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  padding: 14px;
-  background: #faf7ed;
-  border: 1px solid #eadfbe;
-  border-radius: 11px;
-  color: #806b35;
-}
-
-.map-warning strong {
-  font-size: 12px;
-}
-
-.map-warning p {
-  color: #81795f;
-  font-size: 11px;
-  line-height: 1.6;
-  margin: 5px 0 0;
-}
-
-.map-filter-panel,
-.map-container-panel,
-.region-details-panel,
-.map-bottom-note {
-  background: white;
-  border: 1px solid #e8eee7;
-  border-radius: 13px;
-}
-
-.map-filter-panel {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 15px;
-  padding: 16px 19px;
-}
-
-.map-filter-heading {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #416b49;
-}
-
-.map-filter-heading strong {
-  font-size: 12px;
-}
-
-.stress-filter-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.stress-filter-buttons button {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 9px 12px;
-  border: 1px solid #e2eae0;
-  border-radius: 8px;
-  background: white;
-  color: #64796a;
-  font-size: 11px;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.stress-filter-buttons button:hover {
-  background: #f3f7f0;
-}
-
-.stress-filter-buttons button.selected {
-  background: #1c5033;
-  color: white;
-  border-color: #1c5033;
-}
-
-.climate-map-layout {
+.map-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 285px;
-  gap: 16px;
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr) 356px;
+  gap: 20px;
+  align-items: start;
 }
 
-.map-container-panel {
+.map-panel {
+  padding: 12px;
   overflow: hidden;
-  min-width: 0;
 }
 
-.map-topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 17px 18px;
-  border-bottom: 1px solid #edf1ec;
+.map-frame {
+  position: relative;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 34px -28px rgba(16, 36, 26, 0.6) inset;
 }
 
-.map-topbar > div {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.map-topbar strong {
-  font-size: 13px;
-}
-
-.map-topbar span {
-  color: #87948b;
-  font-size: 10px;
-}
-
-.map-location-count {
-  background: #edf4e9;
-  color: #547346 !important;
-  padding: 7px 10px;
-  border-radius: 20px;
-  white-space: nowrap;
-}
-
-.leaflet-map-wrapper {
+.india-map {
   width: 100%;
-  height: 475px;
-  background: #eaf0e8;
-}
-
-.india-leaflet-map {
-  width: 100%;
-  height: 100%;
+  height: 512px;
+  background: #e8f0e5;
   z-index: 1;
 }
 
+.leaflet-container {
+  font-family: var(--font);
+}
+
 .map-legend {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 500;
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 18px;
-  padding: 15px 18px;
-  border-top: 1px solid #edf1ec;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-2);
+  backdrop-filter: blur(6px);
 }
 
-.map-legend div {
-  display: flex;
+.map-legend span {
+  display: inline-flex;
   align-items: center;
-  gap: 7px;
-  color: #687a6d;
+  gap: 6px;
+  color: var(--ink-soft);
   font-size: 10px;
+  font-weight: 600;
 }
 
-.map-legend div span {
-  width: 9px;
-  height: 9px;
+.map-legend i {
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
 }
 
-.region-details-panel {
-  padding: 20px;
-}
-
-.region-details-title {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid #edf1ec;
-}
-
-.region-details-icon {
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  background: #edf4e9;
-  color: #416b49;
-  border-radius: 10px;
-}
-
-.region-details-title .eyebrow {
-  margin-bottom: 4px;
-  font-size: 9px;
-}
-
-.region-details-title h2 {
-  font-size: 14px;
-  margin: 0;
-}
-
-.region-details-panel > h3 {
-  font-size: 21px;
-  margin: 22px 0 4px;
-}
-
-.region-city {
-  color: #87948b;
-  font-size: 12px;
-  margin: 0;
-}
-
-.region-stress-card {
+.map-detail {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-top: 22px;
-  padding: 14px;
-  border-radius: 10px;
-  background: #f6f8f4;
+  gap: 14px;
+  position: sticky;
+  top: 84px;
 }
 
-.region-stress-card > span {
-  color: #859087;
-  font-size: 10px;
+.region-card__head {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
 }
 
-.region-stress-card strong {
-  font-size: 18px;
+.region-card__icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--surface-sunken);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-1);
 }
 
-.region-stress-card p {
-  color: #788676;
-  font-size: 11px;
-  line-height: 1.6;
-  margin: 0;
+.region-card h2 {
+  font-size: 21px;
+  letter-spacing: -0.02em;
 }
 
-.region-crops {
-  margin-top: 22px;
+.region-card__state {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 11.5px;
 }
 
-.region-crops > strong {
-  font-size: 11px;
-}
-
-.region-crops > div {
+.region-badges {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
-  margin-top: 11px;
+  margin-top: 14px;
 }
 
-.region-crops span {
-  background: #edf4e9;
-  color: #537451;
-  padding: 7px 9px;
-  border-radius: 20px;
-  font-size: 10px;
+.region-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
 }
 
-.region-evidence {
-  display: flex;
-  gap: 9px;
-  align-items: flex-start;
-  padding-top: 17px;
-  margin-top: 20px;
-  border-top: 1px solid #edf1ec;
-  color: #829087;
+.region-stats > div {
+  padding: 10px;
+  border-radius: var(--r-xs);
+  background: var(--surface-sunken);
+  border: 1px solid var(--line);
 }
 
-.region-evidence svg {
-  flex-shrink: 0;
-  margin-top: 2px;
+.region-stats span {
+  display: block;
+  color: var(--muted-soft);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-.region-evidence p {
-  font-size: 10px;
-  line-height: 1.7;
-  margin: 0;
+.region-stats strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--forest);
 }
 
-.map-bottom-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 16px;
-  color: #537451;
-  background: #f2f5ed;
-  border-color: #e2e9da;
+.region-soil {
+  margin-top: 12px;
+  padding: 11px 12px;
+  border-radius: var(--r-xs);
+  background: linear-gradient(180deg, #f7fbf2, #eef6e7);
+  border: 1px solid var(--line);
 }
 
-.map-bottom-note strong {
+.region-soil strong {
   font-size: 12px;
 }
 
-.map-bottom-note p {
-  color: #788676;
-  font-size: 11px;
+.region-soil p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 10.5px;
   line-height: 1.6;
-  margin: 5px 0 0;
 }
 
-@media (max-width: 1000px) {
-  .climate-map-layout {
+.region-card__cta {
+  margin-top: 15px;
+  width: 100%;
+}
+
+@media (max-width: 1180px) {
+  .map-layout {
     grid-template-columns: 1fr;
   }
-
-  .region-details-panel {
-    min-height: auto;
+  .map-detail {
+    position: static;
   }
 }
 
-@media (max-width: 650px) {
-  .climate-map-heading {
-    flex-direction: column;
+@media (max-width: 700px) {
+  .india-map {
+    height: 400px;
   }
-
-  .map-filter-panel {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .stress-filter-buttons {
-    width: 100%;
-  }
-
-  .leaflet-map-wrapper {
-    height: 380px;
-  }
-
-  .map-topbar {
-    align-items: flex-start;
+  .map-count {
+    margin-left: 0;
   }
 }
