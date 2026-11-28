@@ -1,16 +1,21 @@
 import Sidebar from "./Sidebar";
 import Header from "./Header";
-import "./layout.css";
+import CompareBar from "../ui/CompareBar";
+import CompareDrawer from "../ui/CompareDrawer";
+import { useApp } from "../../context/AppContext.jsx";
 
 export default function DashboardLayout({ children }) {
-  return (
-    <div className="app-layout">
-      <Sidebar />
+  const { view } = useApp();
 
-      <div className="main-area">
+  return (
+    <div className={`app-layout ${view}-mode`}>
+      <Sidebar />
+      <div className="beej-main">
         <Header />
-        <main className="page-content">{children}</main>
+        <main className="beej-content">{children}</main>
       </div>
+      <CompareBar />
+      <CompareDrawer />
     </div>
   );
 }
