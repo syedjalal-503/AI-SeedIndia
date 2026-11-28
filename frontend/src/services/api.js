@@ -1,5 +1,5 @@
 /**
- * Client for the BeejMap backend. The Groq API key never reaches this file.
+ * Client for the AI-SeedIndia backend. The Groq API key never reaches this file.
  */
 
 /**

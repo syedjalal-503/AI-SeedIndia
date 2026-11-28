@@ -212,7 +212,7 @@ export default function Contribute() {
                 <button type="submit" className="btn btn-primary" disabled={saving}>
                   <Upload size={15} /> {saving ? "Submitting…" : "Submit unverified record"}
                 </button>
-                <span className="small muted">Stored on the BeejMap backend with a review flag.</span>
+                <span className="small muted">Stored on the AI-SeedIndia backend with a review flag.</span>
               </div>
             </form>
           )}

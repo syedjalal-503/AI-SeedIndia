@@ -1,4 +1,4 @@
-# Where to get real data for BeejMap
+# Where to get real data for AI-SeedIndia
 
 This prototype ships with 30 placeholder-labelled variety records and 34 estimated region
 profiles. Nothing here is a substitute for an accession record or a published trial.

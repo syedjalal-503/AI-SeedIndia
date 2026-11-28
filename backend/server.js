@@ -1,4 +1,4 @@
-// BeejMap backend.
+// AI-SeedIndia backend.
 // Keeps the Groq key off the browser, streams AI answers, and exposes the
 // prototype JSON datasets so a database can replace them later.
 //
@@ -26,7 +26,7 @@ app.use(express.json({ limit: "1mb" }));
 /* Prompts                                                             */
 /* ------------------------------------------------------------------ */
 
-const GUARDRAILS = `You are the BeejMap Seed Advisor inside a biodiversity prototype for traditional Indian crop varieties.
+const GUARDRAILS = `You are the AI-SeedIndia Seed Advisor inside a biodiversity prototype for traditional Indian crop varieties.
 Rules you must never break:
 1. Use ONLY the context data supplied in this conversation. It is prototype data and may be unverified.
 2. Never invent traits, tolerance levels, yields, genetics, dates, citations, URLs or statistics.
@@ -281,7 +281,7 @@ app.post("/api/contributions", async (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`BeejMap API on http://localhost:${PORT}`);
+  console.log(`AI-SeedIndia API on http://localhost:${PORT}`);
   if (!process.env.GROQ_API_KEY) {
     console.warn("GROQ_API_KEY is not set; /api/groq will return 500 until it is.");
   }

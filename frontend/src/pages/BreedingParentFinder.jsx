@@ -8,7 +8,7 @@ import "./BreedingParentFinder.css";
 
 /* ------------------------------------------------------------------
    The same 8 parent varieties as the original stored matrix.
-   Traits now come from the shared BeejMap dataset so the cross view and
+   Traits now come from the shared AI-SeedIndia dataset so the cross view and
    the rest of the app cannot drift apart.
 ------------------------------------------------------------------- */
 const PARENT_IDS = ["v03", "v04", "v01", "v05", "v06", "v07", "v08", "v09"];
@@ -429,7 +429,7 @@ export default function BreedingParentFinder() {
         <div>
           <strong>About these records</strong>
           <p>
-            Stress levels come from the shared BeejMap dataset and remain unverified. Replace them by
+            Stress levels come from the shared AI-SeedIndia dataset and remain unverified. Replace them by
             adding sourced results to the variety evidence and to VERIFIED_OVERRIDES in this file. No
             breeding or climate suitability claim is made.
           </p>

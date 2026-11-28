@@ -83,7 +83,7 @@ export function exportRecommendationCsv({ results, region, stress, crop, estimat
   const stamp = new Date().toISOString().slice(0, 10);
   download(
     `\uFEFF${csv}`,
-    `beejmap-recommendation-${region.district.replace(/\s+/g, "-").toLowerCase()}-${stamp}.csv`,
+    `ai-seed-india-recommendation-${region.district.replace(/\s+/g, "-").toLowerCase()}-${stamp}.csv`,
     "text/csv;charset=utf-8",
   );
 }

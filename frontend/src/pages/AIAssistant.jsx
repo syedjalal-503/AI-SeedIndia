@@ -367,7 +367,7 @@ export default function AIAssistant() {
           </form>
           <p className="chat-foot">
             {SpeechRecognition
-              ? "Voice input uses your browser's speech recognition. Nothing is recorded by BeejMap."
+              ? "Voice input uses your browser's speech recognition. Nothing is recorded by AI-SeedIndia."
               : "Voice input is not supported in this browser. Typing works everywhere."}
           </p>
         </section>

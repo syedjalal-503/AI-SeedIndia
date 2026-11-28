@@ -28,7 +28,7 @@ export default function Sidebar() {
           <Wheat size={24} aria-hidden="true" />
         </div>
         <div>
-          <h2>BeejMap</h2>
+          <h2>AI-SeedIndia</h2>
           <span>Seed · climate · evidence</span>
         </div>
       </div>

@@ -1,5 +1,5 @@
 /**
- * BeejMap matching engine.
+ * AI-SeedIndia matching engine.
  *
  * Everything here is deliberately transparent: each recommendation exposes the
  * four score components, the evidence behind the matched trait, and the gaps.

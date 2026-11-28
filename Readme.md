@@ -1,8 +1,8 @@
-# BeejMap
+# AI-SeedIndia
 
 **Mapping India's traditional seed varieties to climate-stressed regions.**
 
-BeejMap is a data-driven prototype that connects indigenous landraces and farmers' varieties with
+AI-SeedIndia is a data-driven prototype that connects indigenous landraces and farmers' varieties with
 districts facing drought, flood, salinity and heat stress. Every recommendation shows its score
 breakdown, the evidence behind the matched trait, and a plain list of what is missing.
 

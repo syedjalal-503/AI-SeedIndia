@@ -1,6 +1,6 @@
 {
   "meta": {
-    "dataset": "BeejMap traditional variety register",
+    "dataset": "AI-SeedIndia traditional variety register",
     "schema_version": 1,
     "updated": "2026-11-29",
     "disclaimer": "Prototype data: every record must be verified against an accession record, a published trial or a named institute before use. Trait levels marked Unknown are genuinely unknown here, not zero.",
@@ -91,7 +91,7 @@
         },
         {
           "id": "ev-v03-2",
-          "source_name": "BeejMap prototype trait note (no trial source attached)",
+          "source_name": "AI-SeedIndia prototype trait note (no trial source attached)",
           "source_type": "Prototype placeholder",
           "citation": "Placeholder: replace with an ICAR/NBPGR evaluation of Kalanamak under sodic or saline soil.",
           "url": null,
@@ -128,7 +128,7 @@
         },
         {
           "id": "ev-v04-2",
-          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_name": "AI-SeedIndia prototype trait note (no source attached)",
           "source_type": "Prototype placeholder",
           "citation": "Placeholder: short duration is often treated as drought escape, but no trial is attached.",
           "url": null,
@@ -220,7 +220,7 @@
         },
         {
           "id": "ev-v07-2",
-          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_name": "AI-SeedIndia prototype trait note (no source attached)",
           "source_type": "Prototype placeholder",
           "citation": "Placeholder: add a composition study before relying on the nutrition claim.",
           "url": null,
@@ -257,7 +257,7 @@
         },
         {
           "id": "ev-v08-2",
-          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_name": "AI-SeedIndia prototype trait note (no source attached)",
           "source_type": "Prototype placeholder",
           "citation": "Placeholder: replace with a pest and waterlogging screening result.",
           "url": null,
@@ -293,7 +293,7 @@
         },
         {
           "id": "ev-v09-2",
-          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_name": "AI-SeedIndia prototype trait note (no source attached)",
           "source_type": "Prototype placeholder",
           "citation": "Placeholder: salinity tolerance claim needs a coastal screening trial.",
           "url": null,
@@ -330,7 +330,7 @@
         },
         {
           "id": "ev-v10-2",
-          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_name": "AI-SeedIndia prototype trait note (no source attached)",
           "source_type": "Prototype placeholder",
           "citation": "Placeholder: replace with a CCS HAU screening result.",
           "url": null,
@@ -386,7 +386,7 @@
       "evidence": [
         {
           "id": "ev-v12-1",
-          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_name": "AI-SeedIndia prototype trait note (no source attached)",
           "source_type": "Prototype placeholder",
           "citation": "Placeholder: Badsahbhog is known as an aromatic rice; attach a state institute record.",
           "url": null,
@@ -497,7 +497,7 @@
       "evidence": [
         {
           "id": "ev-v16-1",
-          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_name": "AI-SeedIndia prototype trait note (no source attached)",
           "source_type": "Prototype placeholder",
           "citation": "Placeholder: attach a state agricultural university or GI record for Dubraj.",
           "url": null,
@@ -534,7 +534,7 @@
         },
         {
           "id": "ev-v17-2",
-          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_name": "AI-SeedIndia prototype trait note (no source attached)",
           "source_type": "Prototype placeholder",
           "citation": "Placeholder: attach a nutritional composition table for the named landrace.",
           "url": null,
@@ -597,7 +597,7 @@
         },
         {
           "id": "ev-v19-2",
-          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_name": "AI-SeedIndia prototype trait note (no source attached)",
           "source_type": "Prototype placeholder",
           "citation": "Placeholder: add a composition study for the named landrace.",
           "url": null,
@@ -634,7 +634,7 @@
         },
         {
           "id": "ev-v20-2",
-          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_name": "AI-SeedIndia prototype trait note (no source attached)",
           "source_type": "Prototype placeholder",
           "citation": "Placeholder: cold tolerance is inferred from hill cultivation, not measured.",
           "url": null,
@@ -671,7 +671,7 @@
         },
         {
           "id": "ev-v21-2",
-          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_name": "AI-SeedIndia prototype trait note (no source attached)",
           "source_type": "Prototype placeholder",
           "citation": "Placeholder: add a calcium and micronutrient composition reference.",
           "url": null,
@@ -708,7 +708,7 @@
         },
         {
           "id": "ev-v22-2",
-          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_name": "AI-SeedIndia prototype trait note (no source attached)",
           "source_type": "Prototype placeholder",
           "citation": "Placeholder: salinity tolerance differs by landrace; verify before use.",
           "url": null,
@@ -745,7 +745,7 @@
         },
         {
           "id": "ev-v23-2",
-          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_name": "AI-SeedIndia prototype trait note (no source attached)",
           "source_type": "Prototype placeholder",
           "citation": "Placeholder: salinity tolerance is landrace specific and unverified here.",
           "url": null,
@@ -781,7 +781,7 @@
         },
         {
           "id": "ev-v24-2",
-          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_name": "AI-SeedIndia prototype trait note (no source attached)",
           "source_type": "Prototype placeholder",
           "citation": "Placeholder: cold tolerance reflects its hill growing zone, not a measured trial.",
           "url": null,
@@ -819,7 +819,7 @@
         },
         {
           "id": "ev-v25-2",
-          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_name": "AI-SeedIndia prototype trait note (no source attached)",
           "source_type": "Prototype placeholder",
           "citation": "Placeholder: add a Junagadh Agricultural University trial for saline coastal soils.",
           "url": null,
@@ -875,7 +875,7 @@
       "evidence": [
         {
           "id": "ev-v27-1",
-          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_name": "AI-SeedIndia prototype trait note (no source attached)",
           "source_type": "Prototype placeholder",
           "citation": "Placeholder: add a state university quality and stress screening record.",
           "url": null,
@@ -912,7 +912,7 @@
         },
         {
           "id": "ev-v28-2",
-          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_name": "AI-SeedIndia prototype trait note (no source attached)",
           "source_type": "Prototype placeholder",
           "citation": "Placeholder: salinity rating needs a trial on saline sandy soil.",
           "url": null,
@@ -949,7 +949,7 @@
         },
         {
           "id": "ev-v29-2",
-          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_name": "AI-SeedIndia prototype trait note (no source attached)",
           "source_type": "Prototype placeholder",
           "citation": "Placeholder: add a nutritional and salinity screening reference.",
           "url": null,
@@ -986,7 +986,7 @@
         },
         {
           "id": "ev-v30-2",
-          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_name": "AI-SeedIndia prototype trait note (no source attached)",
           "source_type": "Prototype placeholder",
           "citation": "Placeholder: salinity tolerance is variety specific and unverified here.",
           "url": null,

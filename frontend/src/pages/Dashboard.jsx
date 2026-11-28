@@ -58,7 +58,7 @@ export default function Dashboard() {
       <div className="page-header">
         <div>
           <p className="eyebrow">Mapping India's traditional seed diversity</p>
-          <h1>BeejMap Dashboard</h1>
+          <h1>AI-SeedIndia Dashboard</h1>
           <p>
             {isFarmer
               ? "See which traditional seeds are recorded for drought, flood and salty soil, and how strong the proof is."

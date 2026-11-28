@@ -24,7 +24,7 @@ export default function Header() {
     <header className="beej-header">
       <div className="beej-breadcrumb">
         <Link to="/dashboard" style={{ color: "inherit", textDecoration: "none" }}>
-          BeejMap
+          AI-SeedIndia
         </Link>
         <span aria-hidden="true">/</span>
         <strong>{title}</strong>

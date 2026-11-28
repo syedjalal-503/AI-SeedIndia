@@ -7,14 +7,14 @@ const MAX_COMPARE = 3;
 /** Global UI state: Farmer/Researcher view and the compare selection (max 3). */
 export function AppProvider({ children }) {
   const [view, setView] = useState(() => {
-    const saved = localStorage.getItem("beejmap-view");
+    const saved = localStorage.getItem("ai-seed-india-view");
     return saved === "farmer" ? "farmer" : "researcher";
   });
   const [compareIds, setCompareIds] = useState([]);
   const [compareOpen, setCompareOpen] = useState(false);
 
   useEffect(() => {
-    localStorage.setItem("beejmap-view", view);
+    localStorage.setItem("ai-seed-india-view", view);
   }, [view]);
 
   const toggleCompare = useCallback((id) => {

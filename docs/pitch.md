@@ -1,4 +1,4 @@
-# BeejMap — 5-slide pitch
+# AI-SeedIndia — 5-slide pitch
 
 ## Slide 1 · Problem
 
@@ -13,7 +13,7 @@ strong it is, or what is missing.
 
 ## Slide 2 · Solution
 
-**BeejMap** is a searchable evidence layer between gene-bank records and a stressed field.
+**AI-SeedIndia** is a searchable evidence layer between gene-bank records and a stressed field.
 
 - Pick a district on a map, a climate stress and a crop.
 - Get ranked traditional varieties with a transparent 40/25/15/20 score breakdown:

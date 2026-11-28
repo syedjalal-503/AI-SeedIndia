@@ -1,6 +1,6 @@
 {
   "meta": {
-    "dataset": "BeejMap region climate profiles",
+    "dataset": "AI-SeedIndia region climate profiles",
     "schema_version": 1,
     "updated": "2026-11-29",
     "disclaimer": "All rainfall, temperature, soil and hazard values in this file are ESTIMATES for prototype demonstration. They are rounded regional figures, not verified station records. Replace with IMD, ICAR and NBSS&LUP data before operational use.",
