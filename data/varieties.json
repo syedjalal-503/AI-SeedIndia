@@ -1,0 +1,999 @@
+{
+  "meta": {
+    "dataset": "BeejMap traditional variety register",
+    "schema_version": 1,
+    "updated": "2026-11-29",
+    "disclaimer": "Prototype data: every record must be verified against an accession record, a published trial or a named institute before use. Trait levels marked Unknown are genuinely unknown here, not zero.",
+    "trait_types": ["drought", "flood", "salinity", "heat", "cold", "pest", "aroma", "nutrition", "other"],
+    "statuses": ["Conserved", "Registered", "Evaluated", "Recommended for scale-up"],
+    "levels": ["High", "Medium", "Low", "Unknown"]
+  },
+  "varieties": [
+    {
+      "id": "v01",
+      "name": "Pokkali",
+      "crop": "Rice",
+      "local_names": ["Pokkali", "Pokkali rice"],
+      "states": ["Kerala"],
+      "districts": ["Alappuzha", "Ernakulam"],
+      "origin_region_ids": ["r01"],
+      "description": "Tall, long-duration rice grown in the tidal, brackish-water Pokkali system of coastal Kerala. Publicly reported as salt tolerant and adapted to waterlogged fields; exact tolerance limits are not recorded here.",
+      "traits": [
+        { "type": "salinity", "level": "High", "evidence_id": "ev-v01-1" },
+        { "type": "flood", "level": "High", "evidence_id": "ev-v01-1" },
+        { "type": "drought", "level": "Unknown", "evidence_id": null }
+      ],
+      "status": "Registered",
+      "evidence": [
+        {
+          "id": "ev-v01-1",
+          "source_name": "Kerala Agricultural University / NBPGR holdings (publicly reported)",
+          "source_type": "Institute report",
+          "citation": "Salinity and waterlogging adaptation widely reported for the Pokkali system. Confirm the accession record and trial data at NBPGR/KAU before use.",
+          "url": null,
+          "year": null,
+          "strength": "Documented"
+        }
+      ]
+    },
+    {
+      "id": "v02",
+      "name": "Kaipad rice (Kuthiru)",
+      "crop": "Rice",
+      "local_names": ["Kaipad", "Kuthiru", "Orkayama"],
+      "states": ["Kerala"],
+      "districts": ["Kasaragod", "Kannur"],
+      "origin_region_ids": ["r02"],
+      "description": "Traditional rice of the Kaipad saline tidal farming system in north Kerala. Reported to tolerate brackish-water conditions during part of its growth cycle.",
+      "traits": [
+        { "type": "salinity", "level": "High", "evidence_id": "ev-v02-1" },
+        { "type": "flood", "level": "High", "evidence_id": "ev-v02-1" },
+        { "type": "drought", "level": "Unknown", "evidence_id": null }
+      ],
+      "status": "Registered",
+      "evidence": [
+        {
+          "id": "ev-v02-1",
+          "source_name": "Kerala Agricultural University / Kaipad system research (publicly reported)",
+          "source_type": "Institute report",
+          "citation": "Kaipad rice is described in published work on saline-tolerant rice systems. Verify accession and tolerance thresholds before use.",
+          "url": null,
+          "year": null,
+          "strength": "Documented"
+        }
+      ]
+    },
+    {
+      "id": "v03",
+      "name": "Kalanamak",
+      "crop": "Rice",
+      "local_names": ["Kalanamak", "Kala Namak"],
+      "states": ["Uttar Pradesh"],
+      "districts": ["Siddharthnagar", "Gorakhpur", "Basti"],
+      "origin_region_ids": ["r03"],
+      "description": "Aromatic short-grain rice of eastern Uttar Pradesh with a Geographical Indication tag. Some reports associate it with moderately salt-affected soils, but that trait is not verified in this dataset.",
+      "traits": [
+        { "type": "aroma", "level": "High", "evidence_id": "ev-v03-1" },
+        { "type": "salinity", "level": "Medium", "evidence_id": "ev-v03-2" },
+        { "type": "drought", "level": "Unknown", "evidence_id": null },
+        { "type": "flood", "level": "Unknown", "evidence_id": null }
+      ],
+      "status": "Registered",
+      "evidence": [
+        {
+          "id": "ev-v03-1",
+          "source_name": "Geographical Indication Registry, Government of India (Kalanamak rice)",
+          "source_type": "Government record",
+          "citation": "Kalanamak is a registered GI product of Uttar Pradesh. Add the GI application number from the GI Registry when attaching the real record.",
+          "url": null,
+          "year": null,
+          "strength": "Documented"
+        },
+        {
+          "id": "ev-v03-2",
+          "source_name": "BeejMap prototype trait note (no trial source attached)",
+          "source_type": "Prototype placeholder",
+          "citation": "Placeholder: replace with an ICAR/NBPGR evaluation of Kalanamak under sodic or saline soil.",
+          "url": null,
+          "year": null,
+          "strength": "Unverified"
+        }
+      ]
+    },
+    {
+      "id": "v04",
+      "name": "Navara",
+      "crop": "Rice",
+      "local_names": ["Navara", "Njavara"],
+      "states": ["Kerala"],
+      "districts": ["Palakkad", "Malappuram"],
+      "origin_region_ids": ["r04"],
+      "description": "Short-duration traditional rice of Kerala, widely described as a medicinal or nutritional rice. Stress tolerance beyond drought avoidance is not documented in this dataset.",
+      "traits": [
+        { "type": "nutrition", "level": "High", "evidence_id": "ev-v04-1" },
+        { "type": "drought", "level": "Low", "evidence_id": "ev-v04-2" },
+        { "type": "flood", "level": "Unknown", "evidence_id": null },
+        { "type": "salinity", "level": "Unknown", "evidence_id": null }
+      ],
+      "status": "Conserved",
+      "evidence": [
+        {
+          "id": "ev-v04-1",
+          "source_name": "Published agronomic descriptions of Navara rice (publicly reported)",
+          "source_type": "Peer-reviewed paper",
+          "citation": "Navara is repeatedly described in published work on Kerala's medicinal rice. Attach the exact paper and DOI when available.",
+          "url": null,
+          "year": null,
+          "strength": "Documented"
+        },
+        {
+          "id": "ev-v04-2",
+          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_type": "Prototype placeholder",
+          "citation": "Placeholder: short duration is often treated as drought escape, but no trial is attached.",
+          "url": null,
+          "year": null,
+          "strength": "Unverified"
+        }
+      ]
+    },
+    {
+      "id": "v05",
+      "name": "Mapillai Samba",
+      "crop": "Rice",
+      "local_names": ["Mapillai Samba", "Maappillai Samba"],
+      "states": ["Tamil Nadu"],
+      "districts": ["Sivaganga", "Ramanathapuram", "Madurai"],
+      "origin_region_ids": ["r05"],
+      "description": "Red-kernel traditional rice of southern Tamil Nadu, farmer-reported as hardy in dry, rainfed conditions. Claims about drought tolerance are community knowledge here, not trial-verified.",
+      "traits": [
+        { "type": "drought", "level": "Medium", "evidence_id": "ev-v05-1" },
+        { "type": "nutrition", "level": "High", "evidence_id": "ev-v05-1" },
+        { "type": "salinity", "level": "Unknown", "evidence_id": null }
+      ],
+      "status": "Conserved",
+      "evidence": [
+        {
+          "id": "ev-v05-1",
+          "source_name": "Farmer and seed-bank descriptions from southern Tamil Nadu",
+          "source_type": "Farmer-reported",
+          "citation": "Community description of red rice used in dryland districts. Not a controlled trial; verify with TNAU or a local seed bank.",
+          "url": null,
+          "year": null,
+          "strength": "Farmer-reported"
+        }
+      ]
+    },
+    {
+      "id": "v06",
+      "name": "Chak-Hao",
+      "crop": "Rice",
+      "local_names": ["Chak-Hao", "Chakhao", "Black rice of Manipur"],
+      "states": ["Manipur"],
+      "districts": ["Imphal East", "Imphal West", "Bishnupur"],
+      "origin_region_ids": ["r06"],
+      "description": "Aromatic black rice of Manipur with a Geographical Indication tag. Known for aroma and anthocyanin-rich grain; climate stress traits are largely unrecorded.",
+      "traits": [
+        { "type": "aroma", "level": "High", "evidence_id": "ev-v06-1" },
+        { "type": "nutrition", "level": "High", "evidence_id": "ev-v06-1" },
+        { "type": "drought", "level": "Unknown", "evidence_id": null },
+        { "type": "flood", "level": "Unknown", "evidence_id": null }
+      ],
+      "status": "Registered",
+      "evidence": [
+        {
+          "id": "ev-v06-1",
+          "source_name": "Geographical Indication Registry, Government of India (Chak-Hao)",
+          "source_type": "Government record",
+          "citation": "Chak-Hao is a registered GI product of Manipur. Attach the GI number and the variety description from the registry.",
+          "url": null,
+          "year": null,
+          "strength": "Documented"
+        }
+      ]
+    },
+    {
+      "id": "v07",
+      "name": "Gobindobhog",
+      "crop": "Rice",
+      "local_names": ["Gobindobhog", "Gobindbhog"],
+      "states": ["West Bengal"],
+      "districts": ["Purba Bardhaman", "Nadia"],
+      "origin_region_ids": ["r07"],
+      "description": "Short-grain aromatic rice of West Bengal with a Geographical Indication tag, used for festive preparations. Stress tolerance traits are not established here.",
+      "traits": [
+        { "type": "aroma", "level": "High", "evidence_id": "ev-v07-1" },
+        { "type": "nutrition", "level": "Medium", "evidence_id": "ev-v07-2" },
+        { "type": "flood", "level": "Unknown", "evidence_id": null },
+        { "type": "drought", "level": "Unknown", "evidence_id": null }
+      ],
+      "status": "Registered",
+      "evidence": [
+        {
+          "id": "ev-v07-1",
+          "source_name": "Geographical Indication Registry, Government of India (Gobindobhog)",
+          "source_type": "Government record",
+          "citation": "Gobindobhog is a registered GI product of West Bengal. Attach the GI application details.",
+          "url": null,
+          "year": null,
+          "strength": "Documented"
+        },
+        {
+          "id": "ev-v07-2",
+          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_type": "Prototype placeholder",
+          "citation": "Placeholder: add a composition study before relying on the nutrition claim.",
+          "url": null,
+          "year": null,
+          "strength": "Unverified"
+        }
+      ]
+    },
+    {
+      "id": "v08",
+      "name": "Kattuyanam",
+      "crop": "Rice",
+      "local_names": ["Kattuyanam", "Kattu Yanam"],
+      "states": ["Tamil Nadu"],
+      "districts": ["Sivaganga", "Virudhunagar"],
+      "origin_region_ids": ["r05"],
+      "description": "Tall, long-duration traditional rice of Tamil Nadu, reported by farmers and seed savers as able to withstand dry spells. No controlled trial data is attached here.",
+      "traits": [
+        { "type": "drought", "level": "High", "evidence_id": "ev-v08-1" },
+        { "type": "flood", "level": "Low", "evidence_id": "ev-v08-2" },
+        { "type": "pest", "level": "Medium", "evidence_id": "ev-v08-2" },
+        { "type": "salinity", "level": "Unknown", "evidence_id": null }
+      ],
+      "status": "Conserved",
+      "evidence": [
+        {
+          "id": "ev-v08-1",
+          "source_name": "Farmer and seed-bank descriptions, southern Tamil Nadu",
+          "source_type": "Farmer-reported",
+          "citation": "Community description of drought hardiness. Verify with a TNAU trial or a documented field evaluation.",
+          "url": null,
+          "year": null,
+          "strength": "Farmer-reported"
+        },
+        {
+          "id": "ev-v08-2",
+          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_type": "Prototype placeholder",
+          "citation": "Placeholder: replace with a pest and waterlogging screening result.",
+          "url": null,
+          "year": null,
+          "strength": "Unverified"
+        }
+      ]
+    },
+    {
+      "id": "v09",
+      "name": "Kalajira",
+      "crop": "Rice",
+      "local_names": ["Kalajira", "Kala Jeera rice"],
+      "states": ["Odisha"],
+      "districts": ["Cuttack", "Puri"],
+      "origin_region_ids": ["r08"],
+      "description": "Small-grained aromatic rice of coastal Odisha. Coastal growers report some salinity tolerance, but the claim is unverified in this dataset.",
+      "traits": [
+        { "type": "aroma", "level": "High", "evidence_id": "ev-v09-1" },
+        { "type": "salinity", "level": "Medium", "evidence_id": "ev-v09-2" },
+        { "type": "flood", "level": "Unknown", "evidence_id": null }
+      ],
+      "status": "Conserved",
+      "evidence": [
+        {
+          "id": "ev-v09-1",
+          "source_name": "Published descriptions of Odisha aromatic rice (publicly reported)",
+          "source_type": "Institute report",
+          "citation": "Kalajira is described as an aromatic rice of coastal Odisha. Attach a specific institute publication.",
+          "url": null,
+          "year": null,
+          "strength": "Documented"
+        },
+        {
+          "id": "ev-v09-2",
+          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_type": "Prototype placeholder",
+          "citation": "Placeholder: salinity tolerance claim needs a coastal screening trial.",
+          "url": null,
+          "year": null,
+          "strength": "Unverified"
+        }
+      ]
+    },
+    {
+      "id": "v10",
+      "name": "Taraori Basmati",
+      "crop": "Rice",
+      "local_names": ["Taraori Basmati", "Basmati 370 type"],
+      "states": ["Haryana"],
+      "districts": ["Karnal", "Kaithal"],
+      "origin_region_ids": ["r09"],
+      "description": "Traditional aromatic basmati rice of the Karnal-Taraori belt. Aroma is well documented; salinity and drought ratings here are placeholders.",
+      "traits": [
+        { "type": "aroma", "level": "High", "evidence_id": "ev-v10-1" },
+        { "type": "salinity", "level": "Medium", "evidence_id": "ev-v10-2" },
+        { "type": "drought", "level": "Low", "evidence_id": "ev-v10-2" },
+        { "type": "heat", "level": "Unknown", "evidence_id": null }
+      ],
+      "status": "Conserved",
+      "evidence": [
+        {
+          "id": "ev-v10-1",
+          "source_name": "Basmati export and GI documentation (publicly reported)",
+          "source_type": "Government record",
+          "citation": "Aromatic basmati types from the Taraori belt are documented in GI and export records. Attach the exact notification.",
+          "url": null,
+          "year": null,
+          "strength": "Documented"
+        },
+        {
+          "id": "ev-v10-2",
+          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_type": "Prototype placeholder",
+          "citation": "Placeholder: replace with a CCS HAU screening result.",
+          "url": null,
+          "year": null,
+          "strength": "Unverified"
+        }
+      ]
+    },
+    {
+      "id": "v11",
+      "name": "Kalo Nunia",
+      "crop": "Rice",
+      "local_names": ["Kalo Nunia", "Kalonunia"],
+      "states": ["Assam"],
+      "districts": ["Nagaon", "Morigaon"],
+      "origin_region_ids": ["r10"],
+      "description": "Aromatic black rice of Assam's brahmaputra floodplain. Local growers associate it with standing water, but no trial is attached.",
+      "traits": [
+        { "type": "aroma", "level": "Medium", "evidence_id": "ev-v11-1" },
+        { "type": "flood", "level": "Medium", "evidence_id": "ev-v11-1" },
+        { "type": "drought", "level": "Unknown", "evidence_id": null },
+        { "type": "salinity", "level": "Unknown", "evidence_id": null }
+      ],
+      "status": "Conserved",
+      "evidence": [
+        {
+          "id": "ev-v11-1",
+          "source_name": "Assam Agricultural University / farmer descriptions (publicly reported)",
+          "source_type": "Farmer-reported",
+          "citation": "Community and institute descriptions of Kalo Nunia in floodplain rice. Not a controlled trial; verify locally.",
+          "url": null,
+          "year": null,
+          "strength": "Farmer-reported"
+        }
+      ]
+    },
+    {
+      "id": "v12",
+      "name": "Badsahbhog",
+      "crop": "Rice",
+      "local_names": ["Badsahbhog", "Badsabhog"],
+      "states": ["West Bengal"],
+      "districts": ["Nadia", "Murshidabad"],
+      "origin_region_ids": ["r11"],
+      "description": "Aromatic rice of lower West Bengal, grown for special-occasion meals. Only aroma is recorded; stress traits are unknown.",
+      "traits": [
+        { "type": "aroma", "level": "High", "evidence_id": "ev-v12-1" },
+        { "type": "nutrition", "level": "Unknown", "evidence_id": null },
+        { "type": "flood", "level": "Unknown", "evidence_id": null },
+        { "type": "drought", "level": "Unknown", "evidence_id": null }
+      ],
+      "status": "Conserved",
+      "evidence": [
+        {
+          "id": "ev-v12-1",
+          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_type": "Prototype placeholder",
+          "citation": "Placeholder: Badsahbhog is known as an aromatic rice; attach a state institute record.",
+          "url": null,
+          "year": null,
+          "strength": "Unverified"
+        }
+      ]
+    },
+    {
+      "id": "v13",
+      "name": "Chittimutyalu",
+      "crop": "Rice",
+      "local_names": ["Chittimutyalu", "Chittimuthyalu"],
+      "states": ["Andhra Pradesh"],
+      "districts": ["East Godavari", "West Godavari"],
+      "origin_region_ids": ["r12"],
+      "description": "Small-grained traditional rice of the Godavari delta, described locally as a nutritious rice. Drought and salinity ratings are unverified.",
+      "traits": [
+        { "type": "nutrition", "level": "High", "evidence_id": "ev-v13-1" },
+        { "type": "drought", "level": "Medium", "evidence_id": "ev-v13-1" },
+        { "type": "salinity", "level": "Unknown", "evidence_id": null },
+        { "type": "flood", "level": "Unknown", "evidence_id": null }
+      ],
+      "status": "Conserved",
+      "evidence": [
+        {
+          "id": "ev-v13-1",
+          "source_name": "Farmer-reported description, Godavari delta",
+          "source_type": "Farmer-reported",
+          "citation": "Local description only. Confirm with an ANGRAU evaluation before use.",
+          "url": null,
+          "year": null,
+          "strength": "Farmer-reported"
+        }
+      ]
+    },
+    {
+      "id": "v14",
+      "name": "Karuppu Kavuni",
+      "crop": "Rice",
+      "local_names": ["Karuppu Kavuni", "Black Kavuni"],
+      "states": ["Tamil Nadu"],
+      "districts": ["Thanjavur", "Sivaganga"],
+      "origin_region_ids": ["r13"],
+      "description": "Black-kernel traditional rice of Tamil Nadu, valued for its colour and nutrition. Stress tolerance claims are community knowledge only.",
+      "traits": [
+        { "type": "nutrition", "level": "High", "evidence_id": "ev-v14-1" },
+        { "type": "drought", "level": "Medium", "evidence_id": "ev-v14-1" },
+        { "type": "flood", "level": "Unknown", "evidence_id": null },
+        { "type": "salinity", "level": "Unknown", "evidence_id": null }
+      ],
+      "status": "Conserved",
+      "evidence": [
+        {
+          "id": "ev-v14-1",
+          "source_name": "Farmer and seed-bank descriptions, Tamil Nadu",
+          "source_type": "Farmer-reported",
+          "citation": "Community description of a black rice landrace. Not a controlled trial; verify with TNAU.",
+          "url": null,
+          "year": null,
+          "strength": "Farmer-reported"
+        }
+      ]
+    },
+    {
+      "id": "v15",
+      "name": "Sathi",
+      "crop": "Rice",
+      "local_names": ["Sathi", "Satha"],
+      "states": ["Bihar"],
+      "districts": ["Saran", "Muzaffarpur"],
+      "origin_region_ids": ["r14"],
+      "description": "Deepwater rice traditionally grown in the flood-prone Saran belt of Bihar. Long-standing local use in standing water, but no trial record is attached here.",
+      "traits": [
+        { "type": "flood", "level": "High", "evidence_id": "ev-v15-1" },
+        { "type": "drought", "level": "Unknown", "evidence_id": null },
+        { "type": "salinity", "level": "Unknown", "evidence_id": null }
+      ],
+      "status": "Conserved",
+      "evidence": [
+        {
+          "id": "ev-v15-1",
+          "source_name": "Farmer-reported deepwater rice use, Saran (Bihar)",
+          "source_type": "Farmer-reported",
+          "citation": "Community knowledge of a deepwater rice. Verify with a Bihar Agricultural University or NBPGR record.",
+          "url": null,
+          "year": null,
+          "strength": "Farmer-reported"
+        }
+      ]
+    },
+    {
+      "id": "v16",
+      "name": "Dubraj",
+      "crop": "Rice",
+      "local_names": ["Dubraj", "Duwraj"],
+      "states": ["Madhya Pradesh", "Chhattisgarh"],
+      "districts": ["Balaghat", "Rajnandgaon"],
+      "origin_region_ids": ["r15"],
+      "description": "Scented traditional rice of central India, grown for its eating quality. Only aroma is recorded.",
+      "traits": [
+        { "type": "aroma", "level": "High", "evidence_id": "ev-v16-1" },
+        { "type": "drought", "level": "Unknown", "evidence_id": null },
+        { "type": "flood", "level": "Unknown", "evidence_id": null },
+        { "type": "salinity", "level": "Unknown", "evidence_id": null }
+      ],
+      "status": "Conserved",
+      "evidence": [
+        {
+          "id": "ev-v16-1",
+          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_type": "Prototype placeholder",
+          "citation": "Placeholder: attach a state agricultural university or GI record for Dubraj.",
+          "url": null,
+          "year": null,
+          "strength": "Unverified"
+        }
+      ]
+    },
+    {
+      "id": "v17",
+      "name": "Kodo Millet (Kodon)",
+      "crop": "Millet",
+      "local_names": ["Kodo", "Kodon", "Arikelu"],
+      "states": ["Madhya Pradesh", "Tamil Nadu"],
+      "districts": ["Dindori", "Vellore"],
+      "origin_region_ids": ["r16", "r05"],
+      "description": "Hardy small millet traditionally grown on marginal, rainfed land. Widely described as drought tolerant; the rating is documented at the crop level, not for a named landrace.",
+      "traits": [
+        { "type": "drought", "level": "High", "evidence_id": "ev-v17-1" },
+        { "type": "nutrition", "level": "High", "evidence_id": "ev-v17-2" },
+        { "type": "salinity", "level": "Unknown", "evidence_id": null },
+        { "type": "flood", "level": "Low", "evidence_id": null }
+      ],
+      "status": "Conserved",
+      "evidence": [
+        {
+          "id": "ev-v17-1",
+          "source_name": "ICAR small millets crop description (publicly reported)",
+          "source_type": "Institute report",
+          "citation": "Kodo millet is described as a drought-hardy small millet in ICAR extension material. Attach the specific publication.",
+          "url": null,
+          "year": null,
+          "strength": "Documented"
+        },
+        {
+          "id": "ev-v17-2",
+          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_type": "Prototype placeholder",
+          "citation": "Placeholder: attach a nutritional composition table for the named landrace.",
+          "url": null,
+          "year": null,
+          "strength": "Unverified"
+        }
+      ]
+    },
+    {
+      "id": "v18",
+      "name": "Little Millet (Kutki)",
+      "crop": "Millet",
+      "local_names": ["Kutki", "Samai", "Sawa"],
+      "states": ["Odisha", "Madhya Pradesh"],
+      "districts": ["Koraput", "Dindori"],
+      "origin_region_ids": ["r08", "r16"],
+      "description": "Short-duration small millet of tribal rainfed systems, described as drought tolerant and useful in low-rainfall pockets.",
+      "traits": [
+        { "type": "drought", "level": "High", "evidence_id": "ev-v18-1" },
+        { "type": "nutrition", "level": "High", "evidence_id": "ev-v18-1" },
+        { "type": "flood", "level": "Low", "evidence_id": null }
+      ],
+      "status": "Conserved",
+      "evidence": [
+        {
+          "id": "ev-v18-1",
+          "source_name": "ICAR / state millet mission crop descriptions (publicly reported)",
+          "source_type": "Institute report",
+          "citation": "Little millet is described as a short-duration, drought-tolerant millet. Attach the exact extension bulletin.",
+          "url": null,
+          "year": null,
+          "strength": "Documented"
+        }
+      ]
+    },
+    {
+      "id": "v19",
+      "name": "Foxtail Millet (Kangni)",
+      "crop": "Millet",
+      "local_names": ["Kangni", "Tenai", "Navane"],
+      "states": ["Karnataka", "Tamil Nadu"],
+      "districts": ["Raichur", "Salem"],
+      "origin_region_ids": ["r17", "r05"],
+      "description": "Short-duration millet grown in dry tracts. Crop-level descriptions report drought tolerance; landrace-specific trials are missing.",
+      "traits": [
+        { "type": "drought", "level": "High", "evidence_id": "ev-v19-1" },
+        { "type": "nutrition", "level": "High", "evidence_id": "ev-v19-2" },
+        { "type": "salinity", "level": "Low", "evidence_id": null }
+      ],
+      "status": "Conserved",
+      "evidence": [
+        {
+          "id": "ev-v19-1",
+          "source_name": "ICAR small millets crop description (publicly reported)",
+          "source_type": "Institute report",
+          "citation": "Foxtail millet is widely described as drought escaping/tolerant. Attach the specific source.",
+          "url": null,
+          "year": null,
+          "strength": "Documented"
+        },
+        {
+          "id": "ev-v19-2",
+          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_type": "Prototype placeholder",
+          "citation": "Placeholder: add a composition study for the named landrace.",
+          "url": null,
+          "year": null,
+          "strength": "Unverified"
+        }
+      ]
+    },
+    {
+      "id": "v20",
+      "name": "Barnyard Millet (Sanwa)",
+      "crop": "Millet",
+      "local_names": ["Sanwa", "Jhangora", "Kuthiraivali"],
+      "states": ["Uttarakhand", "Tamil Nadu"],
+      "districts": ["Chamoli", "Tirunelveli"],
+      "origin_region_ids": ["r18", "r05"],
+      "description": "Fast-growing millet of hill and dryland farming, described as tolerant of poor soils and short dry spells.",
+      "traits": [
+        { "type": "drought", "level": "Medium", "evidence_id": "ev-v20-1" },
+        { "type": "nutrition", "level": "High", "evidence_id": "ev-v20-1" },
+        { "type": "cold", "level": "Medium", "evidence_id": "ev-v20-2" },
+        { "type": "flood", "level": "Low", "evidence_id": null }
+      ],
+      "status": "Conserved",
+      "evidence": [
+        {
+          "id": "ev-v20-1",
+          "source_name": "ICAR / hill agriculture descriptions (publicly reported)",
+          "source_type": "Institute report",
+          "citation": "Barnyard millet is described as a short-duration hardy millet. Attach the exact source.",
+          "url": null,
+          "year": null,
+          "strength": "Documented"
+        },
+        {
+          "id": "ev-v20-2",
+          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_type": "Prototype placeholder",
+          "citation": "Placeholder: cold tolerance is inferred from hill cultivation, not measured.",
+          "url": null,
+          "year": null,
+          "strength": "Unverified"
+        }
+      ]
+    },
+    {
+      "id": "v21",
+      "name": "Finger Millet (Ragi)",
+      "crop": "Millet",
+      "local_names": ["Ragi", "Nachni", "Keppai"],
+      "states": ["Karnataka", "Tamil Nadu"],
+      "districts": ["Tumkur", "Krishnagiri"],
+      "origin_region_ids": ["r19", "r05"],
+      "description": "Staple millet of southern India, described as drought hardy and nutritious. Salinity tolerance is low in published crop descriptions.",
+      "traits": [
+        { "type": "drought", "level": "High", "evidence_id": "ev-v21-1" },
+        { "type": "nutrition", "level": "High", "evidence_id": "ev-v21-2" },
+        { "type": "salinity", "level": "Low", "evidence_id": "ev-v21-1" },
+        { "type": "flood", "level": "Low", "evidence_id": null }
+      ],
+      "status": "Conserved",
+      "evidence": [
+        {
+          "id": "ev-v21-1",
+          "source_name": "ICAR crop description for finger millet (publicly reported)",
+          "source_type": "Institute report",
+          "citation": "Finger millet is described as drought hardy and salinity sensitive at the crop level. Attach the source.",
+          "url": null,
+          "year": null,
+          "strength": "Documented"
+        },
+        {
+          "id": "ev-v21-2",
+          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_type": "Prototype placeholder",
+          "citation": "Placeholder: add a calcium and micronutrient composition reference.",
+          "url": null,
+          "year": null,
+          "strength": "Unverified"
+        }
+      ]
+    },
+    {
+      "id": "v22",
+      "name": "Pearl Millet (Bajra)",
+      "crop": "Millet",
+      "local_names": ["Bajra", "Kambu", "Sajje"],
+      "states": ["Rajasthan", "Gujarat"],
+      "districts": ["Jaisalmer", "Banaskantha"],
+      "origin_region_ids": ["r20", "r21"],
+      "description": "Principal rainfed cereal of the Thar and adjoining drylands, described as tolerant of high temperature and drought. Landrace names vary by district.",
+      "traits": [
+        { "type": "drought", "level": "High", "evidence_id": "ev-v22-1" },
+        { "type": "heat", "level": "High", "evidence_id": "ev-v22-1" },
+        { "type": "salinity", "level": "Medium", "evidence_id": "ev-v22-2" },
+        { "type": "flood", "level": "Low", "evidence_id": null }
+      ],
+      "status": "Conserved",
+      "evidence": [
+        {
+          "id": "ev-v22-1",
+          "source_name": "ICAR pearl millet crop description (publicly reported)",
+          "source_type": "Institute report",
+          "citation": "Pearl millet is described as heat and drought tolerant at crop level. Attach the specific AICRP report.",
+          "url": null,
+          "year": null,
+          "strength": "Documented"
+        },
+        {
+          "id": "ev-v22-2",
+          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_type": "Prototype placeholder",
+          "citation": "Placeholder: salinity tolerance differs by landrace; verify before use.",
+          "url": null,
+          "year": null,
+          "strength": "Unverified"
+        }
+      ]
+    },
+    {
+      "id": "v23",
+      "name": "Sorghum (Jowar)",
+      "crop": "Millet",
+      "local_names": ["Jowar", "Sorghum", "Jonna"],
+      "states": ["Maharashtra", "Karnataka"],
+      "districts": ["Solapur", "Kalaburagi"],
+      "origin_region_ids": ["r22", "r17"],
+      "description": "Traditional rainfed sorghum of the Deccan black-soil belt, described as drought and heat tolerant. The named landrace is not specified in this prototype.",
+      "traits": [
+        { "type": "drought", "level": "High", "evidence_id": "ev-v23-1" },
+        { "type": "heat", "level": "High", "evidence_id": "ev-v23-1" },
+        { "type": "salinity", "level": "Medium", "evidence_id": "ev-v23-2" },
+        { "type": "flood", "level": "Low", "evidence_id": null }
+      ],
+      "status": "Conserved",
+      "evidence": [
+        {
+          "id": "ev-v23-1",
+          "source_name": "ICAR sorghum crop description (publicly reported)",
+          "source_type": "Institute report",
+          "citation": "Sorghum is described as drought and heat tolerant at crop level. Attach the source.",
+          "url": null,
+          "year": null,
+          "strength": "Documented"
+        },
+        {
+          "id": "ev-v23-2",
+          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_type": "Prototype placeholder",
+          "citation": "Placeholder: salinity tolerance is landrace specific and unverified here.",
+          "url": null,
+          "year": null,
+          "strength": "Unverified"
+        }
+      ]
+    },
+    {
+      "id": "v24",
+      "name": "Proso Millet (Cheena)",
+      "crop": "Millet",
+      "local_names": ["Cheena", "Chena", "Barri"],
+      "states": ["Uttarakhand", "Himachal Pradesh"],
+      "districts": ["Chamoli", "Kangra"],
+      "origin_region_ids": ["r18", "r23"],
+      "description": "Very short-duration millet of Himalayan foothill farming, used where the growing window is short.",
+      "traits": [
+        { "type": "drought", "level": "Medium", "evidence_id": "ev-v24-1" },
+        { "type": "cold", "level": "Medium", "evidence_id": "ev-v24-2" },
+        { "type": "nutrition", "level": "Medium", "evidence_id": "ev-v24-1" }
+      ],
+      "status": "Conserved",
+      "evidence": [
+        {
+          "id": "ev-v24-1",
+          "source_name": "Hill agriculture descriptions (publicly reported)",
+          "source_type": "Institute report",
+          "citation": "Proso millet is described as a short-duration hill millet. Attach an ICAR/VCSG publication.",
+          "url": null,
+          "year": null,
+          "strength": "Documented"
+        },
+        {
+          "id": "ev-v24-2",
+          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_type": "Prototype placeholder",
+          "citation": "Placeholder: cold tolerance reflects its hill growing zone, not a measured trial.",
+          "url": null,
+          "year": null,
+          "strength": "Unverified"
+        }
+      ]
+    },
+    {
+      "id": "v25",
+      "name": "Bhalia Wheat",
+      "crop": "Wheat",
+      "local_names": ["Bhalia", "Bhalia wheat"],
+      "states": ["Gujarat"],
+      "districts": ["Bhavnagar", "Gir Somnath"],
+      "origin_region_ids": ["r21"],
+      "description": "Rainfed wheat of the Saurashtra coastal belt with a Geographical Indication tag, grown with limited irrigation on residual moisture. Salinity and heat ratings are unverified.",
+      "traits": [
+        { "type": "aroma", "level": "Medium", "evidence_id": "ev-v25-1" },
+        { "type": "drought", "level": "Medium", "evidence_id": "ev-v25-2" },
+        { "type": "salinity", "level": "Medium", "evidence_id": "ev-v25-2" },
+        { "type": "heat", "level": "Medium", "evidence_id": "ev-v25-2" },
+        { "type": "nutrition", "level": "High", "evidence_id": "ev-v25-1" }
+      ],
+      "status": "Registered",
+      "evidence": [
+        {
+          "id": "ev-v25-1",
+          "source_name": "Geographical Indication Registry, Government of India (Bhalia wheat)",
+          "source_type": "Government record",
+          "citation": "Bhalia wheat is a registered GI product of Gujarat. Attach the GI application details.",
+          "url": null,
+          "year": null,
+          "strength": "Documented"
+        },
+        {
+          "id": "ev-v25-2",
+          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_type": "Prototype placeholder",
+          "citation": "Placeholder: add a Junagadh Agricultural University trial for saline coastal soils.",
+          "url": null,
+          "year": null,
+          "strength": "Unverified"
+        }
+      ]
+    },
+    {
+      "id": "v26",
+      "name": "Khapli Emmer",
+      "crop": "Wheat",
+      "local_names": ["Khapli", "Emmer wheat", "Samba godhumai"],
+      "states": ["Maharashtra", "Karnataka"],
+      "districts": ["Nagpur", "Dharwad"],
+      "origin_region_ids": ["r22", "r17"],
+      "description": "Hulled emmer wheat retained by farmers for its grain quality and rust reputation. Stress ratings here are placeholders.",
+      "traits": [
+        { "type": "drought", "level": "Medium", "evidence_id": "ev-v26-1" },
+        { "type": "pest", "level": "Medium", "evidence_id": "ev-v26-1" },
+        { "type": "nutrition", "level": "High", "evidence_id": "ev-v26-1" },
+        { "type": "salinity", "level": "Low", "evidence_id": null }
+      ],
+      "status": "Conserved",
+      "evidence": [
+        {
+          "id": "ev-v26-1",
+          "source_name": "Farmer and organic seed descriptions of Khapli emmer",
+          "source_type": "Farmer-reported",
+          "citation": "Community description of emmer wheat. Verify rust and drought claims with a breeder or university trial.",
+          "url": null,
+          "year": null,
+          "strength": "Farmer-reported"
+        }
+      ]
+    },
+    {
+      "id": "v27",
+      "name": "Lokwan",
+      "crop": "Wheat",
+      "local_names": ["Lokwan", "Lokwan wheat"],
+      "states": ["Madhya Pradesh"],
+      "districts": ["Sehore", "Vidisha"],
+      "origin_region_ids": ["r15"],
+      "description": "Traditional wheat type of central India valued for chapati quality. Stress silos are unknown in this dataset.",
+      "traits": [
+        { "type": "nutrition", "level": "Medium", "evidence_id": "ev-v27-1" },
+        { "type": "drought", "level": "Low", "evidence_id": "ev-v27-1" },
+        { "type": "salinity", "level": "Unknown", "evidence_id": null },
+        { "type": "heat", "level": "Unknown", "evidence_id": null }
+      ],
+      "status": "Conserved",
+      "evidence": [
+        {
+          "id": "ev-v27-1",
+          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_type": "Prototype placeholder",
+          "citation": "Placeholder: add a state university quality and stress screening record.",
+          "url": null,
+          "year": null,
+          "strength": "Unverified"
+        }
+      ]
+    },
+    {
+      "id": "v28",
+      "name": "Moth Bean (Moth)",
+      "crop": "Pulse",
+      "local_names": ["Moth", "Matki", "Moth bean"],
+      "states": ["Rajasthan"],
+      "districts": ["Jodhpur", "Barmer"],
+      "origin_region_ids": ["r20"],
+      "description": "Creeping legume of the Thar desert, described as extremely drought hardy and useful as a cover crop on sandy soils.",
+      "traits": [
+        { "type": "drought", "level": "High", "evidence_id": "ev-v28-1" },
+        { "type": "heat", "level": "High", "evidence_id": "ev-v28-1" },
+        { "type": "salinity", "level": "Medium", "evidence_id": "ev-v28-2" },
+        { "type": "flood", "level": "Low", "evidence_id": null }
+      ],
+      "status": "Conserved",
+      "evidence": [
+        {
+          "id": "ev-v28-1",
+          "source_name": "ICAR arid-zone crop descriptions (publicly reported)",
+          "source_type": "Institute report",
+          "citation": "Moth bean is described as a drought-hardy arid-zone pulse. Attach the CAZRI/ICAR source.",
+          "url": null,
+          "year": null,
+          "strength": "Documented"
+        },
+        {
+          "id": "ev-v28-2",
+          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_type": "Prototype placeholder",
+          "citation": "Placeholder: salinity rating needs a trial on saline sandy soil.",
+          "url": null,
+          "year": null,
+          "strength": "Unverified"
+        }
+      ]
+    },
+    {
+      "id": "v29",
+      "name": "Horse Gram (Kulthi)",
+      "crop": "Pulse",
+      "local_names": ["Kulthi", "Kollu", "Hurali"],
+      "states": ["Karnataka", "Tamil Nadu"],
+      "districts": ["Raichur", "Dharmapuri"],
+      "origin_region_ids": ["r17", "r05"],
+      "description": "Hardy pulse of dryland farming, described as drought tolerant and able to grow on poor soils with minimal inputs.",
+      "traits": [
+        { "type": "drought", "level": "High", "evidence_id": "ev-v29-1" },
+        { "type": "salinity", "level": "Medium", "evidence_id": "ev-v29-2" },
+        { "type": "nutrition", "level": "High", "evidence_id": "ev-v29-2" },
+        { "type": "flood", "level": "Low", "evidence_id": null }
+      ],
+      "status": "Conserved",
+      "evidence": [
+        {
+          "id": "ev-v29-1",
+          "source_name": "ICAR dryland pulse descriptions (publicly reported)",
+          "source_type": "Institute report",
+          "citation": "Horse gram is described as a drought-hardy dryland pulse. Attach the exact source.",
+          "url": null,
+          "year": null,
+          "strength": "Documented"
+        },
+        {
+          "id": "ev-v29-2",
+          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_type": "Prototype placeholder",
+          "citation": "Placeholder: add a nutritional and salinity screening reference.",
+          "url": null,
+          "year": null,
+          "strength": "Unverified"
+        }
+      ]
+    },
+    {
+      "id": "v30",
+      "name": "Kala Chana (Desi Chickpea)",
+      "crop": "Pulse",
+      "local_names": ["Kala Chana", "Desi chana", "Bengal gram"],
+      "states": ["Madhya Pradesh", "Uttar Pradesh"],
+      "districts": ["Betul", "Banda"],
+      "origin_region_ids": ["r24", "r03"],
+      "description": "Small-seeded desi chickpea traditionally grown on residual soil moisture. Drought and heat ratings are crop-level and not landrace-specific.",
+      "traits": [
+        { "type": "drought", "level": "High", "evidence_id": "ev-v30-1" },
+        { "type": "heat", "level": "Medium", "evidence_id": "ev-v30-1" },
+        { "type": "salinity", "level": "Medium", "evidence_id": "ev-v30-2" },
+        { "type": "flood", "level": "Low", "evidence_id": null }
+      ],
+      "status": "Conserved",
+      "evidence": [
+        {
+          "id": "ev-v30-1",
+          "source_name": "ICAR chickpea crop description (publicly reported)",
+          "source_type": "Institute report",
+          "citation": "Desi chickpea is described as drought tolerant at crop level. Attach the source.",
+          "url": null,
+          "year": null,
+          "strength": "Documented"
+        },
+        {
+          "id": "ev-v30-2",
+          "source_name": "BeejMap prototype trait note (no source attached)",
+          "source_type": "Prototype placeholder",
+          "citation": "Placeholder: salinity tolerance is variety specific and unverified here.",
+          "url": null,
+          "year": null,
+          "strength": "Unverified"
+        }
+      ]
+    }
+  ]
+}
