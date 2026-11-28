@@ -1,0 +1,264 @@
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: #193b29;
+}
+
+.dashboard-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.eyebrow {
+  color: #718879;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  margin: 0 0 9px;
+}
+
+.dashboard-heading h1 {
+  font-size: clamp(24px, 3vw, 31px);
+  margin: 0;
+  letter-spacing: -0.8px;
+}
+
+.dashboard-description,
+.panel-description {
+  color: #75847a;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.dashboard-description {
+  max-width: 650px;
+  margin: 10px 0 0;
+}
+
+.prototype-label {
+  flex-shrink: 0;
+  background: #edf3e8;
+  color: #42633e;
+  padding: 9px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.stat-card,
+.dashboard-panel {
+  background: white;
+  border: 1px solid #e8eee7;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.stat-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #738178;
+  font-size: 12px;
+}
+
+.stat-icon {
+  width: 39px;
+  height: 39px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: #edf4e9;
+  color: #386343;
+}
+
+.stat-card h2 {
+  font-size: 29px;
+  margin: 17px 0 5px;
+}
+
+.stat-card p {
+  font-size: 11px;
+  color: #8a978e;
+  margin: 0;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 18px;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #416b49;
+}
+
+.panel-heading h2 {
+  color: #193b29;
+  font-size: 17px;
+  margin: 0;
+}
+
+.panel-description {
+  margin: 10px 0 18px;
+  font-size: 12px;
+}
+
+.seed-list,
+.climate-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.seed-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-top: 1px solid #edf1ec;
+}
+
+.seed-symbol {
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #eff5e9;
+  color: #46744b;
+  display: grid;
+  place-items: center;
+}
+
+.seed-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+
+.seed-info strong,
+.climate-row strong {
+  font-size: 13px;
+}
+
+.seed-info span,
+.climate-row span {
+  color: #718178;
+  font-size: 11px;
+}
+
+.seed-info small {
+  color: #929d95;
+  font-size: 10px;
+}
+
+.climate-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 0;
+  border-top: 1px solid #edf1ec;
+}
+
+.climate-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.watch-tag {
+  background: #f3f1e6;
+  color: #7d6a32 !important;
+  padding: 6px 9px;
+  border-radius: 20px;
+  white-space: nowrap;
+  font-size: 10px !important;
+}
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.quick-action {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 15px;
+  border: 1px solid #e9eee8;
+  border-radius: 11px;
+  color: #47704d;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.quick-action:hover {
+  background: #f5f8f2;
+  border-color: #cbdcc8;
+}
+
+.quick-action div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.quick-action strong {
+  color: #254832;
+  font-size: 12px;
+}
+
+.quick-action span {
+  color: #87948b;
+  font-size: 10px;
+}
+
+.data-disclaimer {
+  color: #829087;
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+@media (max-width: 1050px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .dashboard-heading {
+    flex-direction: column;
+  }
+
+  .quick-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card,
+  .dashboard-panel {
+    padding: 15px;
+  }
+}

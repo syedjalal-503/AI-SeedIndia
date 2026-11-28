@@ -1,26 +1,10 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import DashboardLayout from "./components/layout/DashboardLayout";
+import Dashboard from "./pages/Dashboard";
+import SeedExplorer from "./pages/SeedExplorer";
+import Recommendations from "./pages/Recommendations";
+import ClimateMap from "./pages/ClimateMap";
 
-function Dashboard() {
-  return (
-    <div>
-      <h1>Welcome to AI-SeedIndia 🌱</h1>
-      <p>Your traditional seed intelligence platform.</p>
-    </div>
-  );
-}
-
-function SeedExplorer() {
-  return <h1>🌱 Seed Explorer</h1>;
-}
-
-function ClimateMap() {
-  return <h1>🗺️ Climate Map</h1>;
-}
-
-function Recommendations() {
-  return <h1>💡 AI Recommendations</h1>;
-}
 
 function AIAssistant() {
   return <h1>🤖 AI Assistant</h1>;
