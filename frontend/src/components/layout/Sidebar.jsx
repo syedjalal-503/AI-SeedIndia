@@ -4,7 +4,6 @@ import {
   Sprout,
   Map,
   BrainCircuit,
-  FlaskConical,
   Lightbulb,
 } from "lucide-react";
 
@@ -14,7 +13,6 @@ const menuItems = [
   { name: "Climate Map", path: "/climate-map", icon: Map },
   { name: "AI Recommendations", path: "/recommendations", icon: Lightbulb },
   { name: "AI Assistant", path: "/ai-assistant", icon: BrainCircuit },
-  { name: "Research Hub", path: "/research", icon: FlaskConical },
 ];
 
 export default function Sidebar() {
