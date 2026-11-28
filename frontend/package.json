@@ -1,0 +1,27 @@
+{
+  "name": "ai-seedindia-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "dependencies": {
+    "leaflet": "^1.9.4",
+    "lucide-react": "^1.83.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-leaflet": "^5.0.0",
+    "recharts": "^3.11.2"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.23",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "@vitejs/plugin-react": "^5.0.2",
+    "vite": "^7.1.3"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  }
+
+
+  }
+
