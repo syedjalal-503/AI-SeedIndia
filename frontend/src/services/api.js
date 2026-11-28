@@ -71,6 +71,13 @@ export async function askGroq(payload) {
   return data.answer;
 }
 
+export async function listContributions() {
+  const res = await fetch("/api/contributions");
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || "Could not load contributions.");
+  return Array.isArray(data.contributions) ? data.contributions : [];
+}
+
 export async function saveContribution(record) {
   const res = await fetch("/api/contributions", {
     method: "POST",

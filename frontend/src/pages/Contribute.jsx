@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Upload, CheckCircle2, ShieldAlert, Database, FileText } from "lucide-react";
+import { Upload, CheckCircle2, ShieldAlert, Database, FileText, Inbox } from "lucide-react";
 import { CROPS, STRESS_TYPES, TRAIT_LABELS, statesList } from "../data/index.js";
-import { saveContribution } from "../services/api.js";
+import { listContributions, saveContribution } from "../services/api.js";
 import PrototypeBanner from "../components/ui/PrototypeBanner.jsx";
 import "./Contribute.css";
 
@@ -27,6 +27,22 @@ export default function Contribute() {
   const [submitted, setSubmitted] = useState(null);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [contributions, setContributions] = useState([]);
+  const [listState, setListState] = useState("loading");
+
+  useEffect(() => {
+    let active = true;
+    listContributions()
+      .then((records) => {
+        if (!active) return;
+        setContributions(records.slice().reverse());
+        setListState("ready");
+      })
+      .catch(() => active && setListState("error"));
+    return () => {
+      active = false;
+    };
+  }, []);
 
   function update(field, value) {
     setForm((current) => ({ ...current, [field]: value }));
@@ -49,7 +65,9 @@ export default function Contribute() {
 
     try {
       const saved = await saveContribution(record);
-      setSubmitted(saved || { ...record, id: `local-${Date.now()}` });
+      const stored = saved || { ...record, id: `local-${Date.now()}` };
+      setSubmitted(stored);
+      setContributions((current) => [stored, ...current]);
       setForm(EMPTY);
     } catch (err) {
       setError(err.message || "Could not submit the record.");
@@ -227,6 +245,65 @@ export default function Contribute() {
           </div>
         </aside>
       </div>
+
+      <section className="card submissions-card">
+        <div className="chart-head">
+          <div>
+            <p className="eyebrow">Review queue</p>
+            <h2>Community submissions</h2>
+            <p className="card-note">
+              Every entry here stays <strong>unverified</strong> and is excluded from recommendations until a
+              curator attaches evidence.
+            </p>
+          </div>
+          <span className="badge badge-community">
+            {listState === "ready" ? `${contributions.length} awaiting review` : "Unverified"}
+          </span>
+        </div>
+
+        {listState === "loading" ? (
+          <div className="stack-sm" aria-label="Loading submissions">
+            {[0, 1, 2].map((i) => <div className="skeleton" key={i} style={{ height: 44 }} />)}
+          </div>
+        ) : listState === "error" ? (
+          <div className="empty-state">
+            <ShieldAlert size={24} />
+            <strong>Submissions are not reachable</strong>
+            <p>Start the backend on port 8787 to see the community review queue.</p>
+          </div>
+        ) : contributions.length === 0 ? (
+          <div className="empty-state">
+            <Inbox size={26} />
+            <strong>No community submissions yet</strong>
+            <p>Be the first seed bank or FPO to add a local variety. It will appear here for review.</p>
+          </div>
+        ) : (
+          <div className="submission-list">
+            {contributions.map((record) => (
+              <article className="submission-row" key={record.id}>
+                <div className="submission-main">
+                  <strong>{record.varietyName}</strong>
+                  <span className="small muted">
+                    {record.crop} · {record.district ? `${record.district}, ` : ""}{record.state}
+                    {record.contributor ? ` · submitted by ${record.contributor}` : ""}
+                  </span>
+                  {record.traits?.[0] && (
+                    <span className="trait-tag">
+                      {TRAIT_LABELS[record.traits[0].type] || record.traits[0].type} · {record.traits[0].level}
+                    </span>
+                  )}
+                </div>
+                <div className="submission-side">
+                  <span className="badge badge-community">{record.status || "Community submitted, unverified"}</span>
+                  <span className="small muted">
+                    {record.submittedAt ? new Date(record.submittedAt).toLocaleDateString() : "Just now"}
+                  </span>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
     </div>
   );
 }

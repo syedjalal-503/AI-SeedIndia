@@ -19,3 +19,16 @@
   .contribute-layout { grid-template-columns: 1fr; }
   .contribute-side { position: static; }
 }
+
+.submissions-card { display: flex; flex-direction: column; gap: 10px; }
+.submission-list { display: flex; flex-direction: column; }
+.submission-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 11px 2px; border-top: 1px solid var(--line); }
+.submission-row:first-child { border-top: 0; }
+.submission-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.submission-main strong { color: var(--paddy-dark); font-size: 13.5px; }
+.submission-main .trait-tag { align-self: flex-start; margin-top: 3px; }
+.submission-side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+@media (max-width: 620px) {
+  .submission-row { flex-direction: column; gap: 6px; }
+  .submission-side { align-items: flex-start; }
+}
