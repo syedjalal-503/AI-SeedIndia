@@ -1,54 +1,108 @@
 # AI-SeedIndia
 
-**Mapping India's traditional seed varieties to climate-stressed regions.**
+**Seed · Climate · Evidence**
 
-AI-SeedIndia is a data-driven prototype that connects indigenous landraces and farmers' varieties with
-districts facing drought, flood, salinity and heat stress. Every recommendation shows its score
-breakdown, the evidence behind the matched trait, and a plain list of what is missing.
+Mapping India's traditional seed varieties to climate-stressed regions — with the evidence and the
+gaps attached to every recommendation.
 
-> **Prototype data: verify before use.** Trait, evidence and region climate records in this
-> repository are placeholders or rounded estimates. Do not make planting decisions from them.
-> See [`data/sources.md`](data/sources.md) for where to attach real records.
+> **Prototype data: verify before use.** Trait records and all district climate values are
+> placeholders or rounded estimates. Do not make planting decisions from them. See
+> [`data/sources.md`](data/sources.md) for where to attach real NBPGR, PPV&FRA, ICAR, IMD and
+> NBSS&LUP records.
 
 ---
 
-## What is included
+## The problem
+
+India conserves more than 100,000 landraces and traditional varieties in the National Gene Bank and
+has registered 5,346 farmers' varieties. Nearly 300 superior traditional varieties are identified for
+scale-up. Their drought, flood and salinity tolerance is mostly not recorded in a searchable form, so
+a few high-yield hybrids take over while climate-resilient traditional seeds sit unused.
+
+The gap is not only data. It is **trust**: lists rarely say where a claim came from, how strong it is,
+or what is missing.
+
+## The main feature: Seed Combiner
+
+A guided tool with two modes, both scored out of 100 and both required to show evidence and gaps.
+
+### Mode A · Cross two varieties
+
+Inputs: crop, target region, main stress, and the traits wanted in the offspring. Pick Parent A and
+Parent B, or ask the combiner to **Suggest the best pair**.
+
+It searches every same-crop pair in the register and ranks them by:
+
+| Component | Points | Rule |
+| --- | --- | --- |
+| Wanted trait coverage | 35 | How much of each requested tolerance the better parent records |
+| Complementarity | 20 | Whether the parents contribute different traits rather than duplicate one |
+| Origin-climate match | 25 | Similarity between the parents' origins and the target district |
+| Soil match | 10 | Soil-family similarity |
+| Evidence strength | 10 | Source strength behind the matched traits |
+
+Each result shows the combined traits and which parent contributes each, expected benefit, risks
+(flowering-time mismatch, distant origins, one-sided or unknown traits), a suggested next step, a
+confidence meter, an evidence table and a gap list. The original **8×8 stored cross lookup** is kept
+below the tool so all 64 rice outcomes still load instantly.
+
+### Mode B · Pair two crops
+
+Inputs: region, season, soil, main stress and primary crop. The app suggests a companion crop and the
+traditional varieties of each crop that suit the region and stress, with the reason and source.
+
+Only pairings in [`data/pairings.json`](data/pairings.json) with a public source are shown. If none
+match, it says **“No evidence in dataset”** instead of inventing one. Three sourced pairings ship
+with the prototype: pearl millet + moth bean, finger millet + horse gram, and rice fallow + horse
+gram.
+
+### Both modes
+
+- Evidence panel: source name, type, year and strength (Field-trial verified / Documented /
+  Farmer-reported / Unverified).
+- Gaps panel: what is unknown or missing, treated as a first-class result.
+- **How sure are we?** High / Medium / Low meter.
+- Groq explanation, streamed from the backend, with English and Hindi modes and follow-up questions.
+- Save to shortlist, compare, and export a printable **PDF** or **CSV** report.
+
+## Other features
 
 | Area | Feature |
 | --- | --- |
-| Climate Match Finder | Click a district on the Leaflet map, choose a stress and crop, get ranked varieties with a 4-part score breakdown |
-| Evidence & Gaps Meter | "How sure are we?" badge and meter on every record, plus a plain gap list |
-| AI Seed Advisor | Groq-powered, streamed, context-limited chat. English/Hindi toggle and browser voice input |
-| Variety Explorer | Live search + filters by crop, state, stress trait and evidence strength; full records with sources |
-| Breeding Parent Finder | The original 8×8 stored cross matrix, extended with stress-tolerance combinations |
-| What-if sliders | Temperature, rainfall and soil salinity re-rank results live, labelled **Estimate** |
-| Compare mode | Up to 3 varieties side by side, from any page |
-| Dashboard | Live Recharts bar and pie charts from the JSON dataset |
-| Contribution form | Seed banks/FPOs submit records marked **Community submitted, unverified** |
-| Export | CSV recommendation report including evidence and gaps |
-| Access | Farmer view (simple, large targets) / Researcher view (full tables and scores) |
+| Dashboard | Problem numbers, data-completeness bars, data-gap leaderboard, big “Start combining seeds” CTA |
+| Climate Map | Click a district, set stress/crop, use what-if sliders; merged with the old Match Finder flow |
+| Variety Explorer | Search and filter 30 records by crop, state, stress and evidence strength; flags the four unrated varieties |
+| Seed Advisor | Grounded Groq chat with voice input and Hindi; answers “Not in the data” when unsure |
+| Demo mode | A scripted Alappuzha salinity scenario that walks through the Seed Combiner in under 60 seconds |
+| Data gap leaderboard | Weakest crops, traits and states by documented-source and stress-rating coverage |
+| Printable report | One-page Seed Recommendation Report with pair/pairing, scores, evidence and gaps |
+| Contribute Data | Seed banks/FPOs submit records and see the unverified review queue |
+| Compare | Up to 3 varieties side by side from any page |
+| Access | Farmer view (simple language, large targets) / Researcher view (full tables, scores, citations) |
+| Onboarding | Four-step first-visit tour |
 
 ## Stack
 
-- **Frontend:** React 19 + Vite, `lucide-react`, plain CSS, Recharts, Leaflet / react-leaflet
-- **Backend:** Node + Express (`backend/server.js`)
-- **Data:** JSON in the repo-level [`data/`](data) folder, shaped so a database can replace it
-- **AI:** Groq OpenAI-compatible API through the backend only
+- **Frontend:** React 19 + Vite, `lucide-react`, plain CSS, Leaflet / react-leaflet
+- **Backend:** Node + Express
+- **Data:** JSON in the repo-level [`data/`](data) folder
+- **AI:** Groq OpenAI-compatible API through `/api/groq` only
 
 ```
 data/
-  varieties.json     30 traditional varieties, traits + evidence records
-  regions.json       34 climate-stressed district profiles (estimates)
+  varieties.json     30 traditional varieties, trait claims + evidence records
+  regions.json       34 climate-stressed district profiles (all estimates)
+  pairings.json      3 sourced companion-crop / rotation pairings
   sources.md         where to get real NBPGR / PPV&FRA / ICAR / IMD / soil data
 backend/
   server.js          /api/groq (streaming), /api/varieties, /api/regions, /api/contributions
 frontend/
   src/data/          dataset loader and lookups
-  src/services/      scoring, gap rules, AI context, CSV export, API client
-  src/components/    layout and shared evidence/gap/compare UI
-  src/pages/         Dashboard, ClimateMatch, Explorer, Recommendations, Breeding, Advisor, Contribute
+  src/services/      scoring, combiner engine, cross matrix, AI context, CSV/PDF export, API client
+  src/components/    layout and shared evidence/gap/compare/onboarding UI
+  src/pages/         Dashboard, SeedCombiner, ClimateMatch, Explorer, AIAssistant, Contribute
 docs/
-  pitch.md           5-slide pitch summary
+  pitch.md           5-slide pitch
 ```
 
 ## Run locally
@@ -89,39 +143,53 @@ reaches the browser.
 
 Production build: `npm run build` (output in `frontend/dist`).
 
-## Scoring, in the open
-
-A recommendation score is out of 100:
-
-| Component | Max | Rule |
-| --- | --- | --- |
-| Stress trait match | 40 | High 40, Medium 24, Low 8, Unknown 0 |
-| Origin climate similarity | 25 | Rainfall, temperature range, hazard and soil similarity between origin and target |
-| Soil match | 15 | Same soil family scores highest |
-| Evidence strength | 20 | Field-trial > Documented > Farmer-reported > Unverified |
-
-A missing trait scores **zero evidence**, not zero tolerance. The UI labels every result
-**Estimate** because the climate profiles are rounded regional estimates. Gap flags fire when:
-a stress trait is Unknown, no field trial is attached, values are estimated, only one substantive
-source exists, or the trait evidence is weak.
-
 ## How to add real data
 
-1. Open `data/varieties.json`. Replace a placeholder `evidence` entry with a real source:
-   accession number, institute report, DOI or named farmer record, with year and strength.
-2. Point the relevant trait at that evidence id. If a trial did not measure a stress, leave the
-   level as `Unknown`.
-3. Open `data/regions.json`. Replace estimated rainfall, temperature, soil and risk values with
-   IMD/NBSS&LUP/CWC values and change `source_type` from `Estimate` to the real source type.
-4. Restart the dev server. The dashboard, gaps and recommendations update automatically.
+### Variety and trait records
 
-See [`data/sources.md`](data/sources.md) for the source directory and a worked example.
+1. Open `data/varieties.json`.
+2. Replace a placeholder `evidence` entry with a real source: accession number, institute report,
+   DOI or named farmer record, with year, URL where available, and strength.
+3. Point the relevant trait at that evidence id. If a trial did not measure a stress, leave the
+   level as `Unknown`.
+4. If a record genuinely has no usable stress rating, set
+   `"stress_data_status": "No usable stress rating"` and a short `data_note`. The app will flag it
+   and it will not masquerade as tolerant.
+
+### Region climate
+
+Open `data/regions.json`. Replace estimated rainfall, temperature, soil and hazard values with
+IMD/NBSS&LUP/CWC values and change `source_type` from `Estimate` to the real source type. The
+**Estimate** label and gap flag disappear automatically.
+
+### Companion pairings
+
+Add an entry to `data/pairings.json` only when a public source supports the crop pairing. Include
+`primary_crop`, `companion_crop`, `seasons`, `states`, `stress`, `soils`, a plain `reason`, a `risk`
+note and a full `source` object. Do not add a pairing to fill an empty screen. The app is designed to
+say **“No evidence in dataset”**.
+
+### Sources
+
+See [`data/sources.md`](data/sources.md) for the source directory and a worked replacement example.
+
+## Scoring and honesty rules
+
+- Missing is `Unknown`, not zero tolerance. Unknown contributes zero **evidence**, not proof of
+  sensitivity.
+- No suitability guarantee. Every climate-dependent result is labelled **Estimate**.
+- No invented traits, yields, years, citations or statistics.
+- Evidence and gaps always appear together. A pair with a high score and weak evidence is still a
+  research lead, not a recommendation to plant.
+- The AI is restricted to the supplied context, must mention evidence and a gap, and must say
+  “Not in the data.” when a trait or yield is absent.
+- The prototype banner appears once, globally, until real records replace the placeholders.
 
 ## API
 
 | Method | Route | Purpose |
 | --- | --- | --- |
-| `POST` | `/api/groq` | Streamed advisor. Body: `{ messages, context, language, stream }`. The original cross-matrix shape (`parentA`, `parentB`, `outcome`, `question`) still works |
+| `POST` | `/api/groq` | Streamed advisor. Body: `{ messages, context, language, stream }`. The legacy cross-matrix shape (`parentA`, `parentB`, `outcome`, `question`) still works |
 | `GET` | `/api/health` | Server and Groq configuration check |
 | `GET` | `/api/varieties` | Full variety dataset |
 | `GET` | `/api/regions` | Full region dataset |
@@ -131,18 +199,21 @@ See [`data/sources.md`](data/sources.md) for the source directory and a worked e
 ## Accessibility and mobile
 
 - Keyboard-navigable controls, visible focus rings, labelled inputs, semantic tables.
-- Evidence badge in the header on every screen.
-- Farmer/Researcher toggle changes density, language and target sizes.
-- Works down to 320 px; the map and wide tables scroll inside their own containers.
+- Large tap targets in the combiner and farmer view; works down to 320 px.
+- Wide tables and the map scroll inside their own containers.
 - `prefers-reduced-motion` disables animations.
+- Skeleton loaders, clear empty states and actionable error messages.
 
 ## Limitations
 
-- No record is field-trial verified yet; the UI says so.
-- Region climate values are estimates, not IMD station data.
-- The 8×8 cross matrix is a trait-combination aid, not an inheritance model.
-- AI answers are only as good as the attached records and can still be wrong; the advisor is
-  prompted to say "not in the data", but review is required.
-- Contributions are stored as unverified text. There is no authentication or moderation queue yet.
+- No variety record is field-trial verified yet.
+- All 34 region climate profiles are estimates, not IMD station data.
+- Four records (v06, v07, v12, v16) have no usable stress rating and are flagged.
+- Only three companion pairings have a public source; other combinations correctly show
+  “No evidence in dataset”.
+- The cross outputs are trait-combination aids, not inheritance, combining-ability or yield
+  predictions.
+- The AI can still be wrong; answers are context-limited and must be reviewed.
+- Contributions are stored as unverified text; there is no authentication or moderation workflow.
 
-See [`docs/pitch.md`](docs/pitch.md) for the five-slide summary.
+See [`docs/pitch.md`](docs/pitch.md) for the five-slide pitch.

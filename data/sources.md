@@ -1,9 +1,10 @@
 # Where to get real data for AI-SeedIndia
 
-This prototype ships with 30 placeholder-labelled variety records and 34 estimated region
-profiles. Nothing here is a substitute for an accession record or a published trial.
-Use the links below to replace the placeholders in `data/varieties.json` and
-`data/regions.json`.
+This prototype ships with 30 placeholder-labelled variety records, 34 estimated region profiles
+and 3 sourced companion pairings. Nothing here is a substitute for an accession record or a
+published trial. Four variety records (v06, v07, v12, v16) are explicitly flagged as having no
+usable stress rating. Use the links below to replace the placeholders in `data/varieties.json`,
+`data/regions.json` and `data/pairings.json`.
 
 ## 1. Variety and landrace records
 
@@ -47,7 +48,22 @@ Use the GI application number and year in the `evidence` record:
 | ISRIC SoilGrids | Global gridded soil properties at 250 m | https://soilgrids.org/ |
 | State soil testing laboratories | Local salinity and pH measurements | State agriculture departments |
 
-## 5. How to replace a placeholder record
+## 5. Companion-crop and rotation pairings
+
+Mode B of the Seed Combiner only shows a pairing when a public source is attached. The three
+shipped examples are:
+
+| Pairing | Source | What it supports |
+| --- | --- | --- |
+| Pearl millet + moth bean (Kharif, arid Rajasthan/Gujarat/Haryana) | Singh (2016), *Pearl millet based intercropping in arid zone of Rajasthan*, Annals of Arid Zone, ICAR ePubs — https://epubs.icar.org.in/index.php/AAZ/article/download/65113/27440/163682 | A published field experiment at Mandor comparing pearl millet with moth bean, mung bean and cluster bean |
+| Finger millet + horse gram (Kharif, eastern plateau/hill states) | *An evaluation of energy and carbon budgets in diverse cropping systems for sustainable diversification of rainfed uplands in India's eastern hill and plateau region*, Frontiers in Sustainable Food Systems (2024), DOI 10.3389/fsufs.2024.1340638 | A three-year cropping-system comparison recommending millet-based diversification, including finger millet + horse gram |
+| Rice fallow + horse gram (Rabi, eastern India) | *Role of Pulses in Sustaining Agricultural Productivity in the Rainfed Rice Fallow Lands* (2012), ICRISAT — https://oar.icrisat.org/6150/1/Role_of_pulses_spande_et.al.2012.pdf | A review listing horse gram as suitable for rice fallows in Odisha, West Bengal, Bihar, Chhattisgarh, Jharkhand and other states |
+
+To add a pairing, copy the object shape in `data/pairings.json`. The source must be public and
+attributable. A pairing without a source should not be added to fill an empty result; the app is
+designed to show **“No evidence in dataset”**.
+
+## 6. How to replace a placeholder record
 
 1. Open `data/varieties.json`.
 2. Find the variety and its `evidence` array.
@@ -70,10 +86,12 @@ Use the GI application number and year in the `evidence` record:
    level as `Unknown` and keep the gap visible.
 5. Add a region record in `data/regions.json` with real IMD/NBSS&LUP values and change
    `source_type` from `Estimate` to the real source type.
-6. Run the app: the gap flags update automatically (no source, single source, no field
-   trial, missing trait data, estimated climate).
+6. Add a companion pairing in `data/pairings.json` only if a public source supports it, with the
+   source name, citation, URL and year.
+7. Run the app: the gap flags update automatically (no source, single source, no field
+   trial, missing trait data, estimated climate, unsourced pairing).
 
-## 6. What we deliberately do not do
+## 7. What we deliberately do not do
 
 - No invented citations, yields, trial years or accession numbers.
 - No climate suitability claim without a source or the `Estimate` label.

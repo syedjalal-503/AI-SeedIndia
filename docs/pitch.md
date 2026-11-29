@@ -1,76 +1,85 @@
 # AI-SeedIndia — 5-slide pitch
 
+**Seed · Climate · Evidence**
+
 ## Slide 1 · Problem
 
-India conserves more than 100,000 landraces and traditional varieties in the National Gene Bank and
-has registered 5,346 farmers' varieties. Over 5,000 native varieties of 25 crops have been
-documented across 11 states. Many carry drought, flood or salinity tolerance — but the trait is not
-recorded in a form a farmer, breeder or planner can search. A few high-yield hybrids spread, while
-climate-resilient traditional varieties sit unused in collections.
+India conserves more than **100,000 landraces and traditional varieties** in the National Gene Bank
+and has registered **5,346 farmers' varieties**. Nearly **300 superior traditional varieties** are
+identified for scale-up. Their drought, flood, salinity and heat tolerance is mostly not recorded in
+a searchable form, so a few high-yield hybrids take over while resilient traditional seeds sit
+unused.
 
-The gap is not only data. It is **trust**: existing lists rarely say where a claim came from, how
-strong it is, or what is missing.
+The gap is not only data. It is **trust**. Existing lists rarely say where a claim came from, how
+strong it is, or what is missing. A planner cannot act on an unsourced “drought tolerant” label, and
+a breeder cannot see which trait combinations are untested.
 
 ## Slide 2 · Solution
 
-**AI-SeedIndia** is a searchable evidence layer between gene-bank records and a stressed field.
+**AI-SeedIndia** is a searchable evidence layer between gene-bank records and a stressed field. Its
+hero tool is the **Seed Combiner**: a guided way to combine two seeds and see exactly what the
+combination is based on.
 
-- Pick a district on a map, a climate stress and a crop.
-- Get ranked traditional varieties with a transparent 40/25/15/20 score breakdown:
-  stress trait, origin-climate similarity, soil, evidence strength.
-- See a **"How sure are we?"** meter and a plain gap list on every result.
-- Read the sources, compare up to three varieties, export the report.
-- Ask a Groq-powered advisor that may use **only the supplied records** and must say
-  "not in the data" when a trait is absent.
+- **Mode A · Cross two varieties.** Choose crop, district, stress and the traits wanted in the
+  offspring. Pick two parents or ask for the best pair. The engine ranks every same-crop pair by
+  wanted-trait coverage (35), complementarity (20), origin-climate match (25), soil (10) and evidence
+  strength (10).
+- **Mode B · Pair two crops.** Choose region, season, soil, stress and primary crop. Get a companion
+  crop and traditional variety options, only where a public source supports the pairing.
+- Every result carries a **score breakdown**, **evidence panel**, **gaps panel**, **“How sure are
+  we?” meter**, risks and a suggested next step.
+- Save a shortlist, compare, export a printable one-page report or CSV, and ask the Groq advisor to
+  explain the result in English or Hindi.
 
-Every screen carries an evidence badge. Every climate claim is labelled **Estimate** until a real
-source is attached.
+## Slide 3 · Seed Combiner demo flow (under 60 seconds)
 
-## Slide 3 · Demo flow (90 seconds)
-
-1. **Dashboard** — live charts: varieties by stress trait, by state, documented vs unverified.
-2. **Climate Match** — click coastal Alappuzha, choose salinity + rice. Pokkali and Kaipad rise to
-   the top; the card shows the recorded trait, Medium/Low evidence and the gaps (no field trial,
-   estimated climate, single source). Move the rainfall slider; the ranking re-orders live.
-3. **Explorer** — type "samba", filter to Tamil Nadu and drought. Open Mapillai Samba: farmer-reported
-   drought tolerance, unknown salinity, sources and gaps side by side.
-4. **Breeding Parents** — pick Pokkali × Kattuyanam. The 8×8 matrix opens one cell and shows salinity
-   from one parent, drought from the other, and the warning that inheritance is not predicted.
-5. **Advisor** — the selected variety auto-explains in English or Hindi, then takes follow-ups. Ask
-   "what yield?" — it answers "not in the data".
-6. **Contribute** — a seed bank submits a local variety. It is stored as
-   **Community submitted, unverified** and cannot enter recommendations.
+1. **Dashboard** — the scale of the problem, a data-completeness view, and the weakest crops, traits
+   and states in the **Data gap leaderboard**. Tap **Start combining seeds**.
+2. **Demo mode** loads a salinity-affected coastal scenario: Alappuzha, Kerala; Rice; salinity
+   stress; salinity + drought wanted.
+3. **Cross view** — Pokkali × Kattuyanam. Pokkali brings high salinity and flood records;
+   Kattuyanam brings high drought and a pest record. The score breakdown shows coverage and
+   complementarity, and the risks name the different origins.
+4. **Evidence and gaps** — both parent sources are visible, but neither has a field trial. The gap
+   list says so, the confidence meter stays low/medium, and the suggested next step is a trial plot
+   at an ICAR institute or state agricultural university.
+5. **Mode B** — switch to “Pair two crops”, choose Jodhpur, Kharif, sandy soil and drought. Pearl
+   millet + moth bean appears with its ICAR field-experiment source; an unsourced combination returns
+   **“No evidence in dataset”**.
+6. **Export PDF** produces the printable one-page Seed Recommendation Report; **CSV** carries the
+   scores, evidence and gaps into a review file.
 
 ## Slide 4 · Data and evidence approach
 
 - **Schema:** Variety → Traits (type, level, `evidence_id`) → Evidence (source name, type, citation,
-  year, strength) and Region (agro-climatic zone, rainfall, temperature, soil, salinity, flood and
-  drought risk). Everything carries a source and confidence.
-- **Honesty rules:** missing is `Unknown`, not zero; no invented citations; no suitability claim
-  without a source or the **Estimate** label; gap flags are computed, not hand-waved.
-- **Seed data:** 30 well-known varieties across rice, millets, wheat and pulses (Pokkali, Kaipad,
-  Kalanamak, Navara, Mapillai Samba, Chak-Hao, Gobindobhog, Kattuyanam, Kalajira and more) and 34
-  district profiles. Trait claims are limited to publicly documented or clearly farmer-reported
-  statements, and each record says which.
-- **Path to real data:** JSON now, database later. `data/sources.md` lists NBPGR/National Gene Bank,
-  PPV&FRA, ICAR institutes, IMD, CWC and NBSS&LUP, with a worked replacement example.
-- **AI guardrails:** the backend holds the Groq key; the prompt restricts the model to supplied
-  context, forbids invented yields/traits/sources, limits answers to 150 words and requires the
-  evidence and a gap to be named.
+  year, strength); Region (zone, rainfall, temperature, soil, salinity, flood/drought risk); Pairing
+  (crops, seasons, states, soils, reason, risk, source).
+- **Honesty rules:** missing is `Unknown`, never zero tolerance; no invented citations, yields,
+  statistics or pairings; every climate claim is labelled **Estimate**; every recommendation shows
+  evidence and gaps together; the prototype notice appears once.
+- **Register:** 30 well-known varieties across rice, millets, wheat and pulses; 34 estimated district
+  profiles; four records with no usable stress rating are explicitly flagged; three companion
+  pairings have public sources (ICAR *Annals of Arid Zone* for pearl millet + moth bean; Frontiers
+  2024 for finger millet + horse gram; ICRISAT 2012 for rice fallow + horse gram).
+- **Path to real data:** JSON now, database later. `data/sources.md` lists NBPGR / National Gene Bank,
+  PPV&FRA, ICAR crop institutes, IMD, CWC and NBSS&LUP, with a worked replacement example.
+- **AI guardrails:** the Groq key stays on the backend; the prompt restricts the model to supplied
+  context, forbids invented traits/yields/sources, limits answers to 150 words, and requires
+  “Not in the data.” when a record is absent.
 
 ## Slide 5 · Impact
 
-- **Farmers and FPOs:** a shortlist for their own stress, with plain-language reasons and a clear
-  "verify locally" message; works on low-end phones and large tap targets.
-- **Plant genetic resource institutes:** an evidence register that makes gaps visible, so evaluation
-  effort goes where it is missing (e.g. no field trial attached to a widely used landrace).
-- **Breeders:** a stress-aware parent finder that preserves local trait knowledge instead of
-  replacing it with opaque rankings.
+- **Farmers and FPOs:** a shortlist for their own stress, with plain-language reasons, large tap
+  targets and a clear “verify locally” message.
+- **Plant genetic resource institutes:** an evidence register and gap leaderboard that show exactly
+  which crops, traits and states need evaluation first.
+- **Breeders:** a stress-aware pair finder that preserves local trait knowledge instead of replacing
+  it with an opaque ranking; the stored 8×8 cross lookup keeps familiar outcomes instant.
 - **Planners:** district-level screening that can be re-run under rainfall, temperature and salinity
-  scenarios.
+  scenarios, with uncertainty visible.
 - **Biodiversity:** turns conserved but unused varieties into searchable, climate-relevant options —
   the stated goal of mapping India's traditional seed diversity to stressed regions.
 
 **Next steps:** attach real accession and trial records, replace estimated climate with IMD/NBSS&LUP
-data, add a moderation queue for community entries, and validate shortlists with partner
-agricultural universities.
+data, add more sourced companion pairings, build a moderation queue for community entries, and
+validate shortlists with partner agricultural universities.
