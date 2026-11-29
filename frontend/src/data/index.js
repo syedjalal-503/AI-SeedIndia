@@ -2,6 +2,7 @@
 // Swap these imports for API calls when the JSON files are replaced by a database.
 import varietiesFile from "@data/varieties.json";
 import regionsFile from "@data/regions.json";
+import pairingsFile from "@data/pairings.json";
 
 export const DATASET_META = {
   ...varietiesFile.meta,
@@ -10,6 +11,8 @@ export const DATASET_META = {
 
 export const VARIETIES = varietiesFile.varieties;
 export const REGIONS = regionsFile.regions;
+export const PAIRINGS = pairingsFile.pairings;
+export const FLAGGED_VARIETY_IDS = new Set(varietiesFile.meta?.flagged_records || []);
 
 export const CROPS = [...new Set(VARIETIES.map((v) => v.crop))].sort();
 
@@ -49,6 +52,8 @@ export const TRAIT_SHORT = {
 };
 
 export const STRESS_TYPES = ["drought", "flood", "salinity", "heat", "cold", "pest"];
+export const COMBINER_STRESS = ["drought", "flood", "salinity", "heat", "other"];
+export const SEASONS = ["Kharif", "Rabi", "Summer"];
 
 export const STRENGTHS = [
   "Field-trial verified",
@@ -58,6 +63,7 @@ export const STRENGTHS = [
 ];
 
 export const REGION_MAP = Object.fromEntries(REGIONS.map((r) => [r.id, r]));
+export const PAIRING_MAP = Object.fromEntries(PAIRINGS.map((p) => [p.id, p]));
 
 export const VARIETY_MAP = Object.fromEntries(VARIETIES.map((v) => [v.id, v]));
 

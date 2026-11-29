@@ -1,0 +1,84 @@
+{
+  "meta": {
+    "dataset": "AI-SeedIndia companion-crop pairing register",
+    "schema_version": 1,
+    "updated": "2026-11-29",
+    "disclaimer": "Only pairings with a publicly attributable source are listed. These are crop-level research or extension findings, not guaranteed performance for the traditional varieties in this dataset at your location. Verify locally before planting.",
+    "strengths": ["Field-trial verified", "Documented", "Farmer-reported", "Unverified"],
+    "note": "A pairing is shown only when it matches the selected primary crop, season, state and stress. Otherwise the app says 'No evidence in dataset' rather than inventing one."
+  },
+  "pairings": [
+    {
+      "id": "p01",
+      "type": "intercropping",
+      "primary_crop": "Millet",
+      "companion_crop": "Pulse",
+      "title": "Pearl millet + moth bean",
+      "primary_variety_hint": "Pearl Millet (Bajra)",
+      "companion_variety_hint": "Moth Bean (Moth)",
+      "seasons": ["Kharif"],
+      "states": ["Rajasthan", "Gujarat", "Haryana"],
+      "stress": ["drought", "heat"],
+      "soils": ["Sandy", "Red sandy", "Black"],
+      "reason": "A published field experiment in arid Rajasthan found pearl millet + moth bean intercropping productive under rainfed conditions, with moth bean adding a pulse without displacing the cereal. It is a documented dryland system, not a variety-level trial of the records in this dataset.",
+      "risk": "Row ratio, sowing window and rainfall pattern determine the result. Moth bean can suffer in prolonged dry spells, and the dataset has no yield or flowering-time records.",
+      "source": {
+        "id": "pair-p01-1",
+        "source_name": "Annals of Arid Zone (ICAR ePubs): Pearl millet based intercropping in arid zone of Rajasthan",
+        "source_type": "Published field experiment",
+        "citation": "Singh (2016). Pearl millet based intercropping in arid zone of Rajasthan. Annals of Arid Zone. Field experiment comparing pearl millet with moth bean, mung bean and cluster bean at Mandor.",
+        "url": "https://epubs.icar.org.in/index.php/AAZ/article/download/65113/27440/163682",
+        "year": 2016,
+        "strength": "Documented"
+      }
+    },
+    {
+      "id": "p02",
+      "type": "intercropping",
+      "primary_crop": "Millet",
+      "companion_crop": "Pulse",
+      "title": "Finger millet + horse gram",
+      "primary_variety_hint": "Finger Millet (Ragi)",
+      "companion_variety_hint": "Horse Gram (Kulthi)",
+      "seasons": ["Kharif"],
+      "states": ["Odisha", "Jharkhand", "Chhattisgarh", "West Bengal", "Madhya Pradesh"],
+      "stress": ["drought", "heat"],
+      "soils": ["Red loam", "Red sandy", "Alluvial"],
+      "reason": "A three-year study of rainfed uplands in India's eastern hill and plateau region evaluated finger millet + horse gram among five cropping systems and recommends millet-based diversification of rice-fallow systems. The paper reports energy and carbon benefits for the system; it does not report variety-level results for the records here.",
+      "risk": "The evidence is for a cropping-system comparison, not for the specific landraces in this register. Establishment depends on residual moisture and timely sowing.",
+      "source": {
+        "id": "pair-p02-1",
+        "source_name": "Frontiers in Sustainable Food Systems: Energy and carbon budgets in diverse cropping systems, eastern India",
+        "source_type": "Peer-reviewed field study",
+        "citation": "An evaluation of energy and carbon budgets in diverse cropping systems for sustainable diversification of rainfed uplands in India's eastern hill and plateau region. Frontiers in Sustainable Food Systems (2024). DOI 10.3389/fsufs.2024.1340638.",
+        "url": "https://doi.org/10.3389/fsufs.2024.1340638",
+        "year": 2024,
+        "strength": "Documented"
+      }
+    },
+    {
+      "id": "p03",
+      "type": "rotation",
+      "primary_crop": "Rice",
+      "companion_crop": "Pulse",
+      "title": "Rice fallow + horse gram",
+      "primary_variety_hint": "Sathi",
+      "companion_variety_hint": "Horse Gram (Kulthi)",
+      "seasons": ["Rabi"],
+      "states": ["Odisha", "West Bengal", "Bihar", "Chhattisgarh", "Jharkhand", "Assam"],
+      "stress": ["drought"],
+      "soils": ["Alluvial", "Deltaic clay", "Coastal alluvial"],
+      "reason": "A review of pulses in rainfed rice-fallow lands lists horse gram as suitable for rice fallows in Odisha, West Bengal, Bihar, Chhattisgarh, Jharkhand and other eastern states, using residual soil moisture after the rice harvest. This is a crop-level rotation recommendation, not a trial of these varieties.",
+      "risk": "Rice-fallow success depends on residual moisture, timely harvest and sowing, and protection from stray cattle. The dataset has no site-level establishment or yield data.",
+      "source": {
+        "id": "pair-p03-1",
+        "source_name": "ICRISAT: Role of pulses in sustaining agricultural productivity in the rainfed rice fallow lands",
+        "source_type": "Peer-reviewed review",
+        "citation": "Role of Pulses in Sustaining Agricultural Productivity in the Rainfed Rice Fallow Lands (2012). ICRISAT open access repository. Lists horse gram as suitable for rice fallows in Odisha, Madhya Pradesh, Chhattisgarh, Jharkhand, Maharashtra, Andhra Pradesh, Karnataka and Tamil Nadu.",
+        "url": "https://oar.icrisat.org/6150/1/Role_of_pulses_spande_et.al.2012.pdf",
+        "year": 2012,
+        "strength": "Documented"
+      }
+    }
+  ]
+}

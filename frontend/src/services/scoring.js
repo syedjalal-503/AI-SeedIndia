@@ -350,6 +350,88 @@ export function datasetSummary(varieties) {
   return { traitCounts, stateCounts, verified, unverified, withUnknownStress };
 }
 
+/** True when no usable stress rating exists for the variety. */
+export function hasNoStressRating(variety) {
+  if (!variety) return true;
+  if (variety.stress_data_status === "No usable stress rating") return true;
+  const stressTraits = (variety.traits || []).filter((t) =>
+    ["drought", "flood", "salinity", "heat", "cold", "pest"].includes(t.type),
+  );
+  return !stressTraits.length || stressTraits.every((t) => t.level === "Unknown");
+}
+
+/**
+ * Data-gap leaderboard: which crops, traits and states have the weakest
+ * evidence in the register. A group's score is 60% documented-source share and
+ * 40% usable-stress-rating share, so it rewards evidence rather than volume.
+ */
+export function gapLeaderboard(varieties) {
+  const groups = { crop: new Map(), trait: new Map(), state: new Map() };
+
+  function bucket(kind, key) {
+    if (!groups[kind].has(key)) {
+      groups[kind].set(key, { name: key, total: 0, documented: 0, stressRated: 0, fieldTrial: 0 });
+    }
+    return groups[kind].get(key);
+  }
+
+  for (const variety of varieties) {
+    const documented = (variety.evidence || []).some((e) =>
+      ["Documented", "Field-trial verified"].includes(e.strength),
+    );
+    const fieldTrial = (variety.evidence || []).some(
+      (e) => e.strength === "Field-trial verified",
+    );
+    const rated = !hasNoStressRating(variety);
+
+    const crop = bucket("crop", variety.crop);
+    crop.total += 1;
+    if (documented) crop.documented += 1;
+    if (rated) crop.stressRated += 1;
+    if (fieldTrial) crop.fieldTrial += 1;
+
+    const stressTraits = (variety.traits || []).filter((t) =>
+      ["drought", "flood", "salinity", "heat", "cold", "pest"].includes(t.type),
+    );
+    const traitKeys = new Set(stressTraits.map((t) => t.type));
+    for (const trait of traitKeys) {
+      const row = bucket("trait", TRAIT_LABELS[trait] || trait);
+      row.total += 1;
+      if (documented) row.documented += 1;
+      if (rated) row.stressRated += 1;
+      if (fieldTrial) row.fieldTrial += 1;
+    }
+
+    for (const state of new Set(variety.states || [])) {
+      const row = bucket("state", state);
+      row.total += 1;
+      if (documented) row.documented += 1;
+      if (rated) row.stressRated += 1;
+      if (fieldTrial) row.fieldTrial += 1;
+    }
+  }
+
+  const shape = (map) =>
+    [...map.values()]
+      .map((row) => {
+        const documentedPct = row.total ? Math.round((row.documented / row.total) * 100) : 0;
+        const ratedPct = row.total ? Math.round((row.stressRated / row.total) * 100) : 0;
+        return {
+          ...row,
+          documentedPct,
+          ratedPct,
+          evidenceScore: Math.round(documentedPct * 0.6 + ratedPct * 0.4),
+        };
+      })
+      .sort((a, b) => a.evidenceScore - b.evidenceScore || b.total - a.total);
+
+  return {
+    crops: shape(groups.crop),
+    traits: shape(groups.trait),
+    states: shape(groups.state),
+  };
+}
+
 /** Format a score component for the UI. */
 export function scoreLabel(key) {
   const labels = {
@@ -361,4 +443,4 @@ export function scoreLabel(key) {
   return labels[key] || key;
 }
 
-export { LEVEL_SCORE, STRENGTH_SCORE };
+export { LEVEL_SCORE, STRENGTH_SCORE, soilSimilarity };

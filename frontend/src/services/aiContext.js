@@ -93,6 +93,86 @@ export function crossContext(a, b, outcome, goal) {
   };
 }
 
+export function combinedPairContext(pair) {
+  if (!pair) return {};
+  return {
+    kind: "seed-combiner-cross",
+    crop: pair.crop,
+    target_region: pair.region,
+    requested_stress: pair.stress,
+    wanted_traits: pair.wanted,
+    parent_a: {
+      name: pair.a.name,
+      crop: pair.a.crop,
+      states: pair.a.states,
+      traits: pair.a.traits,
+      evidence: compactEvidence(pair.a),
+    },
+    parent_b: {
+      name: pair.b.name,
+      crop: pair.b.crop,
+      states: pair.b.states,
+      traits: pair.b.traits,
+      evidence: compactEvidence(pair.b),
+    },
+    score_out_of_100: pair.score,
+    score_breakdown: {
+      wanted_trait_coverage: pair.points.coverage,
+      complementarity: pair.points.complement,
+      origin_climate: pair.points.climate,
+      soil: pair.points.soil,
+      evidence: pair.points.evidence,
+    },
+    combined_traits: pair.rows,
+    expected_benefit: pair.expectedBenefit,
+    risks: pair.risks,
+    gaps: pair.gaps.map((gap) => gap.label),
+    evidence_confidence: pair.confidence,
+    stored_cross_outcome: pair.stored,
+    next_step: pair.nextStep,
+    note: "Derived from prototype trait records, not an inheritance or yield prediction. Repeat the gaps and uncertainty in any advice.",
+  };
+}
+
+export function companionPairingContext(result) {
+  if (!result) return {};
+  return {
+    kind: "seed-combiner-companion",
+    target_region: result.region,
+    season: result.season,
+    requested_stress: result.stress,
+    primary_crop: result.primaryCrop,
+    pairing: {
+      title: result.pairing.title,
+      type: result.pairing.type,
+      reason: result.pairing.reason,
+      risk: result.pairing.risk,
+      states: result.pairing.states,
+      seasons: result.pairing.seasons,
+      soils: result.pairing.soils,
+      source: result.pairing.source,
+    },
+    primary_variety_options: result.primaryVarieties.map((row) => ({
+      name: row.variety.name,
+      score: row.score,
+      trait: row.trait,
+      traits: row.variety.traits,
+      evidence: compactEvidence(row.variety),
+    })),
+    companion_variety_options: result.companionVarieties.map((row) => ({
+      name: row.variety.name,
+      score: row.score,
+      trait: row.trait,
+      traits: row.variety.traits,
+      evidence: compactEvidence(row.variety),
+    })),
+    gaps: result.gaps.map((gap) => gap.label),
+    evidence_confidence: result.confidence,
+    next_step: result.nextStep,
+    note: "The source supports the crop pairing only, not the specific varieties or this location.",
+  };
+}
+
 export function traitsFor(variety, type) {
   return traitsOfType(variety, type);
 }
