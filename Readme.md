@@ -65,6 +65,27 @@ gram.
 - Groq explanation, streamed from the backend, with English and Hindi modes and follow-up questions.
 - Save to shortlist, compare, and export a printable **PDF** or **CSV** report.
 
+## Beej Saathi voice assistant
+
+A global **Beej Saathi** button sits on every page. It opens a hands-free assistant for farmers who
+cannot easily read or type long forms.
+
+- Speak in English, Hindi, Telugu, Tamil, Kannada, Malayalam, Marathi, Bengali, Odia, Punjabi or
+  Gujarati using the browser Web Speech API. If the browser lacks speech recognition, the panel
+  says so and falls back to a typed question.
+- Live transcript, then the backend extracts `{ crop, region_id, stress, season, intent }` through
+  `/api/extract`. The user sees and can edit every extracted input before anything runs.
+- **Run Climate Map** or **Run Seed Combiner** opens the relevant tool with those inputs selected.
+- The answer is streamed under 120 spoken words and always states the evidence strength, e.g.
+  “Documented, but not field-trial verified”.
+- Say **evidence** or **gaps** (tap the mic first) to hear the sources or what is unknown. **Stop**
+  and **Repeat** are always available, and the conversation can be copied.
+- The assistant only receives app records; it is prompted to say “Not in the data.” rather than
+  invent a trait, yield or source. No audio is uploaded; only the transcript goes to the backend.
+
+Speech recognition needs Chrome or Edge on localhost/HTTPS. Spoken output uses voices installed on
+that device, so some languages may show text without a matching voice.
+
 ## Other features
 
 | Area | Feature |
@@ -73,6 +94,7 @@ gram.
 | Climate Map | Click a district, set stress/crop, use what-if sliders; merged with the old Match Finder flow |
 | Variety Explorer | Search and filter 30 records by crop, state, stress and evidence strength; flags the four unrated varieties |
 | Seed Advisor | Grounded Groq chat with voice input and Hindi; answers “Not in the data” when unsure |
+| Beej Saathi voice assistant | Global mic on every page, 11 Indian languages, spoken evidence/gaps, app navigation from speech, and a copyable transcript |
 | Demo mode | A scripted Alappuzha salinity scenario that walks through the Seed Combiner in under 60 seconds |
 | Data gap leaderboard | Weakest crops, traits and states by documented-source and stress-rating coverage |
 | Printable report | One-page Seed Recommendation Report with pair/pairing, scores, evidence and gaps |
@@ -190,6 +212,7 @@ See [`data/sources.md`](data/sources.md) for the source directory and a worked r
 | Method | Route | Purpose |
 | --- | --- | --- |
 | `POST` | `/api/groq` | Streamed advisor. Body: `{ messages, context, language, stream }`. The legacy cross-matrix shape (`parentA`, `parentB`, `outcome`, `question`) still works |
+| `POST` | `/api/extract` | Voice transcript to structured inputs. Body: `{ transcript, language }`; returns `{ extracted: { crop, region_id, district, state, stress, season, intent } }` |
 | `GET` | `/api/health` | Server and Groq configuration check |
 | `GET` | `/api/varieties` | Full variety dataset |
 | `GET` | `/api/regions` | Full region dataset |
@@ -214,6 +237,7 @@ See [`data/sources.md`](data/sources.md) for the source directory and a worked r
 - The cross outputs are trait-combination aids, not inheritance, combining-ability or yield
   predictions.
 - The AI can still be wrong; answers are context-limited and must be reviewed.
+- Voice input depends on browser support and microphone permission; installed voices vary by device.
 - Contributions are stored as unverified text; there is no authentication or moderation workflow.
 
 See [`docs/pitch.md`](docs/pitch.md) for the five-slide pitch.

@@ -166,6 +166,26 @@ export default function SeedCombiner() {
   const resultRef = useRef(null);
   const evidenceRef = useRef(null);
 
+  // Voice extraction and shared links can preselect the combiner inputs.
+  useEffect(() => {
+    const nextRegion = searchParams.get("region");
+    const nextCrop = searchParams.get("crop");
+    const nextStress = searchParams.get("stress");
+    const nextMode = searchParams.get("mode");
+    if (nextMode === "cross" || nextMode === "companion") setMode(nextMode);
+    if (nextRegion && REGIONS.some((item) => item.id === nextRegion)) setRegionId(nextRegion);
+    if (nextCrop && CROPS.includes(nextCrop)) setCrop(nextCrop);
+    if (nextStress && COMBINER_STRESS.includes(nextStress)) {
+      setStress(nextStress);
+      if (nextStress !== "other") {
+        setWanted((current) =>
+          current.length === 1 && current[0] === nextStress ? current : [nextStress],
+        );
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams.toString()]);
+
   const region = REGIONS.find((item) => item.id === regionId) || REGIONS[0];
   const parentOptions = useMemo(() => VARIETIES.filter((v) => v.crop === crop), [crop]);
   const a = getVariety(parentA);

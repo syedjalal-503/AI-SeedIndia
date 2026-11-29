@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { MapContainer, TileLayer, CircleMarker, Popup, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import {
@@ -54,10 +55,22 @@ function MapFocus({ region }) {
 }
 
 export default function ClimateMatch() {
+  const [searchParams] = useSearchParams();
   const [regionId, setRegionId] = useState("r01");
   const [stress, setStress] = useState("salinity");
   const [crop, setCrop] = useState("Rice");
   const [ready, setReady] = useState(true);
+
+  // Voice extraction and shared links can preselect the map inputs.
+  useEffect(() => {
+    const nextRegion = searchParams.get("region");
+    const nextCrop = searchParams.get("crop");
+    const nextStress = searchParams.get("stress");
+    if (nextRegion && REGIONS.some((item) => item.id === nextRegion)) setRegionId(nextRegion);
+    if (nextCrop && (nextCrop === "All" || CROPS.includes(nextCrop))) setCrop(nextCrop);
+    if (nextStress && ["drought", "flood", "salinity", "heat"].includes(nextStress)) setStress(nextStress);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams.toString()]);
 
   const region = REGIONS.find((r) => r.id === regionId) || REGIONS[0];
 

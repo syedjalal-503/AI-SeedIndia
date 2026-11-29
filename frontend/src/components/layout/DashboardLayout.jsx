@@ -4,6 +4,7 @@ import CompareBar from "../ui/CompareBar";
 import CompareDrawer from "../ui/CompareDrawer";
 import OnboardingTour from "../ui/OnboardingTour";
 import PrototypeBanner from "../ui/PrototypeBanner";
+import VoiceAssistant from "../ui/VoiceAssistant";
 import { useApp } from "../../context/AppContext.jsx";
 
 export default function DashboardLayout({ children }) {
@@ -21,6 +22,7 @@ export default function DashboardLayout({ children }) {
       </div>
       <CompareBar />
       <CompareDrawer />
+      <VoiceAssistant />
       <OnboardingTour />
     </div>
   );

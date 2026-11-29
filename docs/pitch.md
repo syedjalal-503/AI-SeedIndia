@@ -29,7 +29,9 @@ combination is based on.
 - Every result carries a **score breakdown**, **evidence panel**, **gaps panel**, **“How sure are
   we?” meter**, risks and a suggested next step.
 - Save a shortlist, compare, export a printable one-page report or CSV, and ask the Groq advisor to
-  explain the result in English or Hindi.
+  explain the result.
+- **Beej Saathi** adds a hands-free voice layer: speak in 11 Indian languages, confirm the extracted
+  crop/district/stress, hear the answer and the evidence strength, then say “evidence” or “gaps”.
 
 ## Slide 3 · Seed Combiner demo flow (under 60 seconds)
 
@@ -48,6 +50,8 @@ combination is based on.
    **“No evidence in dataset”**.
 6. **Export PDF** produces the printable one-page Seed Recommendation Report; **CSV** carries the
    scores, evidence and gaps into a review file.
+7. **Beej Saathi** — tap the global mic, ask the salinity question in Hindi or Telugu, confirm the
+   district and crop it heard, then listen to the answer, its evidence strength and the gaps.
 
 ## Slide 4 · Data and evidence approach
 

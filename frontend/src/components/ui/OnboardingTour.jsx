@@ -38,7 +38,8 @@ export default function OnboardingTour() {
 
   useEffect(() => {
     // Demo mode is already a guided tour; do not stack the onboarding over it.
-    if (new URLSearchParams(window.location.search).get("demo") === "1") return undefined;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("demo") === "1" || params.get("voice") === "1") return undefined;
     let seen = false;
     try {
       seen = localStorage.getItem(STORAGE_KEY) === "done";

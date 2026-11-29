@@ -26,7 +26,7 @@ app.use(express.json({ limit: "1mb" }));
 /* Prompts                                                             */
 /* ------------------------------------------------------------------ */
 
-const GUARDRAILS = `You are the AI-SeedIndia Seed Advisor inside a biodiversity prototype for traditional Indian crop varieties.
+const GUARDRAILS = `You are Beej Saathi, the AI-SeedIndia Seed Advisor inside a biodiversity prototype for traditional Indian crop varieties.
 Rules you must never break:
 1. Use ONLY the context data supplied in this conversation. It is prototype data and may be unverified.
 2. Never invent traits, tolerance levels, yields, genetics, dates, citations, URLs or statistics.
@@ -36,10 +36,26 @@ Rules you must never break:
 6. Keep the answer under 150 words. Plain language, short sentences, at most 4 bullet points.
 7. Never give medical, legal or financial advice. Do not tell a farmer to replace a crop without local extension advice.`;
 
-const languageRule = (language) =>
-  language === "hi"
-    ? "Answer in simple Hindi (Devanagari). Keep variety names in Latin script when that is how they are stored."
-    : "Answer in simple Indian English.";
+const LANGUAGE_GUIDE = {
+  en: "Answer in simple Indian English.",
+  hi: "Answer in simple Hindi (Devanagari). Keep variety names in Latin script when that is how they are stored.",
+  te: "Answer in simple Telugu. Keep variety names in Latin script when that is how they are stored.",
+  ta: "Answer in simple Tamil. Keep variety names in Latin script when that is how they are stored.",
+  kn: "Answer in simple Kannada. Keep variety names in Latin script when that is how they are stored.",
+  ml: "Answer in simple Malayalam. Keep variety names in Latin script when that is how they are stored.",
+  mr: "Answer in simple Marathi. Keep variety names in Latin script when that is how they are stored.",
+  bn: "Answer in simple Bengali. Keep variety names in Latin script when that is how they are stored.",
+  or: "Answer in simple Odia. Keep variety names in Latin script when that is how they are stored.",
+  pa: "Answer in simple Punjabi (Gurmukhi). Keep variety names in Latin script when that is how they are stored.",
+  gu: "Answer in simple Gujarati. Keep variety names in Latin script when that is how they are stored.",
+};
+
+function normalizeLanguage(language) {
+  const code = String(language || "en").toLowerCase().split("-")[0];
+  return LANGUAGE_GUIDE[code] ? code : "en";
+}
+
+const languageRule = (language) => LANGUAGE_GUIDE[normalizeLanguage(language)];
 
 /** Build the first user message carrying the selected data. */
 function contextMessage(context, language) {
@@ -97,7 +113,7 @@ app.post("/api/groq", async (req, res) => {
 
   // Accept either the new chat shape or the original cross shape.
   let messages;
-  const language = body.language === "hi" ? "hi" : "en";
+  const language = normalizeLanguage(body.language);
   if (Array.isArray(body.messages) && body.messages.length) {
     messages = [
       { role: "system", content: GUARDRAILS },
@@ -135,7 +151,9 @@ app.post("/api/groq", async (req, res) => {
       body: JSON.stringify({
         model: process.env.GROQ_MODEL,
         temperature: 0.2,
-        max_tokens: 500,
+        // gpt-oss models spend completion tokens on internal reasoning before
+        // writing the answer; 500 could leave non-English answers empty.
+        max_tokens: 1200,
         stream,
         messages,
       }),
@@ -221,6 +239,146 @@ app.post("/api/groq", async (req, res) => {
 async function readJson(file) {
   return JSON.parse(await readFile(path.join(DATA_DIR, file), "utf8"));
 }
+
+/* ------------------------------------------------------------------ */
+/* Voice query extraction                                              */
+/* ------------------------------------------------------------------ */
+
+const EXTRACT_STRESS = ["drought", "flood", "salinity", "heat", "other"];
+const EXTRACT_SEASONS = ["Kharif", "Rabi", "Summer"];
+const EXTRACT_INTENTS = ["recommend", "combine", "explain", "evidence", "gaps"];
+
+app.post("/api/extract", async (req, res) => {
+  const transcript = String(req.body?.transcript || "").trim().slice(0, 1200);
+  if (!transcript) {
+    return res.status(400).json({ error: "Send a transcript to extract inputs from." });
+  }
+  if (!process.env.GROQ_API_KEY || !process.env.GROQ_MODEL) {
+    return res.status(500).json({ error: "GROQ_API_KEY or GROQ_MODEL is missing on the server." });
+  }
+
+  try {
+    const [varietyFile, regionFile] = await Promise.all([
+      readJson("varieties.json"),
+      readJson("regions.json"),
+    ]);
+    const crops = [...new Set(varietyFile.varieties.map((v) => v.crop))].sort();
+    const regions = regionFile.regions.map((r) => ({
+      id: r.id,
+      district: r.district,
+      state: r.state,
+      zone: r.agro_climatic_zone,
+    }));
+
+    const prompt = `Extract farm-app inputs from the user's sentence. Return ONLY a JSON object, no prose, no code fences.
+Keys: crop, region_id, district, state, stress, season, intent.
+
+Allowed crops: ${JSON.stringify(crops)}
+Allowed stress values: ${JSON.stringify(EXTRACT_STRESS)}
+Allowed seasons: ${JSON.stringify(EXTRACT_SEASONS)}
+Allowed intents: ${JSON.stringify(EXTRACT_INTENTS)}
+Regions (choose the closest region_id; use null if the place is not in this list):
+${JSON.stringify(regions)}
+
+Rules:
+- The sentence may be written in any Indian language. Translate it internally to English before extracting. Do not return the original-language word.
+- Match a district, state or well-known local name to a region_id. If only a state is named, choose a plausible region in that state and keep the state. Recognise Indian-language place names such as जोधपुर = Jodhpur, सुंदरबन = Sundarbans / South 24 Parganas, अलाप्पुझा = Alappuzha.
+- Recognise local crop words: धान/चावल/బియ్యం/அரிசி/ಅಕ್ಕಿ/അരി/भात/চাল/ଧାନ/ਝੋਨਾ/ચોખા = Rice; बाजरा/కంబు/கம்பு/ಸಜ್ಜೆ/ബജ്റ/बाजरी/বাজরা/ବାଜରା/ਬਾਜਰਾ/બાજરી = Millet; गेहूं/గోధుమ/கோதுமை/ಗೋಧಿ/ഗോതമ്പ്/गहू/গম/ଗହମ/ਕਣਕ/ઘઉં = Wheat; दाल/పప్పు/பருப்பு/ಬೇಳೆ/पulse = Pulse.
+- Recognise stress words: नमकीन/खारा/salty/లవణం/உப்பு/ಉಪ್ಪು/ഉപ്പ്/मीठा पानी/লবণাক্ত/ଲୁଣି/ਲੂਣਾ/ખારું = salinity; सूखा/dry/ drought/ drought = drought; बाढ़/बाढ/flood/వరద/வெள்ளம்/ಪ್ರವಾಹ/വെള്ളപ്പൊക്കം/पूर/বন্যা/ବନ୍ୟା/ਹੜ੍ਹ/પૂર = flood; गर्मी/heat/వేడి/வெப்பம்/ಬಿಸಿ/ചൂട്/उष्णता/গরম/ଗରମ/ਗਰਮੀ/ગરમી = heat.
+- Use "recommend" for "what seed should I use", "combine" for crossing or pairing seeds, "explain" for general questions.
+- Use null for anything the user did not say. Never invent a place, crop, stress or season.
+- Do not add any keys other than the seven above.
+
+User sentence (language: ${normalizeLanguage(req.body?.language)}):
+${transcript}`;
+
+    async function callGroq(withJsonMode) {
+      return fetch(GROQ_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
+        },
+        body: JSON.stringify({
+          model: process.env.GROQ_MODEL,
+          temperature: 0,
+          max_tokens: 1200,
+          ...(withJsonMode ? { response_format: { type: "json_object" } } : {}),
+          messages: [
+            {
+              role: "system",
+              content:
+                "You extract structured farm inputs. Obey the allowed values exactly. Return valid JSON only.",
+            },
+            { role: "user", content: prompt },
+          ],
+        }),
+        signal: AbortSignal.timeout(20000),
+      });
+    }
+
+    let groqResponse = await callGroq(true);
+    if (!groqResponse.ok && groqResponse.status === 400) {
+      groqResponse = await callGroq(false);
+    }
+    if (!groqResponse.ok) {
+      const data = await groqResponse.json().catch(() => ({}));
+      const message =
+        groqResponse.status === 401
+          ? "Groq rejected the API key. Update GROQ_API_KEY in backend/.env and restart the server."
+          : data?.error?.message || "Could not extract inputs from the transcript.";
+      return res.status(groqResponse.status).json({ error: message });
+    }
+
+    const data = await groqResponse.json();
+    let raw = data.choices?.[0]?.message?.content || "";
+    raw = raw.replace(/```json/gi, "").replace(/```/g, "").trim();
+    if (!raw.startsWith("{")) {
+      const match = raw.match(/\{[\s\S]*\}/);
+      if (match) raw = match[0];
+    }
+
+    let parsed = {};
+    try {
+      parsed = JSON.parse(raw);
+    } catch {
+      return res.status(502).json({ error: "The model did not return valid input JSON. Please try again." });
+    }
+
+    const crop = crops.includes(parsed.crop) ? parsed.crop : null;
+    const stress = EXTRACT_STRESS.includes(parsed.stress) ? parsed.stress : null;
+    const season = EXTRACT_SEASONS.includes(parsed.season) ? parsed.season : null;
+    const intent = EXTRACT_INTENTS.includes(parsed.intent) ? parsed.intent : null;
+
+    let region = regions.find((r) => r.id === parsed.region_id) || null;
+    if (!region && parsed.district) {
+      const district = String(parsed.district).toLowerCase();
+      region = regions.find((r) => r.district.toLowerCase().includes(district)) || null;
+    }
+    if (!region && parsed.state) {
+      const state = String(parsed.state).toLowerCase();
+      region = regions.find((r) => r.state.toLowerCase() === state) || null;
+    }
+
+    res.json({
+      extracted: {
+        crop,
+        region_id: region?.id || null,
+        district: region?.district || parsed.district || null,
+        state: region?.state || parsed.state || null,
+        stress,
+        season,
+        intent,
+      },
+    });
+  } catch (err) {
+    const message =
+      err.name === "TimeoutError"
+        ? "Voice input extraction timed out. Please try again."
+        : err.message || "Could not extract inputs.";
+    res.status(500).json({ error: message });
+  }
+});
 
 app.get("/api/varieties", async (_req, res) => {
   try {

@@ -71,6 +71,17 @@ export async function askGroq(payload) {
   return data.answer;
 }
 
+export async function extractVoiceInput({ transcript, language = "en" }) {
+  const res = await fetch("/api/extract", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ transcript, language }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || "Could not understand that. Please try again or type it.");
+  return data.extracted || {};
+}
+
 export async function listContributions() {
   const res = await fetch("/api/contributions");
   const data = await res.json().catch(() => ({}));
