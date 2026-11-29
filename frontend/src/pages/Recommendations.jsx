@@ -16,7 +16,6 @@ import {
 } from "../data/index.js";
 import { applyWhatIf, rankVarieties } from "../services/scoring.js";
 import { exportRecommendationCsv } from "../services/exportReport.js";
-import PrototypeBanner from "../components/ui/PrototypeBanner.jsx";
 import RecommendationCard from "../components/ui/RecommendationCard.jsx";
 import "./Recommendations.css";
 
@@ -90,8 +89,6 @@ export default function Recommendations() {
           <span className="badge badge-estimate">Scores are estimates</span>
         </div>
       </div>
-
-      <PrototypeBanner />
 
       <section className="finder-form card" aria-label="Match settings">
         <div className="finder-fields">

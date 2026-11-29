@@ -3,8 +3,7 @@ import {
   LayoutDashboard,
   Map,
   Sprout,
-  Target,
-  GitMerge,
+  Combine,
   BrainCircuit,
   Upload,
   Wheat,
@@ -12,10 +11,9 @@ import {
 
 const menuItems = [
   { name: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
-  { name: "Climate Match", path: "/climate-match", icon: Map },
+  { name: "Seed Combiner", path: "/combiner", icon: Combine },
+  { name: "Climate Map", path: "/climate-match", icon: Map },
   { name: "Variety Explorer", path: "/explorer", icon: Sprout },
-  { name: "Match Finder", path: "/recommendations", icon: Target },
-  { name: "Breeding Parents", path: "/breeding", icon: GitMerge },
   { name: "Seed Advisor", path: "/assistant", icon: BrainCircuit },
   { name: "Contribute Data", path: "/contribute", icon: Upload },
 ];
@@ -29,7 +27,7 @@ export default function Sidebar() {
         </div>
         <div>
           <h2>AI-SeedIndia</h2>
-          <span>Seed · climate · evidence</span>
+          <span>Seed · Climate · Evidence</span>
         </div>
       </div>
 
@@ -52,7 +50,7 @@ export default function Sidebar() {
 
       <div className="beej-nav-note">
         <strong>Prototype dataset</strong>
-        30 varieties · 34 regions. Every score carries an estimate label and its gaps.
+        30 varieties · 34 regions · sourced pairings. Every score carries its evidence and gaps.
       </div>
     </aside>
   );

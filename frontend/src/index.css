@@ -238,3 +238,19 @@ table.data tr:hover td { background: #fbf9f0; }
 /* Leaflet */
 .leaflet-container { font-family: var(--font); background: #e9e7d8; }
 .leaflet-popup-content { margin: 9px 11px; font-size: 12px; line-height: 1.45; }
+
+/* ---------- onboarding tour ---------- */
+.tour-card { width: min(480px, 100%); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: 0 24px 60px rgba(10, 30, 20, .35); }
+.tour-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.tour-icon { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 12px; background: var(--paddy-tint); color: var(--paddy); margin-bottom: 10px; }
+.tour-card h2 { font-size: 22px; margin-bottom: 7px; }
+.tour-card p { color: var(--muted); font-size: 13px; line-height: 1.55; }
+.tour-dots { display: flex; gap: 5px; margin: 16px 0 12px; }
+.tour-dots span { width: 20px; height: 4px; border-radius: 999px; background: var(--line-strong); }
+.tour-dots span.on { background: var(--paddy); }
+.tour-actions { display: flex; justify-content: flex-end; gap: 7px; }
+
+/* ---------- motion and hover detail ---------- */
+.card { transition: box-shadow .18s ease, border-color .18s ease; }
+.variety-card:hover, .quick-tile:hover, .combiner-result:hover { box-shadow: 0 2px 4px rgba(20, 50, 35, .06), 0 10px 28px rgba(20, 50, 35, .08); }
+.stat-tile:hover { border-color: var(--line-strong); }

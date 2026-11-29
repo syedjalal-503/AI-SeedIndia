@@ -21,7 +21,6 @@ import {
 } from "../data/index.js";
 import { evidenceConfidence, findGaps } from "../services/scoring.js";
 import { useApp } from "../context/AppContext.jsx";
-import PrototypeBanner from "../components/ui/PrototypeBanner.jsx";
 import EvidenceBadge from "../components/ui/EvidenceBadge.jsx";
 import ConfidenceMeter from "../components/ui/ConfidenceMeter.jsx";
 import GapList from "../components/ui/GapList.jsx";
@@ -60,6 +59,10 @@ function DetailPanel({ variety, onClose }) {
         </div>
 
         <p className="detail-description">{variety.description}</p>
+        {variety.stress_data_status && (
+          <p className="badge badge-low">Flagged: {variety.stress_data_status}</p>
+        )}
+        {variety.data_note && <p className="small muted">{variety.data_note}</p>}
         {variety.local_names?.length > 0 && (
           <p className="small muted">Local names: {variety.local_names.join(", ")}</p>
         )}
@@ -195,8 +198,6 @@ export default function Explorer() {
         </div>
       </div>
 
-      <PrototypeBanner compact />
-
       <section className="explorer-filters card" aria-label="Search and filters">
         <label className="field search-field">
           <span className="sr-only">Search varieties</span>
@@ -282,6 +283,9 @@ export default function Explorer() {
                   <span className={`badge ${variety.status === "Registered" ? "badge-status" : "badge-neutral"}`}>
                     {variety.status}
                   </span>
+                  {variety.stress_data_status && (
+                    <span className="badge badge-low">No stress rating</span>
+                  )}
                   <span className="small muted inline"><MapPin size={11} /> {variety.districts[0]}</span>
                   <span className="small muted">{citedEvidence(variety).length} source{citedEvidence(variety).length === 1 ? "" : "s"}</span>
                   <span className="small muted">{findGaps(variety).length} gap{findGaps(variety).length === 1 ? "" : "s"}</span>

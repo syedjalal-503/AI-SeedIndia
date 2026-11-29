@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { Upload, CheckCircle2, ShieldAlert, Database, FileText, Inbox } from "lucide-react";
 import { CROPS, STRESS_TYPES, TRAIT_LABELS, statesList } from "../data/index.js";
 import { listContributions, saveContribution } from "../services/api.js";
-import PrototypeBanner from "../components/ui/PrototypeBanner.jsx";
 import "./Contribute.css";
 
 const EMPTY = {
@@ -91,8 +90,6 @@ export default function Contribute() {
           <span className="badge badge-community">Community submitted, unverified</span>
         </div>
       </div>
-
-      <PrototypeBanner compact />
 
       <div className="contribute-layout">
         <section className="card">

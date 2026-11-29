@@ -27,6 +27,7 @@ export default function RecommendationCard({ result, rank, stress, region }) {
           <h3>
             {variety.name}
             <span className="badge badge-status">{variety.status}</span>
+            {variety.stress_data_status && <span className="badge badge-low">No usable stress rating</span>}
           </h3>
           <p className="small muted inline">
             <Sprout size={12} /> {variety.crop}

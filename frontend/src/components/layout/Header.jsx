@@ -1,14 +1,12 @@
 import { Link, useLocation } from "react-router-dom";
 import { FlaskConical, UserRound } from "lucide-react";
 import { useApp } from "../../context/AppContext.jsx";
-import EvidenceBadge from "../ui/EvidenceBadge.jsx";
 
 const TITLES = {
   "/dashboard": "Dashboard",
-  "/climate-match": "Climate Match Finder",
+  "/combiner": "Seed Combiner",
+  "/climate-match": "Climate Map",
   "/explorer": "Variety Explorer",
-  "/recommendations": "Match Finder",
-  "/breeding": "Breeding Parent Finder",
   "/assistant": "AI Seed Advisor",
   "/contribute": "Contribute Data",
 };
@@ -31,7 +29,7 @@ export default function Header() {
       </div>
 
       <div className="beej-header-actions">
-        <EvidenceBadge level="Low" />
+        <span className="badge badge-estimate">Prototype</span>
         <div className="view-toggle" role="group" aria-label="Choose a view">
           <button
             type="button"

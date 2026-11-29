@@ -23,8 +23,6 @@ import {
 import { evidenceConfidence, findGaps, rankVarieties } from "../services/scoring.js";
 import { regionContext, varietyContext } from "../services/aiContext.js";
 import { streamAdvisor } from "../services/api.js";
-import { useApp } from "../context/AppContext.jsx";
-import PrototypeBanner from "../components/ui/PrototypeBanner.jsx";
 import EvidenceBadge from "../components/ui/EvidenceBadge.jsx";
 import GapList from "../components/ui/GapList.jsx";
 import "./AIAssistant.css";
@@ -57,7 +55,7 @@ function autoPrompt(language, variety, region) {
 
 export default function AIAssistant() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const { isFarmer } = useApp();
+
 
   const [varietyId, setVarietyId] = useState(searchParams.get("variety") || "");
   const [regionId, setRegionId] = useState(searchParams.get("region") || "r05");
@@ -222,8 +220,6 @@ export default function AIAssistant() {
           <EvidenceBadge level={confidence ? confidence.level : "Low"} />
         </div>
       </div>
-
-      <PrototypeBanner compact={isFarmer} />
 
       <div className="assistant-layout">
         <aside className="assistant-context card">

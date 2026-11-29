@@ -22,7 +22,6 @@ import {
 } from "../data/index.js";
 import { applyWhatIf, rankVarieties } from "../services/scoring.js";
 import { exportRecommendationCsv } from "../services/exportReport.js";
-import PrototypeBanner from "../components/ui/PrototypeBanner.jsx";
 import RecommendationCard from "../components/ui/RecommendationCard.jsx";
 import "./ClimateMatch.css";
 
@@ -112,7 +111,7 @@ export default function ClimateMatch() {
     <div className="match-page">
       <div className="page-header">
         <div>
-          <p className="eyebrow">Climate Match Finder</p>
+          <p className="eyebrow">Climate Map · merged match flow</p>
           <h1>Pick a place. Pick a stress. See the seeds.</h1>
           <p>
             Click any region on the map, choose the climate stress and crop, then read the ranked
@@ -124,8 +123,6 @@ export default function ClimateMatch() {
           <span className="badge badge-estimate">All climate values: Estimate</span>
         </div>
       </div>
-
-      <PrototypeBanner />
 
       <div className="match-controls card">
         <div className="control-block">
