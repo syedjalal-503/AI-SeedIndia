@@ -522,7 +522,7 @@ export default function VoiceAssistant() {
             <div className="voice-head">
               <div>
                 <p className="eyebrow">Voice Seed Assistant</p>
-                <h2>Beej Saathi</h2>
+                <h2>Agro Voice</h2>
                 <p className="small muted">Speak. Confirm. Hear the evidence.</p>
               </div>
               <button type="button" className="btn btn-icon" onClick={closePanel} aria-label="Close voice assistant">

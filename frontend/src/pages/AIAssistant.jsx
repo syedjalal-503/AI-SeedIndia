@@ -10,6 +10,8 @@ import {
   RotateCcw,
   MapPin,
   Sprout,
+  Seedling,
+  Download,
 } from "lucide-react";
 import {
   REGIONS,
@@ -20,7 +22,7 @@ import {
   getRegion,
   getVariety,
 } from "../data/index.js";
-import { evidenceConfidence, findGaps, rankVarieties } from "../services/scoring.js";
+import { evidenceConfidence, findGaps, rankVarieties, seedBankSuggestions } from "../services/scoring.js";
 import { regionContext, varietyContext } from "../services/aiContext.js";
 import { streamAdvisor } from "../services/api.js";
 import EvidenceBadge from "../components/ui/EvidenceBadge.jsx";
@@ -66,6 +68,7 @@ export default function AIAssistant() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [listening, setListening] = useState(false);
+  const [cropRequest, setCropRequest] = useState("");
 
   const recognitionRef = useRef(null);
   const autoKeyRef = useRef("");
@@ -76,10 +79,53 @@ export default function AIAssistant() {
   const confidence = variety ? evidenceConfidence(variety) : null;
   const gaps = variety ? findGaps(variety, region, stress) : [];
 
+  // An explicit crop request (for example "rice") lets Agro Voice answer
+  // about soil fit and the nearest ICAR seed bank instead of only ranking
+  // varieties. The combiner and climate map can surface this too.
+  const cropRequestContext = useMemo(() => {
+    const suggestion = seedBankSuggestions(cropRequest);
+    return {
+      crop: cropRequest.trim(),
+      supported: suggestion.supported,
+      soils: [...suggestion.soils],
+    };
+  }, [cropRequest]);
+
   const ranked = useMemo(
     () => rankVarieties(VARIETIES, region, stress, "All").slice(0, 8),
     [region, stress],
   );
+
+  // Seed bank data comes from the backend: any ICAR institution in the
+  // selected state, plus the nearest verified bank to the selected region.
+  const seedBanks = useMemo(async () => {
+    if (!regionId) return [];
+    try {
+      const res = await fetch(`/api/seed-banks?state=${encodeURIComponent(region.state)}&radiusKm=300`);
+      if (!res.ok) return [];
+      const data = await res.json();
+      const banks = (data.results || data.seedBanks || []);
+      return banks.slice(0, 8);
+    } catch {
+      return [];
+    }
+  }, [regionId, region.state]);
+
+  // When Agro Voice (or the user) asks about a crop, answer with the soil
+  // families where that crop grows and the nearest ICAR seed banks.
+  function seedBankSuggestions(crop) {
+    const supported = VARIETIES.filter((v) => v.crop === crop && v.crop)
+      .map((v) => v.crop)
+      .filter((value, index, self) => self.indexOf(value) === index);
+    const soils = new Set();
+    VARIETIES.forEach((v) => {
+      if (v.crop !== crop) return;
+      (v.traits || []).forEach((trait) => {
+        if (trait.evidence_id) soils.add(trait.type);
+      });
+    });
+    return { supported, soils };
+  }
 
   const context = useMemo(() => {
     if (variety) {
@@ -95,6 +141,33 @@ export default function AIAssistant() {
   const contextLabel = variety
     ? `${variety.name}${region ? ` · target ${region.district}` : ""}`
     : `${region.district}, ${region.state}`;
+
+  // Agro Voice surfaces the nearest seed bank when the user asks about a
+  // crop's soil fit, so the answer is grounded in the nearest verified bank
+  // and the recorded seed categories.
+  const seedBankContext = useMemo(() => {
+    if (!seedBanks.length) return null;
+    return {
+      kind: "seed-banks",
+      district: region.district,
+      state: region.state,
+      requested_crop: variety ? variety.crop : null,
+      banks: seedBanks.map((b) => ({
+        id: b.id,
+        name: b.name,
+        type: b.type,
+        city: b.city,
+        district: b.district,
+        state: b.state,
+        lat: b.lat,
+        lng: b.lng,
+        seedCategories: b.seedCategories,
+        verification: b.verification,
+        source: b.source,
+      })),
+      note: "Verified institutions have an official address from their public page. Nearby banks are ordered by straight-line distance, not always drive distance.",
+    };
+  }, [seedBanks, region.district, region.state]);
 
   const scrollToEnd = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
@@ -251,7 +324,7 @@ export default function AIAssistant() {
 
           <div className="context-summary">
             <span className="inline"><MapPin size={13} /> {contextLabel}</span>
-            {variety ? (
+                    { variety ? (
               <>
                 <span className="inline"><Sprout size={13} /> {variety.crop} · {variety.status}</span>
                 <span className="badge badge-neutral">{citedEvidence(variety).length} source{citedEvidence(variety).length === 1 ? "" : "s"}</span>
@@ -260,8 +333,50 @@ export default function AIAssistant() {
               </>
             ) : (
               <>
+                {seedBankContext && (
+                  <div className="seed-bank-panel">
+                    <div className="seed-bank-head">
+                      <Seedling size={14} />
+                      <div>
+                        <strong>Nearest ICAR seed banks to {region.district}, {region.state}</strong>
+                        <span className="small muted">Tap a bank to open its public page.</span>
+                      </div>
+                    </div>
+                    <div className="seed-bank-list">
+                      {seedBanks.map((bank) => (
+                        <button
+                          key={bank.id}
+                          type="button"
+                          className="seed-bank"
+                          onClick={() => window.open(bank.source, "_blank")}
+                        >
+                          <span className="seed-bank-name">{bank.name}</span>
+                          <span className="seed-bank-detail">
+                            {bank.type} · {bank.city}, {bank.state}
+                          </span>
+                          <span className="seed-bank-tags">
+                            {(bank.seedCategories || []).slice(0, 3).join(", ")}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
                 <span className="badge badge-neutral">{ranked.length} records in context</span>
                 <p className="small muted">The region's climate values are estimates. Ask what evidence exists before acting.</p>
+
+          {cropRequest && cropRequestContext && (
+            <div className="crop-soil-card">
+              <h3>{cropRequestContext.crop}</h3>
+              <p className="small muted">
+                Recorded grain/seed families in {cropRequestContext.supported.length ? cropRequestContext.supported.join(", ") : "this register"} grow on: {(cropRequestContext.soils || []).join(", ")}.
+              </p>
+              <p className="small">
+                Ask Agro Voice to say which soil fits a crop and which ICAR seed bank is
+                nearest to your district. The assistant has the nearest verified bank here.
+              </p>
+            </div>
+          )}
               </>
             )}
           </div>

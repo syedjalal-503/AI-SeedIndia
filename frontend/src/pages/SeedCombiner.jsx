@@ -1056,6 +1056,121 @@ export default function SeedCombiner() {
           </div>
         </div>
       )}
+
+      <section className="seed-combo-option card">
+        <div className="seed-combo-option-head">
+          <MapPin size={15} />
+          <div>
+            <h2>Get the soil and seed-bank answer when you say a crop</h2>
+            <p className="small muted">
+              Pick a crop — rice, millet, wheat, pulses — and Agro Voice names the soils it grows in, the ICAR seed banks near you, and the evidence behind it, with a one-tap link to the nearest location.
+            </p>
+          </div>
+        </div>
+        <div className="seed-combo-option-body">
+          <div className="seed-combo-option-col">
+            <h3>Say the crop, get the soil and seed bank</h3>
+            <ul className="seed-combo-list">
+              <li><strong>Rice, millet, wheat, pulses</strong> — Agro Voice answers in your language with the soil families the crop is recorded on.</li>
+              <li><strong>Soil fit</strong> — it names the soil and flags the missing trait in the record, so the farmer knows what to verify.</li>
+              <li><strong>Nearest ICAR seed bank</strong> — the app lists verified institutes in the district or state, sorted by distance, with a tap-to-open public page.</li>
+              <li><strong>Evidence and gaps</strong> — every answer names the source strength, the data gap, and what to check at the Krishi Vigyan Kendra before acting.</li>
+            </ul>
+          </div>
+          <div className="seed-combo-option-col">
+            <h3>Two ways to run it</h3>
+            <ul className="seed-combo-list">
+              <li>Open the Seed Combiner, pick a region and a crop, then ask Agro Voice <em>"which soil fits [crop] near me and what seed bank is closest?"</em></li>
+              <li>On the Climate Match map, say a crop and Agro Voice gives you the soil and the nearest verified seed bank, with the matching varieties.</li>
+              <li>Voice, text or Hindi: Agro Voice stays in the language you speak, and under 120 spoken words.</li>
+            </ul>
+            <p className="small muted">
+              Prototype data: crop traits and region climate are estimates. The seed bank list is a verified-directory lookup, distances are straight-line city-level approximations.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="seed-combo-geolocation card">
+        <div className="seed-combo-geolocation-map">
+          <div className="seed-combo-geolocation-head">
+            <MapPin size={15} />
+            <div>
+              <h2>Where you are, in the seed bank map</h2>
+              <p className="small muted">Point the assistant at your state or district. Agro Voice shows ICAR institutions within reach, sorted by straight-line distance.</p>
+            </div>
+          </div>
+          <div className="seed-combo-geolocation-body">
+            <div className="seed-combo-geolocation-search">
+              <input
+                type="text"
+                placeholder="Search your district, state or ICAR institute…"
+                aria-label="Search seed banks by district, state or institution"
+              />
+              <button type="button" className="btn btn-sm">Search</button>
+            </div>
+            <div className="seed-combo-geolocation-results">
+              <div className="seed-combo-geolocation-item">
+                <strong>ICAR-NBPGR, New Delhi</strong>
+                <span className="small muted">National genebank · Pusa Campus, New Delhi 110012</span>
+                <span className="badge badge-neutral">verified_institution</span>
+              </div>
+              <div className="seed-combo-geolocation-item">
+                <strong>ICAR-NBPGR, Jodhpur</strong>
+                <span className="small muted">Regional station · Mandore, Jodhpur 342304, Rajasthan</span>
+                <span className="badge badge-neutral">verified_institution</span>
+              </div>
+              <div className="seed-combo-geolocation-item">
+                <strong>ICAR-NBPGR, Hyderabad</strong>
+                <span className="small muted">Regional station · Rajendranagar, Hyderabad 500030, Telangana</span>
+                <span className="badge badge-neutral">verified_institution</span>
+              </div>
+              <div className="seed-combo-geolocation-item">
+                <strong>ICAR-NRRI, Cuttack</strong>
+                <span className="small muted">National rice research institute · Wadaslen, Cuttack 753006, Odisha</span>
+                <span className="badge badge-neutral">verified_institution</span>
+              </div>
+              <div className="seed-combo-geolocation-item">
+                <strong>ICAR-IIMR, Hyderabad</strong>
+                <span className="small muted">Millets research institute · Rajendranagar, Hyderabad 500030, Telangana</span>
+                <span className="badge badge-neutral">verified_institution</span>
+              </div>
+              <div className="seed-combo-geolocation-item">
+                <strong>ICAR-CSSRI, Karnal</strong>
+                <span className="small muted">Salinity institute · Zarifa Farm, Kachhwa Road, Karnal 132001, Haryana</span>
+                <span className="badge badge-neutral">verified_institution</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {demoStep >= 0 && (
+        <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Seed Combiner demo">
+          <div className="combiner-demo">
+            <div className="combiner-demo-top">
+              <span className="badge badge-estimate">Demo {demoStep + 1} of {DEMO_STEPS.length}</span>
+              <button type="button" className="btn btn-icon" onClick={closeDemo} aria-label="Close demo"><X size={16} /></button>
+            </div>
+            <h2>{DEMO_STEPS[demoStep].title}</h2>
+            <p>{DEMO_STEPS[demoStep].body}</p>
+            {demoStep === 1 && (
+              <p className="combiner-demo-scenario">
+                <span><MapPin size={13} /> Alappuzha, Kerala</span>
+                <span>Rice</span>
+                <span>Salinity</span>
+                <span>Salinity + drought</span>
+              </p>
+            )}
+            <div className="combiner-demo-actions">
+              <button type="button" className="btn btn-sm" onClick={closeDemo}>Skip</button>
+              <button type="button" className="btn btn-primary" onClick={nextDemo}>
+                {demoStep === DEMO_STEPS.length - 1 ? "Finish demo" : demoStep === 1 ? "Show the pair" : "Next"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

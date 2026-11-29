@@ -9,6 +9,13 @@ import { readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { attachUser, ensureDemoUser } from "./lib/auth.js";
+import { reverseGeocode } from "./lib/seedbanks.js";
+import authRoutes from "./routes/auth.js";
+import voiceRoutes from "./routes/voice.js";
+import seedBankRoutes from "./routes/seedbanks.js";
+import agriCycleRoutes from "./routes/agricycle.js";
+import notificationRoutes from "./routes/notifications.js";
 
 const app = express();
 const PORT = Number(process.env.PORT || 8787);
@@ -21,12 +28,28 @@ const CONTRIBUTIONS_FILE = path.join(DATA_DIR, "contributions.json");
 
 app.use(cors({ origin: true }));
 app.use(express.json({ limit: "1mb" }));
+app.use(attachUser);
+
+app.use("/api/auth", authRoutes);
+app.use("/api/voice", voiceRoutes);
+app.use("/api/seed-banks", seedBankRoutes);
+app.use("/api/agricycle", agriCycleRoutes);
+app.use("/api/notifications", notificationRoutes);
+
+app.get("/api/geo/reverse", async (req, res) => {
+  const lat = Number(req.query.lat);
+  const lng = Number(req.query.lng);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+    return res.status(400).json({ error: "lat and lng are required." });
+  }
+  res.json({ location: await reverseGeocode(lat, lng) });
+});
 
 /* ------------------------------------------------------------------ */
 /* Prompts                                                             */
 /* ------------------------------------------------------------------ */
 
-const GUARDRAILS = `You are Beej Saathi, the AI-SeedIndia Seed Advisor inside a biodiversity prototype for traditional Indian crop varieties.
+const GUARDRAILS = `You are Agro Voice, the AI-SeedIndia agricultural assistant inside a biodiversity prototype for traditional Indian crop varieties.
 Rules you must never break:
 1. Use ONLY the context data supplied in this conversation. It is prototype data and may be unverified.
 2. Never invent traits, tolerance levels, yields, genetics, dates, citations, URLs or statistics.
@@ -437,6 +460,8 @@ app.post("/api/contributions", async (req, res) => {
     res.status(500).json({ error: `Could not store contribution: ${err.message}` });
   }
 });
+
+await ensureDemoUser();
 
 app.listen(PORT, () => {
   console.log(`AI-SeedIndia API on http://localhost:${PORT}`);

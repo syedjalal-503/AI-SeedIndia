@@ -1,8 +1,10 @@
 /**
- * Beej Saathi voice helpers.
+ * Agro Voice helpers.
  *
  * Speech recognition and synthesis stay in the browser. The app only sends the
- * resulting transcript to the backend for structured input extraction.
+ * resulting transcript to the backend for structured input extraction and to
+ * Agro Voice, which is now the shared agricultural voice assistant for seed
+ * choice, soil fit and seed-bank direction.
  */
 export const VOICE_LANGUAGES = [
   { code: "en-IN", groq: "en", label: "English", native: "English" },
@@ -51,7 +53,7 @@ export function voiceAvailableFor(languageCode) {
     .some((voice) => voice.lang.toLowerCase().startsWith(prefix));
 }
 
-/** Remove markdown that sounds bad when read aloud. */
+/**\n * Agro Voice speaks only short, spoken answers. Call this on anything you\n * would otherwise send to a screen reader or a speaker.\n */
 export function cleanForSpeech(text) {
   return String(text || "")
     .replace(/```[\s\S]*?```/g, " ")

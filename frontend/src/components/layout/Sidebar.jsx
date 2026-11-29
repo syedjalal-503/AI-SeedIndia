@@ -48,10 +48,7 @@ export default function Sidebar() {
         })}
       </nav>
 
-      <div className="beej-nav-note">
-        <strong>Prototype dataset</strong>
-        30 varieties · 34 regions · sourced pairings. Every score carries its evidence and gaps.
-      </div>
+      
     </aside>
   );
 }
