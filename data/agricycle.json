@@ -1,0 +1,390 @@
+{
+  "meta": {
+    "title": "AgriCycle rule base",
+    "version": "1.0",
+    "note": "Compatibility and residue guidance is compiled from public extension and research literature. It is planning guidance, not a guarantee. Quantities are only computed from numbers the farmer enters. Every method carries its sources and safety limits.",
+    "disclaimer": "Always confirm variety choice, herbicide compatibility and residue use with your local Krishi Vigyan Kendra before changing practice."
+  },
+  "crops": [
+    { "id": "rice", "name": "Rice", "category": "cereal", "season": ["Kharif"], "residues": [
+      { "type": "Straw", "note": "Stem and leaf after threshing" },
+      { "type": "Husk", "note": "Milling by-product" },
+      { "type": "Bran", "note": "Milling by-product, food/feed grade" }
+    ] },
+    { "id": "wheat", "name": "Wheat", "category": "cereal", "season": ["Rabi"], "residues": [
+      { "type": "Straw", "note": "Combine-harvested straw" },
+      { "type": "Chaff", "note": "Threshing by-product" }
+    ] },
+    { "id": "maize", "name": "Maize", "category": "cereal", "season": ["Kharif", "Rabi", "Summer"], "residues": [
+      { "type": "Stalks", "note": "Stover after cob harvest" },
+      { "type": "Leaves", "note": "Leaf fraction of stover" },
+      { "type": "Cobs", "note": "De-cobbed core" }
+    ] },
+    { "id": "sorghum", "name": "Sorghum", "category": "millet", "season": ["Kharif", "Rabi"], "residues": [
+      { "type": "Stalks", "note": "Stover" },
+      { "type": "Leaves", "note": "Leaf fraction" }
+    ] },
+    { "id": "pearl-millet", "name": "Pearl Millet", "category": "millet", "season": ["Kharif", "Summer"], "residues": [
+      { "type": "Stalks", "note": "Stover" },
+      { "type": "Leaves", "note": "Leaf fraction" }
+    ] },
+    { "id": "finger-millet", "name": "Finger Millet", "category": "millet", "season": ["Kharif"], "residues": [
+      { "type": "Stalks", "note": "Stover" },
+      { "type": "Leaves", "note": "Leaf fraction" }
+    ] },
+    { "id": "chickpea", "name": "Chickpea", "category": "pulse", "season": ["Rabi"], "residues": [
+      { "type": "Stalks", "note": "Haulm" },
+      { "type": "Husks", "note": "Threshing by-product" }
+    ] },
+    { "id": "pigeonpea", "name": "Pigeonpea", "category": "pulse", "season": ["Kharif"], "residues": [
+      { "type": "Stalks", "note": "Haulm" },
+      { "type": "Husks", "note": "Threshing by-product" }
+    ] },
+    { "id": "black-gram", "name": "Black Gram", "category": "pulse", "season": ["Kharif", "Rabi"], "residues": [
+      { "type": "Stalks", "note": "Haulm" },
+      { "type": "Husks", "note": "Threshing by-product" }
+    ] },
+    { "id": "green-gram", "name": "Green Gram", "category": "pulse", "season": ["Kharif", "Summer"], "residues": [
+      { "type": "Stalks", "note": "Haulm" },
+      { "type": "Husks", "note": "Threshing by-product" }
+    ] },
+    { "id": "horse-gram", "name": "Horse Gram", "category": "pulse", "season": ["Kharif", "Rabi"], "residues": [
+      { "type": "Stalks", "note": "Haulm" },
+      { "type": "Husks", "note": "Threshing by-product" }
+    ] },
+    { "id": "moth-bean", "name": "Moth Bean", "category": "pulse", "season": ["Kharif"], "residues": [
+      { "type": "Stalks", "note": "Haulm" },
+      { "type": "Husks", "note": "Threshing by-product" }
+    ] },
+    { "id": "cowpea", "name": "Cowpea", "category": "pulse", "season": ["Kharif", "Summer"], "residues": [
+      { "type": "Stalks", "note": "Haulm" },
+      { "type": "Husks", "note": "Pods after seed removal" }
+    ] },
+    { "id": "lentil", "name": "Lentil", "category": "pulse", "season": ["Rabi"], "residues": [
+      { "type": "Stalks", "note": "Haulm" },
+      { "type": "Husks", "note": "Threshing by-product" }
+    ] },
+    { "id": "groundnut", "name": "Groundnut", "category": "oilseed", "season": ["Kharif", "Rabi"], "residues": [
+      { "type": "Stalks", "note": "Haulm after pod harvest" },
+      { "type": "Shells", "note": "Pod shells" }
+    ] },
+    { "id": "soybean", "name": "Soybean", "category": "oilseed", "season": ["Kharif"], "residues": [
+      { "type": "Stalks", "note": "Stover" },
+      { "type": "Husks", "note": "Pod husk" }
+    ] },
+    { "id": "mustard", "name": "Mustard", "category": "oilseed", "season": ["Rabi"], "residues": [
+      { "type": "Stalks", "note": "Stover" },
+      { "type": "Husks", "note": "Threshing by-product" }
+    ] },
+    { "id": "sesame", "name": "Sesame", "category": "oilseed", "season": ["Kharif", "Summer"], "residues": [
+      { "type": "Stalks", "note": "Stover" },
+      { "type": "Husks", "note": "Capsule husk" }
+    ] },
+    { "id": "castor", "name": "Castor", "category": "oilseed", "season": ["Kharif"], "residues": [
+      { "type": "Stalks", "note": "Stover" },
+      { "type": "Husks", "note": "Capsule husk" }
+    ] },
+    { "id": "cotton", "name": "Cotton", "category": "fibre", "season": ["Kharif"], "residues": [
+      { "type": "Stalks", "note": "Stalks after picking" },
+      { "type": "Husks", "note": "Cotton seed hulls at gin" }
+    ] },
+    { "id": "sugarcane", "name": "Sugarcane", "category": "sugarcane", "season": ["Kharif", "Rabi"], "residues": [
+      { "type": "Trash", "note": "Green/dry leaves" },
+      { "type": "Bagasse", "note": "Mill by-product" }
+    ] },
+    { "id": "potato", "name": "Potato", "category": "tuber", "season": ["Rabi"], "residues": [
+      { "type": "Leaves", "note": "Haulm and rejected tubers" },
+      { "type": "Stalks", "note": "Haulm" }
+    ] },
+    { "id": "tomato", "name": "Tomato", "category": "vegetable", "season": ["Kharif", "Rabi"], "residues": [
+      { "type": "Leaves", "note": "Prunings and vines" },
+      { "type": "Stalks", "note": "Vines" },
+      { "type": "Rejected Produce", "note": "Unmarketable fruit" }
+    ] },
+    { "id": "onion", "name": "Onion", "category": "vegetable", "season": ["Rabi", "Kharif"], "residues": [
+      { "type": "Leaves", "note": "Tops" },
+      { "type": "Rejected Produce", "note": "Culled bulbs" }
+    ] },
+    { "id": "banana", "name": "Banana", "category": "plantation", "season": ["Kharif", "Rabi"], "residues": [
+      { "type": "Stalks", "note": "Pseudostem" },
+      { "type": "Leaves", "note": "Leaf sheath" }
+    ] },
+    { "id": "coconut", "name": "Coconut", "category": "plantation", "season": ["Kharif", "Rabi"], "residues": [
+      { "type": "Shells", "note": "Husks and shells" },
+      { "type": "Leaves", "note": "Fronds" }
+    ] },
+    { "id": "jute", "name": "Jute", "category": "fibre", "season": ["Kharif"], "residues": [
+      { "type": "Stalks", "note": "Sticks after fibre extraction" },
+      { "type": "Leaves", "note": "Leaf litter" }
+    ] }
+  ],
+  "intercropRules": [
+    {
+      "main": "maize", "companion": "pigeonpea", "seasons": ["Kharif"], "soils": ["Red", "Black", "Alluvial", "Loamy"],
+      "arrangement": "Pigeonpea as an intercrop in alternate or paired rows of maize; keep at least 2 maize rows between pigeonpea strips to limit shade.",
+      "spacing": "Follow the state package of practice for both crops; pigeonpea needs wider rows than maize.",
+      "water": "Both use Kharif rainfall; pigeonpea is deeper-rooted but competes for early moisture.",
+      "nutrients": "Pigeonpea fixes nitrogen but does not replace a soil test. Avoid extra nitrogen on pigeonpea.",
+      "benefits": ["Pigeonpea adds a grain legume and nitrogen fixation", "Crop canopy covers soil and reduces erosion", "Two harvests from one season"],
+      "risks": ["Pigeonpea can shade and reduce maize yield at high plant density", "Both are hosts for some pod borers", "Herbicide choice must be safe for both crops"],
+      "evidence": [
+        { "title": "ICAR-IIMR maize production technology", "source": "ICAR-Indian Institute of Maize Research", "url": "https://iimr.icar.gov.in/", "strength": "Institutional guidance" },
+        { "title": "Cereal-legume intercropping research", "source": "ICAR Indian Institute of Pulses Research", "url": "https://iipr.icar.gov.in/", "strength": "Research literature" }
+      ]
+    },
+    {
+      "main": "maize", "companion": "black-gram", "seasons": ["Kharif"], "soils": ["Loamy", "Alluvial", "Red"],
+      "arrangement": "Black gram in the inter-row space of maize; a short-duration pulse fits before maize canopy closes.",
+      "spacing": "Use the local package of practice; avoid drilling black gram into the maize root zone.",
+      "water": "Black gram is sensitive to waterlogging; ensure drainage in the inter-row.",
+      "nutrients": "Legume residue can be incorporated after harvest; do not claim it replaces fertiliser without a soil test.",
+      "benefits": ["Short-duration pulse between maize rows", "Legume residue can be returned to the soil", "Reduced bare soil between rows"],
+      "risks": ["Shading reduces pulse yield in tall maize", "Shared pest pressure", "Waterlogging damages black gram"],
+      "evidence": [
+        { "title": "Pulses in cereal-based cropping systems", "source": "ICAR-Indian Institute of Pulses Research", "url": "https://iipr.icar.gov.in/", "strength": "Institutional guidance" }
+      ]
+    },
+    {
+      "main": "maize", "companion": "green-gram", "seasons": ["Kharif", "Summer"], "soils": ["Loamy", "Alluvial", "Red"],
+      "arrangement": "Green gram as an intercrop between maize rows or on field borders where machinery access is limited.",
+      "spacing": "Local package of practice; keep maize row spacing unchanged.",
+      "water": "Green gram needs good drainage and will not tolerate standing water.",
+      "nutrients": "Returns legume residue; soil-test before adjusting fertiliser.",
+      "benefits": ["Quick pulse harvest", "Legume residue for compost or mulch", "Ground cover"],
+      "risks": ["Shade from maize", "Pod borer pressure", "Herbicide injury to the pulse"],
+      "evidence": [
+        { "title": "Pulses in cereal-based cropping systems", "source": "ICAR-Indian Institute of Pulses Research", "url": "https://iipr.icar.gov.in/", "strength": "Institutional guidance" }
+      ]
+    },
+    {
+      "main": "sorghum", "companion": "pigeonpea", "seasons": ["Kharif"], "soils": ["Black", "Red", "Loamy"],
+      "arrangement": "Pigeonpea in alternate rows with sorghum, a traditional rainfed combination in the Deccan.",
+      "spacing": "Wider pigeonpea rows; follow state package of practice.",
+      "water": "Rainfed system; both tolerate dry spells but share limited moisture.",
+      "nutrients": "Pigeonpea fixes nitrogen; residue can be composted or incorporated.",
+      "benefits": ["Two grains from the same rainfed field", "Legume nitrogen contribution", "Risk spreading across two crops"],
+      "risks": ["Competition in low-rainfall years", "Shade at high pigeonpea density", "Pest carry-over"],
+      "evidence": [
+        { "title": "Sorghum-based intercropping systems", "source": "ICAR-Indian Institute of Millets Research", "url": "https://millets.res.in/", "strength": "Research literature" }
+      ]
+    },
+    {
+      "main": "pearl-millet", "companion": "moth-bean", "seasons": ["Kharif"], "soils": ["Sandy", "Arid", "Loamy"],
+      "arrangement": "Moth bean in the inter-row of pearl millet, a documented arid-zone system.",
+      "spacing": "Local package of practice; moth bean is prostrate and needs room.",
+      "water": "Both suit low rainfall; moth bean is very drought tolerant.",
+      "nutrients": "Legume residue is a compost or mulch input.",
+      "benefits": ["Fits arid and sandy soils", "Legume grain plus millet grain", "Soil cover limits wind erosion"],
+      "risks": ["Both are low-yield under severe drought", "Grazing pressure on the legume", "Uneven establishment"],
+      "evidence": [
+        { "title": "Arid zone cropping systems", "source": "ICAR-Central Arid Zone Research Institute", "url": "https://cazri.res.in/", "strength": "Institutional guidance" }
+      ]
+    },
+    {
+      "main": "pearl-millet", "companion": "cowpea", "seasons": ["Kharif", "Summer"], "soils": ["Sandy", "Loamy"],
+      "arrangement": "Cowpea as an intercrop or border crop with pearl millet.",
+      "spacing": "Local package of practice.",
+      "water": "Rainfed; cowpea needs establishment moisture.",
+      "nutrients": "Cowpea residue is a useful legume input.",
+      "benefits": ["Legume grain and fodder", "Ground cover", "Nitrogen fixation"],
+      "risks": ["Cowpea can smother millet if sown too dense", "Pest sharing", "Fodder demand may remove residue"],
+      "evidence": [
+        { "title": "Arid zone cropping systems", "source": "ICAR-Central Arid Zone Research Institute", "url": "https://cazri.res.in/", "strength": "Institutional guidance" }
+      ]
+    },
+    {
+      "main": "finger-millet", "companion": "horse-gram", "seasons": ["Kharif"], "soils": ["Red", "Loamy"],
+      "arrangement": "Horse gram as an intercrop in finger millet, documented in dryland Karnataka and adjoining areas.",
+      "spacing": "Local package of practice.",
+      "water": "Rainfed dryland system; both tolerate stress.",
+      "nutrients": "Horse gram residue can be incorporated or composted.",
+      "benefits": ["Dryland risk spreading", "Two food grains", "Legume residue"],
+      "risks": ["Low yields under severe drought", "Slow initial growth of finger millet", "Labour for separate harvests"],
+      "evidence": [
+        { "title": "Dryland farming systems", "source": "University of Agricultural Sciences, Bengaluru", "url": "https://uasbangalore.edu.in/", "strength": "Research literature" }
+      ]
+    },
+    {
+      "main": "groundnut", "companion": "pigeonpea", "seasons": ["Kharif"], "soils": ["Red", "Black", "Sandy"],
+      "arrangement": "Pigeonpea in alternate or paired rows with groundnut in rainfed fields.",
+      "spacing": "Local package of practice; do not crowd the groundnut canopy.",
+      "water": "Both rainfed; pigeonpea roots deeper but competes for early moisture.",
+      "nutrients": "Legume-legume system; soil test before any fertiliser change.",
+      "benefits": ["Two legumes with different canopy heights", "Risk spreading", "Residue for compost"],
+      "risks": ["Shared leaf spot and pod borer pressure", "Pigeonpea shade", "Harvest timing differs"],
+      "evidence": [
+        { "title": "Rainfed oilseed-legume intercropping", "source": "ICAR-Directorate of Groundnut Research", "url": "https://dgr.icar.gov.in/", "strength": "Research literature" }
+      ]
+    },
+    {
+      "main": "cotton", "companion": "black-gram", "seasons": ["Kharif"], "soils": ["Black", "Red"],
+      "arrangement": "Black gram in the early inter-row space of cotton before canopy closure.",
+      "spacing": "Local package of practice; keep cotton rows undisturbed for picking.",
+      "water": "Black gram needs drainage; cotton tolerates more moisture.",
+      "nutrients": "Legume residue can be returned; herbicide programmes must be checked.",
+      "benefits": ["Early-season pulse income", "Ground cover", "Legume residue"],
+      "risks": ["Herbicide injury is a major risk", "Shade after canopy closure", "Pest sharing"],
+      "evidence": [
+        { "title": "Cotton-based intercropping", "source": "ICAR-Central Institute for Cotton Research", "url": "https://cicr.org.in/", "strength": "Institutional guidance" }
+      ]
+    },
+    {
+      "main": "cotton", "companion": "green-gram", "seasons": ["Kharif"], "soils": ["Black", "Red"],
+      "arrangement": "Green gram between early cotton rows, harvested before cotton canopy closes.",
+      "spacing": "Local package of practice.",
+      "water": "Good drainage required for green gram.",
+      "nutrients": "Legume residue return; check herbicide labels for both crops.",
+      "benefits": ["Short-duration pulse", "Soil cover", "Legume residue"],
+      "risks": ["Herbicide injury", "Pest sharing", "Shade"],
+      "evidence": [
+        { "title": "Cotton-based intercropping", "source": "ICAR-Central Institute for Cotton Research", "url": "https://cicr.org.in/", "strength": "Institutional guidance" }
+      ]
+    },
+    {
+      "main": "sugarcane", "companion": "green-gram", "seasons": ["Kharif"], "soils": ["Alluvial", "Loamy"],
+      "arrangement": "Green gram in the wide inter-row of autumn-planted sugarcane, harvested before cane canopy closes.",
+      "spacing": "Use the wide-row planting method recommended locally.",
+      "water": "Sugarcane is irrigated; do not waterlog the pulse.",
+      "nutrients": "Legume residue return; sugarcane fertiliser schedule still applies.",
+      "benefits": ["Pulse before cane canopy closes", "Legume residue", "Inter-row weed suppression"],
+      "risks": ["Cane shade reduces pulse yield", "Herbicide injury", "Harvest traffic compaction"],
+      "evidence": [
+        { "title": "Sugarcane intercropping", "source": "ICAR-Indian Institute of Sugarcane Research", "url": "https://iisr.icar.gov.in/", "strength": "Institutional guidance" }
+      ]
+    },
+    {
+      "main": "coconut", "companion": "cowpea", "seasons": ["Kharif", "Rabi"], "soils": ["Sandy", "Loamy", "Laterite"],
+      "arrangement": "Cowpea as a ground-cover intercrop in the coconut inter-row.",
+      "spacing": "Sow in the interspaces, away from the palm basin.",
+      "water": "Follow coconut irrigation; cowpea needs drainage.",
+      "nutrients": "Legume residue is a mulch and compost input.",
+      "benefits": ["Ground cover in the palm interspace", "Legume residue", "Additional pulse harvest"],
+      "risks": ["Shade and root competition", "Waterlogging", "Pest sharing"],
+      "evidence": [
+        { "title": "Coconut-based cropping systems", "source": "ICAR-Central Plantation Crops Research Institute", "url": "https://cpcri.icar.gov.in/", "strength": "Institutional guidance" }
+      ]
+    },
+    {
+      "main": "rice", "companion": "horse-gram", "seasons": ["Rabi"], "soils": ["Alluvial", "Red", "Laterite"],
+      "arrangement": "Horse gram as a relay or post-rice Rabi crop on residual moisture, not a simultaneous intercrop.",
+      "spacing": "Broadcast or line-sow after rice harvest according to local practice.",
+      "water": "Relies on residual soil moisture; a protective irrigation helps in dry spells.",
+      "nutrients": "Legume residue can be incorporated before the next rice crop.",
+      "benefits": ["Uses residual moisture after rice", "Legume residue for the next rice season", "Risk spreading"],
+      "risks": ["Fails if residual moisture is exhausted", "Grazing pressure", "Not a true intercrop"],
+      "evidence": [
+        { "title": "Rice-fallow pulse systems", "source": "ICAR-Indian Institute of Pulses Research", "url": "https://iipr.icar.gov.in/", "strength": "Research literature" }
+      ]
+    },
+    {
+      "main": "wheat", "companion": "chickpea", "seasons": ["Rabi"], "soils": ["Loamy", "Alluvial", "Black"],
+      "arrangement": "Chickpea in the inter-row of wheat where irrigation is limited; a documented Rabi system in some states.",
+      "spacing": "Local package of practice; avoid shading chickpea with dense wheat.",
+      "water": "Both need Rabi irrigation; chickpea is more drought tolerant.",
+      "nutrients": "Legume residue return; wheat nitrogen schedule still applies.",
+      "benefits": ["Legume in the Rabi season", "Risk spreading", "Legume residue"],
+      "risks": ["Irrigation timing conflicts", "Shade and competition", "Herbicide injury"],
+      "evidence": [
+        { "title": "Pulses in cereal-based cropping systems", "source": "ICAR-Indian Institute of Pulses Research", "url": "https://iipr.icar.gov.in/", "strength": "Institutional guidance" }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "id": "compost", "name": "Composting", "accepts": ["Straw", "Stalks", "Leaves", "Husks", "Chaff", "Trash", "Rejected Produce", "Bagasse"],
+      "requirements": ["Shaded level site with drainage", "Chopping or shredding of woody stalks", "Nitrogen source or green material to balance carbon", "Water and periodic turning"],
+      "duration": "About 2–4 months depending on material, moisture and turning",
+      "benefits": ["Returns organic matter and nutrients", "Reduces residue volume", "Usable on the same farm"],
+      "safety": ["Do not compost diseased or herbicide-treated residue without checking local guidance", "Keep plastics and stones out", "Avoid runoff into water bodies"],
+      "recoveryFactor": { "low": 0.25, "high": 0.35, "label": "Estimate", "basis": "General extension guidance that mature compost is roughly a quarter to a third of fresh residue weight; actual recovery depends on moisture, turning and material." },
+      "sources": [
+        { "title": "Composting of crop residues", "source": "TNAU Agritech Portal", "url": "https://agritech.tnau.ac.in/org_farm/orgfarm_composting.html" },
+        { "title": "Crop residues and soil health", "source": "FAO", "url": "https://www.fao.org/soils-portal/soil-management/management-of-some-problem-soils/soil-organic-matter/en/" }
+      ]
+    },
+    {
+      "id": "vermicompost", "name": "Vermicomposting", "accepts": ["Straw", "Leaves", "Husks", "Chaff", "Rejected Produce"],
+      "requirements": ["Partially decomposed feedstock (pre-compost 2–3 weeks)", "Earthworm beds with shade and moisture", "Cow dung or green material as feed starter", "Separate beds away from standing water"],
+      "duration": "About 45–90 days after pre-decomposition",
+      "benefits": ["Produce vermicompost for the farm", "Handle soft residues and vegetable waste", "Reduce residue volume"],
+      "safety": ["Fresh high-nitrogen material can heat and kill worms; pre-compost it", "Avoid material treated with persistent herbicides", "Keep the bed moist but not waterlogged"],
+      "recoveryFactor": { "low": 0.2, "high": 0.3, "label": "Estimate", "basis": "General extension guidance for vermicompost recovery from pre-decomposed feedstock; actual output varies with feedstock and worm health." },
+      "sources": [
+        { "title": "Vermicompost production", "source": "TNAU Agritech Portal", "url": "https://agritech.tnau.ac.in/org_farm/orgfarm_vermicompost.html" }
+      ]
+    },
+    {
+      "id": "mulch", "name": "Mulching", "accepts": ["Straw", "Leaves", "Trash", "Husks", "Chaff"],
+      "requirements": ["Dry, disease-free material", "Even spreading around the crop, away from the stem", "Wind protection on exposed fields"],
+      "duration": "Immediate; material breaks down over one or more seasons",
+      "benefits": ["Reduces soil evaporation", "Suppresses weeds", "Protects soil from erosion", "Adds organic matter as it breaks down"],
+      "safety": ["Do not use material from diseased crops", "Avoid thick mulch against the stem to prevent collar rot", "Watch for termites and rodent harbourage", "Do not mulch with herbicide-treated straw"],
+      "recoveryFactor": null,
+      "sources": [
+        { "title": "Residue mulching and conservation agriculture", "source": "FAO", "url": "https://www.fao.org/conservation-agriculture/en/" }
+      ]
+    },
+    {
+      "id": "biogas", "name": "Biogas feedstock", "accepts": ["Stalks", "Leaves", "Trash", "Rejected Produce", "Bagasse"],
+      "requirements": ["Digester with gas collection and safety valve", "Chopping and mixing with water and animal dung", "Regular slurry management", "A trained operator and maintenance plan"],
+      "duration": "Continuous feeding; gas production begins after digester stabilisation (weeks)",
+      "benefits": ["Cooking gas or engine fuel", "Digestate slurry as organic input", "Reduces open burning"],
+      "safety": ["Biogas is flammable and can asphyxiate in enclosed spaces; follow safety codes", "Lignocellulosic stalks digest slowly and need pre-treatment or co-digestion", "Do not feed pesticide-contaminated material", "Never enter a digester without trained confined-space safety"],
+      "recoveryFactor": null,
+      "sources": [
+        { "title": "Biogas technology and safety", "source": "MNRE, Government of India", "url": "https://mnre.gov.in/bio-energy/biogas" },
+        { "title": "Crop residues for biogas", "source": "FAO", "url": "https://www.fao.org/energy/bioenergy/en/" }
+      ]
+    },
+    {
+      "id": "biochar", "name": "Biochar production", "accepts": ["Straw", "Stalks", "Husks", "Cobs", "Bagasse", "Shells"],
+      "requirements": ["Pyrolysis kiln or retort with controlled air", "Dry feedstock", "Trained operator and fire safety", "Containment of smoke and ash"],
+      "duration": "Hours per batch, depending on kiln and feedstock",
+      "benefits": ["Stable carbon added to soil", "Reduces residue volume", "Can improve water-holding in degraded soils"],
+      "safety": ["Open-field burning is not biochar production and harms soil and air", "Pyrolysis produces flammable gases and smoke; use a proper kiln", "Do not use treated or contaminated material", "Check local air-quality rules"],
+      "recoveryFactor": { "low": 0.2, "high": 0.35, "label": "Estimate", "basis": "General pyrolysis yield ranges for dry crop residue; actual char yield depends on feedstock, temperature and kiln." },
+      "sources": [
+        { "title": "Biochar production guidance", "source": "ICAR", "url": "https://icar.org.in/" },
+        { "title": "Biochar in soil", "source": "FAO", "url": "https://www.fao.org/soils-portal/en/" }
+      ]
+    },
+    {
+      "id": "mushroom", "name": "Mushroom cultivation substrate", "accepts": ["Straw", "Stalks", "Husks", "Cobs", "Bagasse"],
+      "requirements": ["Clean, pasteurised or sterilised substrate", "Spawn and a humid growing room", "Cold storage or immediate sale", "Training in mushroom hygiene"],
+      "duration": "About 3–6 weeks per crop cycle depending on species",
+      "benefits": ["Extra income from residue", "Spent substrate becomes compost", "Uses straw that would otherwise be burned"],
+      "safety": ["Contamination ruins the crop; hygiene is critical", "Do not use mouldy or chemically treated straw", "Spent substrate must be composted, not dumped"],
+      "recoveryFactor": null,
+      "sources": [
+        { "title": "Mushroom cultivation on crop residue", "source": "TNAU Agritech Portal", "url": "https://agritech.tnau.ac.in/farm_enterprise/mushroom.html" }
+      ]
+    },
+    {
+      "id": "feed", "name": "Livestock feed or fodder", "accepts": ["Stalks", "Leaves", "Husks", "Chaff", "Bran"],
+      "requirements": ["Feed-quality testing and veterinary advice", "Chopping and, for straw, urea or other safe treatment", "Mineral supplementation", "Clean storage to prevent mould"],
+      "duration": "Immediate once treated and cleared for feed",
+      "benefits": ["Fodder value where quality is adequate", "Reduces residue waste", "Supports mixed farming"],
+      "safety": ["Rice straw and mature stover are low in digestibility; do not treat them as complete feed", "Mouldy or aflatoxin-contaminated material must not be fed", "Pesticide residue can pass into milk; check spray history", "Get a feed test before changing rations"],
+      "recoveryFactor": null,
+      "sources": [
+        { "title": "Crop residues as livestock feed", "source": "FAO", "url": "https://www.fao.org/3/x6939e/x6939e00.htm" },
+        { "title": "Animal nutrition", "source": "ICAR", "url": "https://icar.org.in/" }
+      ]
+    },
+    {
+      "id": "incorporate", "name": "Direct soil incorporation", "accepts": ["Stalks", "Leaves", "Husks", "Trash"],
+      "requirements": ["Chopping and spreading", "Moisture for decomposition", "Adequate time before the next crop", "Narrow carbon-to-nitrogen balance may need nitrogen"],
+      "duration": "Several weeks to break down",
+      "benefits": ["Returns organic matter", "No transport needed", "Can improve soil structure"],
+      "safety": ["Do not incorporate diseased residue", "Immobilisation of nitrogen can occur if residue is not balanced", "Avoid incorporation in waterlogged fields"],
+      "recoveryFactor": null,
+      "sources": [
+        { "title": "Residue management and conservation agriculture", "source": "FAO", "url": "https://www.fao.org/conservation-agriculture/en/" }
+      ]
+    }
+  ],
+  "impactAssumptions": {
+    "compostNutrientNote": "Compost nutrient content varies widely; no fertiliser saving is claimed here without a soil test and compost analysis.",
+    "recyclingDefinition": "Recycling percentage = residue quantity assigned to a reuse method ÷ total residue quantity entered by the farmer. It is not a measured field value."
+  }
+}

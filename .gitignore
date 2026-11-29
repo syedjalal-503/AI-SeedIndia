@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-ssr/
+*.local
+.env
+.env.*
+!.env.example
+data/contributions.json
+.DS_Store
+
+# local dev logs
+*.log
